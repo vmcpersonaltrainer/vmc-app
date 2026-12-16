@@ -1,6 +1,6 @@
 {
   "name": "VMC Training App",
-  "short_name": "VMC Training App",
+  "short_name": "VMC App",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
