@@ -8,7 +8,7 @@ head = ('<link rel="manifest" href="manifest.webmanifest">\n'
         '<meta name="theme-color" content="#22262a">\n'
         '<meta name="apple-mobile-web-app-capable" content="yes">\n'
         '<meta name="mobile-web-app-capable" content="yes">\n'
-        '<meta name="apple-mobile-web-app-title" content="VMC">\n'
+        '<meta name="apple-mobile-web-app-title" content="VMC Training App">\n'
         '<meta name="apple-mobile-web-app-status-bar-style" content="default">\n'
         '<script src="vendor/supabase.js"></script>\n<script src="supa.js"></script>\n')
 assert src.count('</head>') == 1
