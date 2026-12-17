@@ -821,9 +821,9 @@ html[data-theme="dark"] .bm .m0 { fill: #43474C; }
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="VMC App">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<script>window.VMC_BUILD="1797513275";</script>
+<script>window.VMC_BUILD="1797513692";</script>
 <script src="vendor/supabase.js"></script>
-<script src="supa.js?v=1797513275"></script>
+<script src="supa.js?v=1797513692"></script>
 </head>
 <body>
 <header class="top">
@@ -2950,10 +2950,13 @@ function progDetail(pid) {
   });
   return h + '</div>';
 }
+/* plano trocado sem nenhuma série registrada não vai pro histórico; os registros vazios dele são apagados */
+function planUsed(sid, pa) { return sessionsOf(sid).some(function (c) { return String(c.pa || (c.L && c.L.pa)) === String(pa) && progress(c).started; }); }
+function dropEmptyPlan(sid, pa) { logsOf(sid).forEach(function (l) { var k = parseKey(l.key); if (k && String(k.pa) === String(pa) && !l.L.done) delDoc('logs/' + l.id); }); }
 function assignProgram(sid, pid, start) {
   var st = clone(stu(sid)), P = progDoc(pid); if (!st || !P) return false;
   delete st.updatedAt;
-  if (st.program) { st.history = st.history || []; st.history.push({ pa: st.pa, program: st.program, start: st.start, programId: st.programId }); }
+  if (st.program) { if (planUsed(sid, st.pa)) { st.history = st.history || []; st.history.push({ pa: st.pa, program: st.program, start: st.start, programId: st.programId }); } else dropEmptyPlan(sid, st.pa); }
   st.mode = 'program'; st.program = clone(P); delete st.program.updatedAt; st.programId = pid; st.pa = Date.now().toString(36).slice(-6); st.start = start || nextMonday();
   setDoc('students/' + sid, st);
   return true;
@@ -6434,7 +6437,7 @@ function assignSolo(sid, pid, start) {
   var P = pid === 'self' ? st.program : progDoc(pid); if (!P) return false;
   delete st.updatedAt;
   var eq = st.solo && st.solo.equip;
-  if (st.solo && st.solo.program) { st.history = st.history || []; st.history.push({ pa: st.solo.pa, program: st.solo.program, start: st.solo.start, programId: st.solo.programId, solo: true }); }
+  if (st.solo && st.solo.program) { if (planUsed(sid, st.solo.pa)) { st.history = st.history || []; st.history.push({ pa: st.solo.pa, program: st.solo.program, start: st.solo.start, programId: st.solo.programId, solo: true }); } else dropEmptyPlan(sid, st.solo.pa); }
   var pc = clone(P); delete pc.updatedAt;
   st.solo = { pa: 'so' + Date.now().toString(36).slice(-5), program: pc, programId: pid === 'self' ? (st.programId || '') : pid, start: start || mondayOf(todayISO()) };
   if (eq) st.solo.equip = eq;
