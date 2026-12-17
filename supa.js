@@ -155,10 +155,35 @@
     }, function () { return null; });
     return SAMPLE_P;
   }
+  /* Agenda: função "cal" no Supabase lê o endereço secreto iCal do Google Agenda. Mesma interface do conector do Claude. */
+  function calCall(args) {
+    var from = new Date(args.startTime), to = new Date(args.endTime);
+    return sb.functions.invoke('cal', { body: { from: from.toISOString(), to: to.toISOString() } }).then(function (r) {
+      if (r.error || !r.data || r.data.error) { var e = new Error('agenda'); e.code = (r.data && r.data.error) || 'upstream_error'; throw e; }
+      return { payload: { events: r.data.events } };
+    });
+  }
+  var MCP_P = null;
+  function mcpProvider() {
+    if (!TRAINER) return Promise.resolve(null);
+    if (!MCP_P) MCP_P = sb.functions.invoke('cal', { body: { ping: true } }).then(function (r) {
+      if (r.error || !r.data || !r.data.ok) return null;
+      return {
+        callTool: function (srv, tool, args) { return calCall(args); },
+        watchTool: function (srv, tool, args, cb, opts) {
+          var alive = true;
+          function run() { calCall(args).then(function (res) { if (alive) cb({ type: 'data', result: { payload: res.payload, cache: { storedAt: Date.now() } } }); }, function (e) { if (alive) cb({ type: 'error', error: { code: e.code } }); }); }
+          run(); var t = setInterval(run, (opts && opts.refetchInterval) || 300000);
+          return function () { alive = false; clearInterval(t); };
+        }
+      };
+    }, function () { return null; });
+    return MCP_P;
+  }
   var ready = new Promise(function (res) { window.__vmcReady = res; });
   window.claude = {
     use: function (n) {
-      return ready.then(function () { return n === 'sample' ? sampleProvider() : n === 'db' ? DB : n === 'user' ? USER : n === 'downloads' ? DOWNLOADS : null; });
+      return ready.then(function () { return n === 'mcp' ? mcpProvider() : n === 'sample' ? sampleProvider() : n === 'db' ? DB : n === 'user' ? USER : n === 'downloads' ? DOWNLOADS : null; });
     }
   };
 
