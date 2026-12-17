@@ -800,9 +800,9 @@ html[data-theme="dark"] .bm .m0 { fill: #43474C; }
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="VMC App">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<script>window.VMC_BUILD="1797508242";</script>
+<script>window.VMC_BUILD="1797508304";</script>
 <script src="vendor/supabase.js"></script>
-<script src="supa.js?v=1797508242"></script>
+<script src="supa.js?v=1797508304"></script>
 </head>
 <body>
 <header class="top">
@@ -5528,7 +5528,12 @@ function stuHome7(sid, st) {
     h += heatHTML(sid, 'Últimas 4 semanas', true);
     return { h: h, target: null };
   }
-  if (tp.kind !== 'program') return null;
+  if (tp.kind !== 'program') {
+    h += soloHome7(sid, st);
+    h += '<div class="card v7att"><div class="v7h"><b>' + (isHybrid(st) ? 'Treinos com o Victor' : 'Seu programa') + '</b></div><div class="v7row"><span class="v7ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span><span class="v7tt"><b>Em preparação</b><small>Seu treinador ainda está preparando o seu programa.</small></span></div></div>';
+    h += heatHTML(sid, 'Últimas 4 semanas', true);
+    return { h: h, target: null };
+  }
   var target = null, lbl = '', rest = false, doneTd = false;
   if (tp.doneToday && (!tp.today || tp.today === tp.doneToday)) { target = tp.next; lbl = 'Próximo treino'; doneTd = true; }
   else if (tp.today && !tp.today.p.done) { target = tp.today; lbl = 'Treino de hoje'; }
@@ -5697,7 +5702,7 @@ Object.assign(I18N, {
   'Nenhum treino no período.': 'No sessions in this period.', 'Ninguém aqui.': 'Nobody here.', 'sem treinos registrados': 'no sessions logged', 'hoje': 'today', 'ontem': 'yesterday',
   'Treino de hoje': "Today's session", 'Treino de hoje concluído ✓': "Today's session done ✓", 'Hoje é dia de descanso': 'Today is a rest day', 'Hoje é dia de descanso · próximo treino': 'Rest day today · next session', 'Seu próximo treino': 'Your next session', 'Semana completa ✓': 'Week complete ✓', 'Semana completa': 'Week complete',
   'Continuar treino': 'Continue session', 'Treinar mesmo assim': 'Train anyway', 'Treinar': 'Train', 'Ver treinos': 'See sessions', 'Todos os treinos desta semana foram feitos. Bom trabalho!': 'Every session this week is done. Great work!',
-  'Esta semana': 'This week', 'Sessão do dia': "Today's session", 'Treino com o Victor': 'Session with Victor', 'Montada na hora pelo Victor': 'Built on the spot by Victor', 'Seu treino é montado na hora a partir da sua estrutura.': 'Your session is built on the spot from your structure.', 'Seu treinador ainda está preparando o seu programa.': 'Your coach is still preparing your program.',
+  'Esta semana': 'This week', 'Sessão do dia': "Today's session", 'Em preparação': 'Being prepared', 'Seu programa': 'Your program', 'Treino com o Victor': 'Session with Victor', 'Montada na hora pelo Victor': 'Built on the spot by Victor', 'Seu treino é montado na hora a partir da sua estrutura.': 'Your session is built on the spot from your structure.', 'Seu treinador ainda está preparando o seu programa.': 'Your coach is still preparing your program.',
   'Para fazer': 'To do', 'Responda o questionário inicial': 'Answer the initial questionnaire', 'Leva uns 5 minutos e ajuda a ajustar o seu treino': 'It takes about 5 minutes and helps tailor your training',
   'Registre as medidas de fim de ciclo': 'Log your end-of-cycle measurements', 'Registre suas medidas e fotos iniciais': 'Log your starting measurements and photos', 'Peso, medidas e fotos de frente, lado e costas': 'Weight, measurements and front, side and back photos',
   'Último treino': 'Last session', 'Para a próxima': 'For next time', 'Atividade diária': 'Daily activity', 'Sem treinar há': 'No training for'
