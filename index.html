@@ -1448,7 +1448,7 @@ function agendaHTML() {
   var evs = ag.events.filter(function (e) { return /^\s*PT\b/i.test(e.summary || '') && e.status !== 'cancelled'; });
   if (!evs.length) return h + '<div class="muted" style="margin-top:6px">Nenhum treino (eventos "PT …") neste dia.</div></div>';
   evs.forEach(function (e) {
-    var st0 = (e.start && (e.start.dateTime || e.start.date)) || '', time = st0.length > 10 ? st0.slice(11, 16) : 'dia todo';
+    var st0 = (e.start && (e.start.dateTime || e.start.date)) || '', time = st0.length > 10 ? (function (d) { return isNaN(d) ? st0.slice(11, 16) : ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); })(new Date(st0)) : 'dia todo';
     var now = isToday && e.start && e.start.dateTime && e.end && e.end.dateTime && new Date(e.start.dateTime) <= new Date() && new Date() < new Date(e.end.dateTime);
     h += '<div class="ag-ev' + (now ? ' now' : '') + '"><span class="ag-t">' + esc(time) + '</span><div class="ag-b"><b>' + esc(e.summary) + '</b>' + (e.location ? '<small>' + esc(e.location) + '</small>' : '') + '<div class="ag-who">';
     var parts = evNames(e.summary);
