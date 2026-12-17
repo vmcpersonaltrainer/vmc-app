@@ -769,8 +769,9 @@ html[data-theme="dark"] .bm .m0 { fill: #43474C; }
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="VMC App">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script>window.VMC_BUILD="1797487304";</script>
 <script src="vendor/supabase.js"></script>
-<script src="supa.js"></script>
+<script src="supa.js?v=1797487304"></script>
 </head>
 <body>
 <header class="top">
@@ -1445,7 +1446,7 @@ function agendaHTML() {
     return h + '</div>';
   }
   if (!ag.events) return h + '<div class="muted" style="margin-top:6px">Carregando…</div></div>';
-  var evs = ag.events.filter(function (e) { return /^\s*PT\b/i.test(e.summary || '') && e.status !== 'cancelled'; });
+  var evs = ag.events.filter(function (e) { return /^\s*PT\b/i.test(e.summary || '') && e.status !== 'cancelled'; }).sort(function (a, b) { var x = new Date((a.start && (a.start.dateTime || a.start.date)) || 0), y = new Date((b.start && (b.start.dateTime || b.start.date)) || 0); return x - y; });
   if (!evs.length) return h + '<div class="muted" style="margin-top:6px">Nenhum treino (eventos "PT …") neste dia.</div></div>';
   evs.forEach(function (e) {
     var st0 = (e.start && (e.start.dateTime || e.start.date)) || '', time = st0.length > 10 ? (function (d) { return isNaN(d) ? st0.slice(11, 16) : ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); })(new Date(st0)) : 'dia todo';
@@ -5467,7 +5468,7 @@ function stuHome7(sid, st) {
   return { h: h, target: target };
 }
 /* ---------- treinador ---------- */
-function ptEvents() { return ((ag.events || []).filter(function (e) { return /^\s*PT\b/i.test(e.summary || '') && e.status !== 'cancelled'; })); }
+function ptEvents() { return ((ag.events || []).filter(function (e) { return /^\s*PT\b/i.test(e.summary || '') && e.status !== 'cancelled'; })).sort(function (a, b) { return (evTime(a) || 0) - (evTime(b) || 0); }); }
 function evWho(e) { var out = []; evNames(e.summary).forEach(function (p) { matchStudents(p).forEach(function (x) { if (!out.some(function (o) { return o.id === x.id; })) out.push(x); }); }); return out; }
 function evTime(e) { var s = (e.start && (e.start.dateTime || e.start.date)) || ''; return s.length > 10 ? new Date(s) : null; }
 function hhmm(d) { return d ? ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2) : 'dia todo'; }

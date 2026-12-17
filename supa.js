@@ -245,6 +245,16 @@
       window.__vmcReady();
     });
   }
+  /* atualização: confere se há versão nova publicada e recarrega (o iPhone guarda a página antiga por um tempo) */
+  function checkUpdate() {
+    if (!window.VMC_BUILD) return;
+    fetch(window.VMC_APP_URL + 'index.html?ts=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
+      var m = t.match(/window\.VMC_BUILD="(\d+)"/);
+      if (m && m[1] !== window.VMC_BUILD) { var a = document.activeElement; if (a && /^(INPUT|TEXTAREA)$/.test(a.tagName)) return; location.replace(window.VMC_APP_URL + '?v=' + m[1]); }
+    }).catch(function () { });
+  }
+  setTimeout(checkUpdate, 4000);
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') checkUpdate(); });
   sb.auth.onAuthStateChange(function (ev, session) {
     if (ev === 'PASSWORD_RECOVERY') { newPassUI(); return; }
     if (ev === 'SIGNED_OUT') { location.reload(); return; }
