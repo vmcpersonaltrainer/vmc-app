@@ -250,7 +250,7 @@
     if (!window.VMC_BUILD) return;
     fetch(window.VMC_APP_URL + 'index.html?ts=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
       var m = t.match(/window\.VMC_BUILD="(\d+)"/);
-      if (m && m[1] !== window.VMC_BUILD) { var a = document.activeElement; if (a && /^(INPUT|TEXTAREA)$/.test(a.tagName)) return; location.replace(window.VMC_APP_URL + '?v=' + m[1]); }
+      if (m && m[1] !== window.VMC_BUILD) { try { if (sessionStorage.getItem('vmc-upd') === m[1]) return; sessionStorage.setItem('vmc-upd', m[1]); } catch (e) { } var a = document.activeElement; if (a && /^(INPUT|TEXTAREA)$/.test(a.tagName)) return; location.replace(window.VMC_APP_URL + '?v=' + m[1]); }
     }).catch(function () { });
   }
   setTimeout(checkUpdate, 4000);
