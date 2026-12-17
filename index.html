@@ -17,11 +17,11 @@
   --ink: #24272A;
   --ink-2: #55585B;
   --muted: #7C8083;
-  --paper: #F3F3F1;
+  --paper: #F2F2F0;
   --card: #FFFFFF;
   --line: #E3E3E0;
-  --gold: #B27A1C;
-  --gold-soft: #FBF3E1;
+  --gold: #55585B;
+  --gold-soft: #EFEFEC;
   --good: #2C7A4B;
   --good-soft: #E5F2EA;
   --bad: #B3261E;
@@ -30,11 +30,11 @@
   --fill: #24272A;
   --on-fill: #FFFFFF;
   --on-fill-2: #CFCFCB;
-  --gold-line: #EBD9AE;
-  --gold-ink: #5E4310;
-  --gold-ink2: #8A6A2E;
-  --gold-soft2: #F8F3E7;
-  --gold-line2: #D9C4A0;
+  --gold-line: #DAD9D6;
+  --gold-ink: #24272A;
+  --gold-ink2: #55585B;
+  --gold-soft2: #F2F2F0;
+  --gold-line2: #D0CFCD;
   --good-line: #BFE0CC;
   --bad-line: #F0C9C5;
   --track: #E8E8E5;
@@ -549,6 +549,28 @@ body.stu .who { display: none; }
 .ovnote { padding:4px 14px 10px; font-size:13.5px; } .ovai { padding:0 14px 12px; } .item .t b.ovq, .ovq { font-weight:500; font-size:13.5px; }
 .ovt { text-align:left; display:flex; flex-direction:column; align-items:flex-start; padding:0; flex:1; min-width:0; } .cbx { display:inline-flex; width:18px; height:18px; border-radius:5px; border:1.5px solid var(--ink); align-items:center; justify-content:center; font-size:12px; font-weight:700; } .ctog[aria-pressed="true"] .cbx { background:var(--ink); color:var(--card); }
 
+
+/* v7.1 · padrão visual em todo o app */
+.card, .panel { border-radius: 20px !important; }
+.sec > h2 { margin-top: 18px; }
+.btn, .btn.sec, button.btn { border-radius: 14px; min-height: 46px; font-weight: 600; }
+.finish { border-radius: 16px !important; min-height: 54px; font-weight: 600; }
+.chipbtn { border-radius: 999px; }
+input[type="text"], input[type="email"], input[type="tel"], input[type="number"], input[type="date"], input:not([type]), select, textarea { border-radius: 12px; }
+.item { border-radius: 16px; }
+.items .item, .card .item { border-radius: 0; }
+.items > .item, .items > button.item { border-radius: 18px; }
+.seg { border-radius: 14px; } .seg button { border-radius: 11px; }
+.pvbar { border-radius: 16px; background: var(--card); border-color: var(--line); }
+.weeks button[aria-current="true"] { background: var(--fill) !important; border-color: var(--fill) !important; color: var(--on-fill) !important; } .weeks button { border-radius: 12px; }
+.v7top + .sec > h2:first-child, .v7top + * > .sec:first-child > h2 { margin-top: 4px; }
+
+.v7rowwrap { display: flex; align-items: center; gap: 8px; border-top: 1px solid var(--line); } .v7rowwrap:first-child { border-top: 0; } .v7rowwrap .v7srow { border-top: 0; flex: 1; min-width: 0; }
+.v7list > .v7srow:first-of-type, .v7list > .v7h + .v7srow { border-top: 0; } .v7list { padding: 6px 16px; } .v7list .v7h { margin: 8px 0 6px; }
+.v7tag { font-style: normal; font-size: 10.5px; font-weight: 600; color: var(--ink-2); background: var(--paper); border-radius: 999px; padding: 2px 8px; white-space: nowrap; align-self: center; }
+.v7mini-btn { flex: none; height: 34px; padding: 0 12px; border-radius: 10px; background: var(--fill); color: var(--on-fill); font-size: 12.5px; font-weight: 600; }
+.v7chev { color: var(--muted); font-size: 18px; } .v7srow2 .v7tt small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hseg { display: flex; margin-bottom: 12px; }
 /* v7 · menu embaixo */
 #tabs.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; margin: 0; border-radius: 0; background: var(--card); border-top: 1px solid var(--line); padding: 6px 8px calc(8px + env(safe-area-inset-bottom)); display: flex; justify-content: center; gap: 0; }
 #tabs.tabs button { flex: 1; max-width: 110px; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 0 4px; font-size: 11px; font-weight: 500; color: var(--muted); border-radius: 12px; background: none; }
@@ -769,9 +791,9 @@ html[data-theme="dark"] .bm .m0 { fill: #43474C; }
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="VMC App">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<script>window.VMC_BUILD="1797487316";</script>
+<script>window.VMC_BUILD="1797489022";</script>
 <script src="vendor/supabase.js"></script>
-<script src="supa.js?v=1797487316"></script>
+<script src="supa.js?v=1797489022"></script>
 </head>
 <body>
 <header class="top">
@@ -1379,12 +1401,19 @@ function whoBar(st) {
   var sub = st.mode === 'program' ? (st.program ? esc(st.program.name) : 'sem programa') : 'sessões variadas';
   return (ui.backPair ? '<button class="btn sec" style="margin-top:14px" data-act="pback">‹ Voltar à dupla</button>' : '') + '<div class="who"><div><small>Aluno</small><b>' + esc(st.name) + '</b><span>' + sub + '</span></div>' + (STU || PREVIEW ? '' : '<button class="btn sec" data-act="pickstu">Trocar aluno</button>') + '</div>';
 }
+function stuRow7(x, withActs) {
+  var st = x.d, at = st.atend === 'hib' ? 'Híbrido' : isOnline(st) ? 'Online' : 'Presencial', ls = lastSessOf(x.id), since = ls ? dayDiff(ls.L.date, todayISO()) : null;
+  var dot = since === null ? '' : since >= 14 ? 'late' : since <= 7 ? 'ok' : 'mid';
+  var sub = (st.mode === 'program' && st.program ? stuLine(x.id, st) : 'Sessões variadas') + (ls ? ' · ' + (since === 0 ? 'treinou hoje' : since === 1 ? 'treinou ontem' : 'há ' + since + ' dias') : ' · sem treinos');
+  var main = '<button class="v7srow v7srow2" data-act="' + (withActs ? 'ovopen' : 'selstu') + '" data-sid="' + x.id + '"><span class="v7av">' + esc(ini(st.name)) + (dot ? '<i class="v7dot ' + dot + '"></i>' : '') + '</span><span class="v7tt"><span class="v7l1"><b>' + esc(st.name) + '</b><em class="v7tag">' + at + '</em></span><small>' + esc(sub) + '</small></span>' + (withActs ? '' : '<span aria-hidden="true" class="v7chev">›</span>') + '</button>';
+  return withActs ? '<div class="v7rowwrap">' + main + '<button class="v7mini-btn" data-act="selstu" data-sid="' + x.id + '">Treinar</button></div>' : main;
+}
 function pickerHTML(title) {
   var L = stuList(), h = '<div class="sec"><h2>' + esc(title) + '</h2>';
   if (!L.length) return h + '<div class="card"><div class="empty">Nenhum aluno ainda. Crie o primeiro na aba Alunos.</div></div><button class="btn wide" style="margin-top:12px" data-act="newstu">+ Novo aluno</button></div>';
   if (ui.tab === 'treinar') { h = agendaHTML() + h; h += pairPickerHTML(); }
-  h += '<div class="items">';
-  L.forEach(function (x) { h += '<button class="item" data-act="selstu" data-sid="' + x.id + '"><span class="t"><b>' + esc(x.d.name) + '</b><small>' + esc(stuSummary(x.id, x.d)) + '</small></span><span aria-hidden="true">›</span></button>'; });
+  h += '<div class="card v7list">';
+  L.forEach(function (x) { h += stuRow7(x, false); });
   return h + '</div></div>';
 }
 
@@ -2794,12 +2823,13 @@ function ovHTML(sid) {
 function alunosHTML() {
   if (ui.edit) return editorHTML();
   if (ui.ov) return ovHTML(ui.ov);
-  var L = stuList(), h = '<div class="sec"><h2>Alunos<span>' + L.length + '</span></h2><div class="items">';
-  if (!L.length) h += '<div class="card"><div class="empty">Nenhum aluno ainda.</div></div>';
-  L.forEach(function (x) {
-    h += '<div class="item"><button class="t ovt" data-act="ovopen" data-sid="' + x.id + '"><b>' + esc(x.d.name) + ' ›</b><small>' + esc(stuSummary(x.id, x.d)) + (x.d.uid ? ' · 🌐 online' : '') + '</small><i class="' + (x.d.mode === 'program' ? '' : 'st') + '">' + (x.d.mode === 'program' ? 'Programa' : 'Sessões variadas') + '</i></button><div class="acts"><button class="btn sec" data-act="ovopen" data-sid="' + x.id + '">Ver</button><button class="btn" data-act="selstu" data-sid="' + x.id + '">Treinar</button></div></div>';
-  });
-  h += '</div><button class="btn wide" style="margin-top:12px" data-act="newstu">+ Novo aluno</button></div>';
+  var L0 = stuList(), f = ui.alf || 'all', nOn = L0.filter(function (x) { return isOnline(x.d); }).length;
+  var L = L0.filter(function (x) { return f === 'all' || (f === 'on' ? isOnline(x.d) : !isOnline(x.d)); });
+  var h = '<div class="seg hseg"><button data-act="alf" data-v="all" aria-pressed="' + (f === 'all') + '">Todos · ' + L0.length + '</button><button data-act="alf" data-v="on" aria-pressed="' + (f === 'on') + '">Online · ' + nOn + '</button><button data-act="alf" data-v="pres" aria-pressed="' + (f === 'pres') + '">Presencial · ' + (L0.length - nOn) + '</button></div>';
+  h += '<div class="card v7list">';
+  if (!L.length) h += '<div class="empty">Nenhum aluno aqui.</div>';
+  L.forEach(function (x) { h += stuRow7(x, true); });
+  h += '</div><button class="btn wide" style="margin-top:4px" data-act="newstu">+ Novo aluno</button>';
   var rsEmpty = !list('students').length;
   h += '<div class="backup"' + (rsEmpty ? ' style="border-color:var(--gold,#c9a227);border-width:2px"' : '') + '><p><b>' + (rsEmpty ? 'Trazer os dados da v3.' : 'Restaurar backup.') + '</b> ' + (rsEmpty ? 'Na v3, toque em Alunos → Exportar backup. Depois escolha aqui o arquivo baixado (ou cole o conteúdo). A v3 continua intacta.' : 'Traz alunos, programas e treinos de um arquivo de backup. O que já existe aqui não é apagado; documentos iguais são substituídos pelos do arquivo.') + '</p><label class="btn sec" style="display:inline-block;padding:10px 14px;border-radius:10px;cursor:pointer">Escolher arquivo<input type="file" id="rsfile" accept=".json,application/json" hidden></label> <button data-act="rspaste">Colar conteúdo</button><div id="rsbox"></div><div class="msg" id="rsmsg"></div></div>';
   h += '<div class="backup"><p><b>Cópia de segurança.</b> Tudo fica salvo no servidor a cada anotação. Exporte um arquivo de vez em quando para ter uma cópia sua de todos os alunos.</p><button data-act="export">Exportar backup</button><div class="msg" id="exmsg"></div><div id="exbox"></div></div>';
@@ -2935,6 +2965,15 @@ function importV1(auto) {
 }
 
 /* ================= Render: raiz ================= */
+function pageTitle(tab) {
+  var t = '', chip = '';
+  if (tab === 'treinar') { if (isStu()) { var st0 = stu(ui.sid), tp0 = st0 && st0.mode === 'program' && st0.program ? todayPlan(ui.sid, st0) : null; t = 'Treino'; chip = tp0 ? 'Semana ' + tp0.wk + ' de ' + tp0.nw : ''; } else { if (ui.sid || ui.pair) return ''; t = 'Treinar'; chip = longDate(todayISO()).split(',')[0]; } }
+  else if (tab === 'alunos') { if (ui.edit || ui.ov) return ''; t = 'Alunos'; chip = stuList().filter(function (x) { return !x.d.archived; }).length + ' ativos'; }
+  else if (tab === 'programas') { if (ui.pid) return ''; t = 'Programas'; }
+  else if (tab === 'evolucao') { if (!isStu()) return ''; t = 'Progresso'; }
+  else if (tab === 'quiz') { t = 'Questionário'; }
+  return t ? '<div class="v7top"><h1>' + t + '</h1>' + (chip ? '<span class="v7chip">' + esc(chip) + '</span>' : '') + '</div>' : '';
+}
 function render(force) {
   var app = $('#app'); if (!app) return;
   syncBank();
@@ -2953,11 +2992,11 @@ function render(force) {
   var pvb = $('#pvbar'); if (pvb) pvb.innerHTML = previewBarHTML();
   if (ui.tab === 'inicio') app.innerHTML = isStu() ? stuHomeHTML() : ui.wkv ? weekPageHTML() : ui.agv ? agendaPage7() : coachHome7();
   else if (ui.tab === 'online') app.innerHTML = isStu() ? stuHomeHTML() : ui.wkv ? weekPageHTML() : onlineHTML();
-  else if (ui.tab === 'treinar') app.innerHTML = treinarHTML();
-  else if (ui.tab === 'evolucao') { app.innerHTML = evoWithProgress(); bindBars(); }
-  else if (ui.tab === 'quiz') app.innerHTML = quizHTML();
-  else if (ui.tab === 'alunos') app.innerHTML = alunosHTML();
-  else app.innerHTML = programasHTML();
+  else if (ui.tab === 'treinar') app.innerHTML = pageTitle('treinar') + treinarHTML();
+  else if (ui.tab === 'evolucao') { app.innerHTML = pageTitle('evolucao') + evoWithProgress(); bindBars(); }
+  else if (ui.tab === 'quiz') app.innerHTML = pageTitle('quiz') + quizHTML();
+  else if (ui.tab === 'alunos') app.innerHTML = pageTitle('alunos') + alunosHTML();
+  else app.innerHTML = pageTitle('programas') + programasHTML();
 }
 
 /* ================= Interações: treino ================= */
@@ -3795,6 +3834,7 @@ function previewBarHTML() {
   if (!PREVIEW || STU || !stu(PREVIEW)) return '';
   return '<div class="pvbar"><span>👁 Visão do aluno · <b>' + esc(stu(PREVIEW).name) + '</b></span><button class="chipbtn" data-act="pvoff">Sair</button></div>';
 }
+Object.assign(actions, { alf: function (t) { ui.alf = t.dataset.v; render(true); } });
 Object.assign(actions, { signout: function () { if (window.VMC_SB) window.VMC_SB.auth.signOut(); } });
 Object.assign(actions, {
   ovopen: function (t) { ui.pair = null; ui.edit = null; draft = null; ui.ov = t.dataset.sid; ui.ovFrom = ui.tab === 'inicio' ? 'inicio' : 'alunos'; ui.sid = t.dataset.sid; go('alunos'); },
