@@ -156,23 +156,37 @@
     return SAMPLE_P;
   }
   /* Agenda: função "cal" no Supabase lê o endereço secreto iCal do Google Agenda. Mesma interface do conector do Claude. */
-  function calCall(args) {
+  function calKey(args) { return 'vmc-cal:' + String(args.startTime).slice(0, 13) + '|' + String(args.endTime).slice(0, 13); }
+  function calCached(args) { try { var c = JSON.parse(localStorage.getItem(calKey(args)) || 'null'); return c && Date.now() - c.at < 7 * 864e5 ? c : null; } catch (e) { return null; } }
+  function calFetch(args) {
     var from = new Date(args.startTime), to = new Date(args.endTime);
     return sb.functions.invoke('cal', { body: { from: from.toISOString(), to: to.toISOString() } }).then(function (r) {
       if (r.error || !r.data || r.data.error) { var e = new Error('agenda'); e.code = (r.data && r.data.error) || 'upstream_error'; throw e; }
+      try {
+        localStorage.setItem(calKey(args), JSON.stringify({ at: Date.now(), events: r.data.events }));
+        Object.keys(localStorage).filter(function (k) { return k.indexOf('vmc-cal:') === 0; }).sort().slice(0, -40).forEach(function (k) { localStorage.removeItem(k); });
+      } catch (e) {}
       return { payload: { events: r.data.events } };
     });
+  }
+  /* mostra na hora o que já foi carregado antes e atualiza por trás */
+  function calCall(args) {
+    var c = calCached(args), f = calFetch(args);
+    if (c) { f.catch(function () {}); return Promise.resolve({ payload: { events: c.events } }); }
+    return f;
   }
   var MCP_P = null;
   function mcpProvider() {
     if (!TRAINER) return Promise.resolve(null);
-    if (!MCP_P) MCP_P = sb.functions.invoke('cal', { body: { ping: true } }).then(function (r) {
+    if (!MCP_P) MCP_P = (localStorage.getItem('vmc-cal-ok') ? Promise.resolve({ data: { ok: true } }) : sb.functions.invoke('cal', { body: { ping: true } })).then(function (r) {
       if (r.error || !r.data || !r.data.ok) return null;
+      try { localStorage.setItem('vmc-cal-ok', '1'); } catch (e) {}
       return {
         callTool: function (srv, tool, args) { return calCall(args); },
         watchTool: function (srv, tool, args, cb, opts) {
           var alive = true;
-          function run() { calCall(args).then(function (res) { if (alive) cb({ type: 'data', result: { payload: res.payload, cache: { storedAt: Date.now() } } }); }, function (e) { if (alive) cb({ type: 'error', error: { code: e.code } }); }); }
+          var c0 = calCached(args); if (c0) setTimeout(function () { if (alive) cb({ type: 'data', result: { payload: { events: c0.events }, cache: { storedAt: c0.at } } }); }, 0);
+          function run() { calFetch(args).then(function (res) { if (alive) cb({ type: 'data', result: { payload: res.payload, cache: { storedAt: Date.now() } } }); }, function (e) { if (alive) cb({ type: 'error', error: { code: e.code } }); }); }
           run(); var t = setInterval(run, (opts && opts.refetchInterval) || 300000);
           return function () { alive = false; clearInterval(t); };
         }
