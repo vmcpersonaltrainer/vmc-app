@@ -621,6 +621,12 @@ main.wrap { padding-bottom: calc(90px + env(safe-area-inset-bottom)); }
 .v7dot { width: 10px; height: 10px; border-radius: 50%; background: #9A9A9C; flex: none; display: inline-block; } .v7dot.ok { background: #2F7D4F; } .v7dot.late { background: #B4532A; }
 .v7av { position: relative; width: 38px; height: 38px; border-radius: 50%; background: var(--track); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; flex: none; } .v7av .v7dot { position: absolute; right: -1px; bottom: -1px; width: 11px; height: 11px; border: 2px solid var(--card); }
 .v7l1 { display: flex; justify-content: space-between; gap: 8px; } .v7bar { height: 5px; border-radius: 99px; background: var(--track); display: block; margin: 3px 0; } .v7bar i { display: block; height: 5px; border-radius: 99px; background: var(--fill); } .v7bar i.late { background: #B4532A; }
+.v7fil button { background: rgba(255,255,255,.08); border: 0; border-radius: 14px; padding: 8px 10px; display: flex; flex-direction: column; align-items: flex-start; color: inherit; font: inherit; text-align: left; } .v7fil button b { font-size: 17px; } .v7fil button small { font-size: 11px; color: #D9D8D6; } .v7fil button[aria-pressed="true"] { background: #fff; color: var(--ink, #22262A); } .v7fil button[aria-pressed="true"] small { color: #5A5E62; }
+.v7grp { margin: 2px 0 6px; } .v7grp > small { display: block; font-size: 11px; font-weight: 600; letter-spacing: 1.2px; color: var(--muted, #7A7C7E); margin: 10px 0 2px; } .v7grp .v7row:first-of-type { border-top: 0; }
+.v7ok2 { color: #2E7D4F; font-weight: 500; padding: 6px 0 12px; margin: 0; }
+.v7ghost2 { display: block; width: 100%; height: 48px; border-radius: 14px; border: 1px solid var(--line); background: var(--card, #fff); color: inherit; font: inherit; font-weight: 600; margin: 4px 0 16px; }
+.v7wkline { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; padding: 2px 0 12px; } .v7wkline span { display: flex; flex-direction: column; align-items: center; gap: 4px; } .v7wkline small { font-size: 11px; color: var(--muted, #7A7C7E); } .v7wkline b { width: 36px; height: 36px; border-radius: 11px; background: #EDEDEB; color: #22262A; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; } .v7wkline .d b { background: #22262A; color: #fff; } .v7wkline .p b { background: #C9CACB; } .v7wkline .td b { outline: 2px solid #22262A; outline-offset: 1px; } .v7wkline .fu b { opacity: .45; }
+.v7sess { padding-bottom: 12px; } .v7sess.pend { border: 1.5px solid #22262A; } .v7meta.late { color: #B5532D; } .v7meta { margin: 0 0 6px; color: var(--muted, #6A6C6E); font-size: 13.5px; } .v7nb2 { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; } .v7wa { display: inline-flex; align-items: center; text-decoration: none; } .v7seen { color: #2E7D4F; font-size: 13px; font-weight: 600; }
 .v7mini { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; } .v7mini span { background: rgba(255,255,255,.08); border-radius: 14px; padding: 8px 10px; display: flex; flex-direction: column; } .v7mini b { font-size: 17px; } .v7mini small { font-size: 11px; color: #D9D8D6; }
 .v7wk { display: flex; align-items: center; gap: 4px; margin-bottom: 12px; } .v7wkd { flex: 1; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; }
 .v7wkd button { border: 0; border-radius: 14px; padding: 8px 0; background: none; color: inherit; font: inherit; display: flex; flex-direction: column; align-items: center; } .v7wkd button small { font-size: 11px; color: var(--muted); } .v7wkd button b { font-size: 16px; }
@@ -791,6 +797,21 @@ html[data-theme="dark"] .bm .m0 { fill: #43474C; }
 .trkn { font-size: 13px; margin: 2px 2px 10px; }
 .solocard { padding: 10px 12px; border-radius: 10px; background: var(--info-soft); margin-top: 8px; } .solocard b { display: block; } .solocard .warnl { display: block; color: var(--warn, #9a5b00); margin-top: 4px; } .solocard small { color: var(--muted); font-size: 12px; }
 .solohome { padding: 12px; } .solohome > small { display: block; color: var(--muted); font-size: 12px; margin-bottom: 8px; } .solohome .btn { margin-top: 10px; }
+
+/* v7.4 · resumo da semana */
+.v7wkst { margin: 4px 0 12px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.v7wkst span { background: #fff; border: 1px solid var(--line); padding: 12px 14px; border-radius: 16px; }
+.v7wkst b { font-size: 22px; font-weight: 700; color: var(--ink); }
+.v7wkst small { color: var(--ink-2); font-size: 12px; }
+.v7wkl .v7srow.on { border-bottom: 0; }
+.v7tag.v7warn { background: #FBEDE6; color: #A8461F; }
+.v7wkb { padding: 2px 0 14px; }
+.v7wkb .v7nb { display: flex; gap: 8px; margin-top: 12px; }
+.v7wkb .v7nb button { flex: 1; }
+.v7wkb .v7ghost { background: var(--paper); color: var(--ink); border: 1px solid var(--line); }
+.v7wkb .v7main { background: var(--ink); color: #fff; }
+.v7lab2 { font-size: 11px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--ink-2); font-weight: 600; margin: 6px 0 6px; }
+.v7q { background: var(--paper); border-radius: 12px; padding: 10px 12px; font-size: 14px; margin: 0 0 6px; }
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -800,9 +821,9 @@ html[data-theme="dark"] .bm .m0 { fill: #43474C; }
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="VMC App">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<script>window.VMC_BUILD="1797509528";</script>
+<script>window.VMC_BUILD="1797512614";</script>
 <script src="vendor/supabase.js"></script>
-<script src="supa.js?v=1797509528"></script>
+<script src="supa.js?v=1797512614"></script>
 </head>
 <body>
 <header class="top">
@@ -3085,7 +3106,7 @@ document.addEventListener('change', function (e) {
 });
 document.addEventListener('click', function (e) {
   var t = e.target.closest('button'); if (!t) return;
-  if (t.dataset.tab) { ui.ov = null; ui.agv = false; ui.wkv = false; ui.oldHome = false; ui.sv = null; ui.cal = false; if (t.dataset.tab !== 'alunos') { ui.edit = null; draft = null; } if (t.dataset.tab !== 'programas') ui.pid = null; go(t.dataset.tab); return; }
+  if (t.dataset.tab) { ui.ov = null; ui.olsid = null; ui.agv = false; ui.wkv = false; ui.oldHome = false; ui.sv = null; ui.cal = false; if (t.dataset.tab !== 'alunos') { ui.edit = null; draft = null; } if (t.dataset.tab !== 'programas') ui.pid = null; go(t.dataset.tab); return; }
   if (t.dataset.week) { navOf(ui.sid).week = Number(t.dataset.week); navOf(ui.sid).day = null; tgOpen = null; saveUi(); render(true); return; }
   if (t.dataset.day) { navOf(ui.sid).day = t.dataset.day; tgOpen = null; saveUi(); render(true); return; }
   if (t.dataset.sk) { navOf(ui.sid).sk = t.dataset.sk; navOf(ui.sid).choose = false; tgOpen = null; delArm = null; saveUi(); render(true); return; }
@@ -4387,7 +4408,7 @@ function runAI(key, prompt, meta) {
   SAMPLE(prompt, { modelTier: 'default' }).then(function (r) {
     var out = parseAI(r && r.text); delete AIQ[key];
     if (!out) { AIFAIL[key] = true; render(false); return; }
-    setDoc('notes/' + key, Object.assign({ at: new Date().toISOString(), out: out }, meta)); render(false);
+    setDoc('notes/' + key, Object.assign({ at: new Date().toISOString(), out: out }, meta)); render(false); if (ui.olsid) setTimeout(function () { olAutoAI(ui.olsid); }, 300);
   }, function (err) { delete AIQ[key]; AIFAIL[key] = (err && err.code) || true; if (err && err.code === 'not_granted') SAMPLE = null; render(false); });
 }
 function weekKey(sid, mon) { return 'wk_' + sid + '_' + mon; }
@@ -4459,31 +4480,40 @@ function weekPageHTML() {
   var L0 = stuList().filter(function (x) { return !isAvulsa(x.d) || sessionsOf(x.id).length; }), wm = ui.wkm || 'on';
   var nOn = L0.filter(function (x) { return isOnline(x.d); }).length, L = L0.filter(function (x) { return wm === 'on' ? isOnline(x.d) : !isOnline(x.d); });
   setTimeout(function () { autoWeekAI(wk); }, 500);
-  var h = '<div class="head"><button class="chipbtn" data-act="wkclose">‹ Início</button><h1>Resumo da semana</h1><div class="focus">' + fmtDate(wk) + ' a ' + fmtDate(end) + '</div></div>';
-  h += '<div class="seg hseg"><button data-act="wkcur" data-v="0" aria-pressed="' + !ui.wkcur + '">Semana passada</button><button data-act="wkcur" data-v="1" aria-pressed="' + !!ui.wkcur + '">Esta semana (até agora)</button></div>';
+  var back = ui.tab === 'online' ? 'Online' : 'Início';
+  var h = '<button class="linkbtn" data-act="wkclose">‹ ' + back + '</button><div class="v7top"><h1>Resumo da semana</h1><span class="v7chip">' + fmtDate(wk) + ' – ' + fmtDate(end) + '</span></div>';
+  h += '<div class="seg hseg"><button data-act="wkcur" data-v="0" aria-pressed="' + !ui.wkcur + '">Semana passada</button><button data-act="wkcur" data-v="1" aria-pressed="' + !!ui.wkcur + '">Esta semana</button></div>';
   h += '<div class="seg hseg"><button data-act="wkm" data-v="on" aria-pressed="' + (wm === 'on') + '">Online · ' + nOn + '</button><button data-act="wkm" data-v="pres" aria-pressed="' + (wm === 'pres') + '">Presencial · ' + (L0.length - nOn) + '</button></div>';
-  if (!L.length) h += '<p class="muted">' + (wm === 'on' ? 'Nenhum aluno online. Marque o Atendimento no cadastro do aluno.' : 'Nenhum aluno presencial.') + '</p>';
+  if (!L.length) { h += '<div class="card v7att"><p class="muted">' + (wm === 'on' ? 'Nenhum aluno online. Marque o Atendimento no cadastro do aluno.' : 'Nenhum aluno presencial.') + '</p></div>'; return h; }
   if (!SAMPLE) h += '<p class="muted">A análise por IA não está liberada neste aparelho; os números aparecem mesmo assim.</p>';
   var rows = L.map(function (x) {
     var ss = sessionsOf(x.id).filter(function (c) { return progress(c).started && c.L.date >= wk && c.L.date <= end; });
     return { x: x, ss: ss, done: ss.filter(function (c) { return progress(c).done; }).length, plan: weekPlanned(x.id) };
   }).sort(function (a, b) { return (b.ss.length ? 1 : 0) - (a.ss.length ? 1 : 0) || String(a.x.d.name).localeCompare(String(b.x.d.name)); });
+  var trained = rows.filter(function (r) { return r.done > 0; }).length, tDone = 0, tPlan = 0, alerts = 0;
+  rows.forEach(function (r) { tDone += r.done; tPlan += r.plan || 0; var n = docs['notes/' + weekKey(r.x.id, wk)]; if (n && n.out && (n.out.atencao || []).length) alerts++; });
+  h += '<div class="v7mini v7wkst"><span><b>' + trained + '/' + rows.length + '</b><small>treinaram</small></span><span><b>' + tDone + (tPlan ? '/' + tPlan : '') + '</b><small>treinos</small></span><span><b>' + alerts + '</b><small>com atenção</small></span></div>';
+  h += '<div class="card v7list v7wkl">';
   rows.forEach(function (r) {
-    var k = weekKey(r.x.id, wk), n = docs['notes/' + k], open = ui.wko === r.x.id || (!ui.wko && false);
+    var k = weekKey(r.x.id, wk), n = docs['notes/' + k], open = ui.wko === r.x.id;
     var notes = r.ss.filter(function (c) { return c.L.note; }).map(function (c) { return c.L.note; });
-    var tag = r.ss.length ? r.ss.length + (r.plan ? ' de ' + r.plan : '') + ' treino' + (r.ss.length > 1 ? 's' : '') + (r.done < r.ss.length ? ' · ' + (r.ss.length - r.done) + ' sem concluir' : '') : 'não treinou';
-    h += '<div class="card wkc"><button class="item" data-act="wko" data-sid="' + esc(r.x.id) + '"><span class="t"><b>' + esc(r.x.d.name) + '</b><small>' + esc(tag) + (isOnline(r.x.d) ? ' · online' : '') + (notes.length ? ' · 💬 ' + notes.length + ' comentário' + (notes.length > 1 ? 's' : '') : '') + (n && n.out && (n.out.atencao || []).length ? ' · ⚠' : '') + '</small></span><span aria-hidden="true">' + (open ? '▾' : '›') + '</span></button>';
+    var warn = n && n.out && (n.out.atencao || []).length;
+    var dot = !r.done ? 'late' : r.plan && r.done < r.plan ? 'mid' : 'ok';
+    var sub = r.ss.length ? r.done + (r.plan ? ' de ' + r.plan : '') + ' treino' + ((r.plan || r.done) > 1 ? 's' : '') + (r.done < r.ss.length ? ' · ' + (r.ss.length - r.done) + ' sem concluir' : '') : 'não treinou';
+    if (notes.length) sub += ' · 💬 ' + notes.length;
+    h += '<button class="v7srow v7srow2' + (open ? ' on' : '') + '" data-act="wko" data-sid="' + esc(r.x.id) + '"><span class="v7av">' + esc(ini(r.x.d.name)) + '<i class="v7dot ' + dot + '"></i></span><span class="v7tt"><span class="v7l1"><b>' + esc(r.x.d.name) + '</b>' + (warn ? '<em class="v7tag v7warn">⚠ atenção</em>' : n && n.out ? '<em class="v7tag">resumo pronto</em>' : '') + '</span><small>' + esc(sub) + '</small></span><span aria-hidden="true" class="v7chev">' + (open ? '⌄' : '›') + '</span></button>';
     if (open) {
-      h += '<div class="wkb">';
-      if (notes.length) h += '<div class="ai-l"><b>💬 O que o aluno escreveu</b><ul>' + notes.map(function (t) { return '<li>“' + esc(t) + '”</li>'; }).join('') + '</ul></div>';
+      h += '<div class="v7wkb">';
+      if (notes.length) h += '<div class="v7lab2">O que ' + esc(firstName(r.x.d)) + ' escreveu</div>' + notes.map(function (t) { return '<p class="v7q">“' + esc(t) + '”</p>'; }).join('');
       if (AIQ[k]) h += '<div class="ai muted">Preparando o resumo…</div>';
       else if (n && n.out) h += aiOutHTML(n.out, r.x.d);
       else if (AIFAIL[k]) h += '<div class="muted">Não consegui gerar agora.</div>';
-      if (SAMPLE && !AIQ[k]) h += '<button class="linkbtn" data-act="olai" data-kind="week" data-sid="' + esc(r.x.id) + '" data-k="' + esc(k) + '" data-mon="' + wk + '">' + (n ? 'Refazer resumo' : '✦ Gerar resumo') + '</button>';
+      else if (!r.ss.length) h += '<p class="muted">Sem treinos nesta semana.</p>';
+      if (SAMPLE && !AIQ[k]) h += '<div class="v7nb">' + (n ? '<button class="v7ghost" data-act="olai" data-kind="week" data-sid="' + esc(r.x.id) + '" data-k="' + esc(k) + '" data-mon="' + wk + '">Refazer resumo</button>' : '<button class="v7main" data-act="olai" data-kind="week" data-sid="' + esc(r.x.id) + '" data-k="' + esc(k) + '" data-mon="' + wk + '">✦ Gerar resumo</button>') + '<button class="v7ghost" data-act="ovopen" data-sid="' + esc(r.x.id) + '">Ver aluno</button></div>';
       h += '</div>';
     }
-    h += '</div>';
   });
+  h += '</div>';
   return h;
 }
 function autoWeekAI(wk) {
@@ -5588,12 +5618,16 @@ function onlineStats() {
     var expect = Math.floor(plan * (wdi + 1) / 7), st = since >= 7 ? 'late' : done >= expect ? 'ok' : 'mid';
     var sub = since >= 999 ? 'Ainda não treinou' : since >= 7 ? since + ' dias sem treinar' : (since === 0 ? 'Treinou hoje' : since === 1 ? 'Treinou ontem' : 'Treinou há ' + since + ' dias') + (ls ? ' · ' + (ls.short || '') : '');
     if (notes) sub += ' · ' + notes + ' recado' + (notes > 1 ? 's' : '');
-    rows.push({ id: x.id, d: x.d, done: Math.min(done, plan), plan: plan, since: since, notes: notes, st: st, sub: sub });
+    var seen = docs['meta/seen'] || {}, wk7 = addDays(today, -7);
+    var rev = ss.filter(function (c) { return progress(c).done && (c.L.date || '') >= wk7 && !seen[c.id]; });
+    var msg = rev.filter(function (c) { return c.L.note; }).length;
+    rows.push({ id: x.id, d: x.d, done: Math.min(done, plan), plan: plan, since: since, notes: notes, st: st, sub: sub, rev: rev, msg: msg, tw: done > 0, ls: ls, nudge: since >= 5 || (!done && wdi >= 2) });
   });
   rows.sort(function (a, b) { var o = { late: 0, mid: 1, ok: 2 }; return o[a.st] - o[b.st] || b.notes - a.notes || a.d.name.localeCompare(b.d.name); });
   var D = 0, P = 0, N = 0; rows.forEach(function (r) { D += r.done; P += r.plan; N += r.notes; });
   var A = rows.filter(function (r) { return r.done > 0; }).length;
-  return { rows: rows, done: D, plan: P, notes: N, act: A, n: rows.length, spct: rows.length ? Math.round(100 * A / rows.length) : 0, pct: P ? Math.round(100 * D / P) : 0, ok: rows.filter(function (r) { return r.st === 'ok'; }).length, late: rows.filter(function (r) { return r.st === 'late'; }).length, left: 6 - wdi };
+  var RV = 0, MS = 0; rows.forEach(function (r) { RV += r.rev.length; MS += r.msg; });
+  return { rows: rows, done: D, plan: P, notes: N, act: A, rv: RV, ms: MS, n: rows.length, spct: rows.length ? Math.round(100 * A / rows.length) : 0, pct: P ? Math.round(100 * D / P) : 0, ok: rows.filter(function (r) { return r.st === 'ok'; }).length, late: rows.filter(function (r) { return r.st === 'late'; }).length, left: 6 - wdi };
 }
 function ini(n) { var p = String(n || '').trim().split(/\s+/); return ((p[0] || '')[0] || '').toUpperCase() + ((p.length > 1 ? p[p.length - 1][0] : (p[0] || '')[1]) || '').toUpperCase(); }
 function coachHome7() {
@@ -5618,7 +5652,7 @@ function coachHome7() {
   var semana = 0; stuList().forEach(function (x) { sessionsOf(x.id).forEach(function (c) { if ((c.L.date || '') >= mon && progress(c).done) semana++; }); });
   var os = onlineStats();
   h += '<div class="sec v7sec"><h2>Resumo</h2><div class="v7tiles">' + (MCP && ag.events ? '<div class="card v7t"><b>' + dadas + '<i>/' + evs.length + '</i></b><small>aulas dadas hoje</small></div>' : '') + '<div class="card v7t"><b>' + semana + '</b><small>treinos na semana</small></div>';
-  h += '<button class="card v7t v7wide" data-tab="online">' + ringSVG(os.act, os.n, 52, 7) + '<span class="v7tt"><b>Online: ' + os.spct + '% treinaram</b><small>' + os.act + ' de ' + os.n + ' alunos · ' + os.done + '/' + os.plan + ' treinos' + (os.notes ? ' · ' + os.notes + ' recado' + (os.notes > 1 ? 's' : '') : '') + '</small></span><span class="v7go">Detalhar ›</span></button></div></div>';
+  h += '<button class="card v7t v7wide" data-tab="online">' + ringSVG(os.act, os.n, 52, 7) + '<span class="v7tt"><b>Online: ' + os.spct + '% treinaram</b><small>' + os.act + ' de ' + os.n + ' alunos · ' + os.done + '/' + os.plan + ' treinos' + (os.rv ? ' · ' + os.rv + ' p/ revisar' : '') + '</small></span><span class="v7go">Detalhar ›</span></button></div></div>';
   // atenção
   var al = []; stuList().forEach(function (x) { if (!x.d.archived) al = al.concat(alertsFor(x.id, x.d)); });
   al.sort(function (a, b) { return a.w - b.w; });
@@ -5639,18 +5673,94 @@ function agendaPage7() {
   h += '</div><button class="x" data-act="agwk" data-d="7" aria-label="Próxima semana">›</button></div>';
   return h + agendaHTML();
 }
+function whenTxt(iso) { var n = dayDiff(iso || todayISO(), todayISO()); return n <= 0 ? 'hoje' : n === 1 ? 'ontem' : 'há ' + n + ' dias'; }
 function onlineHTML() {
-  var os = onlineStats();
+  if (ui.olsid && stu(ui.olsid)) return olStuHTML(ui.olsid);
+  var os = onlineStats(), f = ui.olf || '';
   var h = '<div class="v7top"><div><small>Acompanhamento</small><h1>Online</h1></div><span class="v7chip">' + os.rows.length + ' aluno' + (os.rows.length === 1 ? '' : 's') + '</span></div>';
   if (!os.rows.length) return h + '<div class="card" style="padding:16px"><p class="muted">Nenhum aluno marcado como online ou híbrido. Marque o campo Atendimento no cadastro do aluno.</p></div>';
-  h += '<div class="v7next"><span class="v7lh"><small class="v7lab">ONLINE · ESTA SEMANA</small><small>' + (os.left > 0 ? 'faltam ' + os.left + ' dia' + (os.left > 1 ? 's' : '') : 'último dia') + '</small></span><div class="v7nr"><span class="v7rg sm">' + ringSVG(os.act, os.n, 76, 9, true) + '<span><b>' + os.spct + '%</b></span></span><span class="v7nt"><b>' + os.act + ' de ' + os.n + ' alunos treinaram</b><span>adesão da semana' + (os.n - os.act ? ' · ' + (os.n - os.act) + ' ainda não' : '') + '</span></span></div><div class="v7mini"><span><b>' + os.done + '/' + os.plan + '</b><small>treinos</small></span><span><b>' + os.ok + '</b><small>em dia</small></span><span><b>' + os.late + '</b><small>atrasado' + (os.late === 1 ? '' : 's') + '</small></span><span><b>' + os.notes + '</b><small>recado' + (os.notes === 1 ? '' : 's') + '</small></span></div></div>';
-  h += '<div class="card v7list"><div class="v7h"><b>Alunos online</b><small>semana · último treino</small></div>' + os.rows.map(function (r) {
+  function tile(k, n, lbl) { return '<button data-act="olf" data-v="' + k + '" aria-pressed="' + (f === k) + '"><b>' + n + '</b><small>' + lbl + '</small></button>'; }
+  h += '<div class="v7next"><span class="v7lh"><small class="v7lab">ONLINE · ESTA SEMANA</small><small>' + (os.left > 0 ? 'faltam ' + os.left + ' dia' + (os.left > 1 ? 's' : '') : 'último dia') + '</small></span><div class="v7nr"><span class="v7rg sm">' + ringSVG(os.act, os.n, 76, 9, true) + '<span><b>' + os.spct + '%</b></span></span><span class="v7nt"><b>' + os.act + ' de ' + os.n + ' alunos treinaram</b><span>' + os.done + ' de ' + os.plan + ' treinos feitos na semana</span></span></div>';
+  h += '<div class="v7mini v7fil">' + tile('tr', os.act, 'treinaram') + tile('no', os.n - os.act, 'sem treino') + tile('rev', os.rv, 'revisar') + tile('msg', os.ms, 'recados') + '</div></div>';
+  if (!f) {
+    // o que fazer agora
+    var revs = []; os.rows.forEach(function (r) { r.rev.forEach(function (c) { revs.push({ r: r, c: c }); }); });
+    revs.sort(function (a, b) { return (b.c.L.note ? 1 : 0) - (a.c.L.note ? 1 : 0) || String(b.c.L.date).localeCompare(String(a.c.L.date)); });
+    var nud = os.rows.filter(function (r) { return r.nudge && !r.rev.length; });
+    var h2 = '';
+    if (revs.length) h2 += '<div class="v7grp"><small>DAR RETORNO · ' + revs.length + ' treino' + (revs.length > 1 ? 's' : '') + '</small>' + revs.slice(0, ui.olAll ? 99 : 5).map(function (x) {
+      return '<button class="v7row" data-act="olsid" data-sid="' + esc(x.r.id) + '"><span class="v7av">' + esc(ini(x.r.d.name)) + '</span><span class="v7tt"><b>' + esc(x.r.d.name) + '</b><small>' + esc(x.c.short || 'Treino') + ' · ' + esc(whenTxt(x.c.L.date)) + ' · ' + progress(x.c).got + ' de ' + progress(x.c).total + ' séries' + (x.c.L.note ? ' · 💬 deixou recado' : '') + '</small></span><span class="v7chev" aria-hidden="true">›</span></button>';
+    }).join('') + (revs.length > 5 && !ui.olAll ? '<button class="linkbtn v7more" data-act="olall">Ver todos os ' + revs.length + ' ›</button>' : '') + '</div>';
+    if (nud.length) h2 += '<div class="v7grp"><small>PUXAR CONVERSA · ' + nud.length + '</small>' + nud.slice(0, 3).map(function (r) {
+      return '<button class="v7row" data-act="olsid" data-sid="' + esc(r.id) + '"><span class="v7av">' + esc(ini(r.d.name)) + '<i class="v7dot late"></i></span><span class="v7tt"><b>' + esc(r.d.name) + '</b><small class="late">' + esc(r.since >= 999 ? 'Ainda não treinou' : r.since >= 5 ? r.since + ' dias sem treinar' : 'Nenhum treino nesta semana') + '</small></span><span class="v7chev" aria-hidden="true">›</span></button>';
+    }).join('') + (nud.length > 3 ? '<button class="linkbtn v7more" data-act="olf" data-v="no">Ver todos os ' + nud.length + ' ›</button>' : '') + '</div>';
+    h += '<div class="card v7att v7todo2"><div class="v7h"><b>O que fazer agora</b><small>' + (revs.length + nud.length ? (revs.length + nud.length) + ' pendente' + (revs.length + nud.length > 1 ? 's' : '') : '') + '</small></div>' + (h2 || '<p class="v7ok2">Tudo em dia ✓ Nenhum treino para revisar e ninguém parado.</p>') + '</div>';
+  }
+  var rows = os.rows.filter(function (r) { return !f || (f === 'tr' ? r.tw : f === 'no' ? !r.tw : f === 'rev' ? r.rev.length : r.msg); });
+  var ttl = { '': 'Todos os alunos', tr: 'Treinaram nesta semana', no: 'Ainda não treinaram', rev: 'Com treino para revisar', msg: 'Deixaram recado' }[f];
+  h += '<div class="card v7list"><div class="v7h"><b>' + ttl + '</b>' + (f ? '<button class="linkbtn" data-act="olf" data-v="">Limpar filtro</button>' : '<small>semana · último treino</small>') + '</div>' + (rows.length ? rows.map(function (r) {
     var pct = r.plan ? Math.round(100 * r.done / r.plan) : 0;
-    return '<button class="v7srow" data-act="ovopen" data-sid="' + esc(r.id) + '"><span class="v7av">' + esc(ini(r.d.name)) + '<i class="v7dot ' + r.st + '"></i></span><span class="v7tt"><span class="v7l1"><b>' + esc(r.d.name) + '</b><b>' + r.done + '/' + r.plan + '</b></span><span class="v7bar"><i class="' + r.st + '" style="width:' + pct + '%"></i></span><small class="' + (r.st === 'late' ? 'late' : '') + '">' + esc(r.sub) + '</small></span></button>';
-  }).join('') + '</div>';
-  h += '<button class="v7main v7full" data-act="wkopen">Resumo da semana e mensagens</button>';
+    return '<button class="v7srow" data-act="olsid" data-sid="' + esc(r.id) + '"><span class="v7av">' + esc(ini(r.d.name)) + '<i class="v7dot ' + r.st + '"></i></span><span class="v7tt"><span class="v7l1"><b>' + esc(r.d.name) + '</b><b>' + r.done + '/' + r.plan + '</b></span><span class="v7bar"><i class="' + r.st + '" style="width:' + pct + '%"></i></span><small class="' + (r.st === 'late' ? 'late' : '') + '">' + esc(r.sub) + (r.rev.length ? ' · ' + r.rev.length + ' p/ revisar' : '') + '</small></span></button>';
+  }).join('') : '<p class="muted" style="padding:8px 0 12px">Ninguém aqui.</p>') + '</div>';
+  h += '<button class="v7ghost2 v7full" data-act="wkopen">Resumo da semana de todos</button>';
   return h;
 }
+/* detalhe de um aluno online: semana, treinos para revisar, mensagem pronta */
+function olStuHTML(sid) {
+  var st = stu(sid), os = onlineStats(), r = os.rows.filter(function (x) { return x.id === sid; })[0], today = todayISO(), mon = mondayOf(today), seen = docs['meta/seen'] || {};
+  setTimeout(function () { olAutoAI(sid); }, 400);
+  var h = '<button class="linkbtn" data-act="olback">‹ Online</button>';
+  h += '<div class="v7top"><div><small>' + esc(isHybrid(st) ? 'Híbrido' : 'Online') + ' · ' + esc(stuLine(sid, st)) + '</small><h1>' + esc(st.name) + '</h1></div>' + (r ? '<span class="v7chip">' + r.done + '/' + r.plan + ' na semana</span>' : '') + '</div>';
+  // semana
+  var L = LANG === 'en' ? ['M', 'T', 'W', 'T', 'F', 'S', 'S'] : ['S', 'T', 'Q', 'Q', 'S', 'S', 'D'], ss = sessionsOf(sid).filter(function (c) { return progress(c).started; });
+  h += '<div class="card v7att"><div class="v7h"><b>Esta semana</b></div><div class="v7wkline">';
+  for (var i = 0; i < 7; i++) { var d = addDays(mon, i), dn = ss.filter(function (c) { return c.L.date === d; }), ok = dn.some(function (c) { return progress(c).done; }); h += '<span class="' + (ok ? 'd' : dn.length ? 'p' : '') + (d === today ? ' td' : '') + (d > today ? ' fu' : '') + '"><small>' + L[i] + '</small><b>' + (ok ? '✓' : dn.length ? '◐' : +d.slice(8)) + '</b></span>'; }
+  h += '</div>' + (r ? '<p class="v7meta ' + (r.st === 'late' ? 'late' : '') + '">' + esc(r.sub) + '</p>' : '') + '</div>';
+  // mensagem da semana (resumo + mensagem pronta)
+  var wk = weekKey(sid, mon);
+  h += '<div class="card v7att"><div class="v7h"><b>' + (r && !r.tw ? 'Mensagem para retomar' : 'Resumo e mensagem da semana') + '</b></div>';
+  if (AIQ[wk]) h += '<div class="ai muted">Preparando…</div>';
+  else if (docs['notes/' + wk] && docs['notes/' + wk].out) h += aiOutHTML(docs['notes/' + wk].out, st) + (SAMPLE ? '<button class="linkbtn" data-act="olai" data-kind="week" data-sid="' + esc(sid) + '" data-k="' + esc(wk) + '" data-mon="' + mon + '">Refazer</button>' : '');
+  else if (SAMPLE) h += (AIFAIL[wk] ? '<p class="muted">Não consegui gerar agora.</p>' : '') + '<button class="v7main v7full" data-act="olai" data-kind="week" data-sid="' + esc(sid) + '" data-k="' + esc(wk) + '" data-mon="' + mon + '">✦ ' + (r && !r.tw ? 'Gerar mensagem para retomar' : 'Gerar resumo e mensagem') + '</button>';
+  else h += '<p class="muted">A AI não está disponível agora.</p>';
+  h += '</div>';
+  // treinos recentes
+  var rec = ss.filter(function (c) { return progress(c).done || (c.L.date || '') >= addDays(today, -7); }).slice(-6).reverse();
+  var pend = rec.filter(function (c) { return progress(c).done && !seen[c.id] && (c.L.date || '') >= addDays(today, -7); });
+  h += '<div class="sec v7sec"><h2>Treinos recentes' + (pend.length ? '<span>' + pend.length + ' para revisar</span>' : '') + '</h2>';
+  if (!rec.length) h += '<div class="card v7att"><p class="muted">Nenhum treino registrado ainda.</p></div>';
+  if (rec.length && !pend.length) h += '<p class="v7ok2" style="padding:0 4px 8px">Nada para revisar ✓</p>';
+  var old = rec.filter(function (c) { return pend.indexOf(c) < 0; }).slice(0, 4);
+  pend.forEach(function (c) {
+    var p = progress(c), isPend = true;
+    h += '<div class="card v7att v7sess' + (isPend ? ' pend' : '') + '"><div class="v7h"><b>' + esc(c.short || 'Treino') + '</b><small>' + esc(fmtDate(c.L.date)) + ' · ' + esc(whenTxt(c.L.date)) + '</small></div>';
+    h += '<p class="v7meta">' + p.got + ' de ' + p.total + ' séries' + (p.done ? ' · concluído' : ' · em andamento') + (c.L.autoDone ? ' (fechado automático)' : '') + '</p>';
+    if (c.L.note) h += '<p class="olq">“' + esc(c.L.note) + '”</p>';
+    if (p.done) h += aiSlot(c.id, 'sess', sid);
+    h += '<div class="v7nb2"><button class="chipbtn" data-act="olview" data-sid="' + esc(sid) + '" data-key="' + esc(c.key) + '" data-id="' + esc(c.id) + '">Ver treino</button><button class="v7mini-btn" data-act="olok" data-id="' + esc(c.id) + '">✓ Marcar como revisado</button></div></div>';
+  });
+  if (old.length) h += '<div class="card v7list">' + old.map(function (c) {
+    var p = progress(c);
+    return '<button class="v7srow" data-act="olview" data-sid="' + esc(sid) + '" data-key="' + esc(c.key) + '" data-id="' + esc(c.id) + '"><span class="v7ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg></span><span class="v7tt"><b>' + esc(c.short || 'Treino') + '</b><small>' + esc(fmtDate(c.L.date)) + ' · ' + p.got + ' de ' + p.total + ' séries' + (seen[c.id] ? ' · revisado' : '') + (c.L.note ? ' · 💬' : '') + '</small></span><span class="v7chev" aria-hidden="true">›</span></button>';
+  }).join('') + '</div>';
+  h += '</div>';
+  h += '<div class="v7nb2" style="margin:4px 0 16px">' + (st.phone ? '<a class="v7mini-btn v7wa" href="' + esc(waLink(st, 'Oi ' + firstName(st) + '! ')) + '" target="_blank" rel="noopener">Abrir WhatsApp</a>' : '') + '<button class="chipbtn" data-act="ovopen" data-sid="' + esc(sid) + '">Perfil completo</button></div>';
+  return h;
+}
+/* gera sozinho a análise dos treinos pendentes desse aluno, um por vez */
+function olAutoAI(sid) {
+  if (!SAMPLE || isStu() || ui.olsid !== sid || Object.keys(AIQ).length) return;
+  var seen = docs['meta/seen'] || {}, wk7 = addDays(todayISO(), -7);
+  var c = sessionsOf(sid).filter(function (c) { return progress(c).done && (c.L.date || '') >= wk7 && !seen[c.id] && !docs['notes/' + c.id] && !AIFAIL[c.id]; }).pop();
+  if (c) analyzeSession(sid, c.id);
+}
+Object.assign(actions, {
+  olf: function (t) { ui.olf = ui.olf === t.dataset.v ? '' : t.dataset.v; render(true); },
+  olsid: function (t) { ui.olsid = t.dataset.sid; render(true); window.scrollTo(0, 0); },
+  olback: function () { ui.olsid = null; render(true); window.scrollTo(0, 0); },
+  olall: function () { ui.olAll = true; render(true); },
+  olok: function (t) { var p = {}; p[t.dataset.id] = new Date().toISOString(); patchDoc('meta/seen', p); render(true); }
+});
 Object.assign(actions, {
   agview: function () { ui.agv = true; ag.day = null; render(true); window.scrollTo(0, 0); },
   agclose: function () { ui.agv = false; ag.day = null; render(true); },
@@ -5725,7 +5835,7 @@ Object.assign(I18N, {
   'Nenhum treino no período.': 'No sessions in this period.', 'Ninguém aqui.': 'Nobody here.', 'sem treinos registrados': 'no sessions logged', 'hoje': 'today', 'ontem': 'yesterday',
   'Treino de hoje': "Today's session", 'Treino de hoje concluído ✓': "Today's session done ✓", 'Hoje é dia de descanso': 'Today is a rest day', 'Hoje é dia de descanso · próximo treino': 'Rest day today · next session', 'Seu próximo treino': 'Your next session', 'Semana completa ✓': 'Week complete ✓', 'Semana completa': 'Week complete',
   'Continuar treino': 'Continue session', 'Treinar mesmo assim': 'Train anyway', 'Treinar': 'Train', 'Ver treinos': 'See sessions', 'Todos os treinos desta semana foram feitos. Bom trabalho!': 'Every session this week is done. Great work!',
-  'Esta semana': 'This week', 'Sessão do dia': "Today's session", 'Em preparação': 'Being prepared', 'Seu programa': 'Your program', 'Treino com o Victor': 'Session with Victor', 'Montada na hora pelo Victor': 'Built on the spot by Victor', 'Seu treino é montado na hora a partir da sua estrutura.': 'Your session is built on the spot from your structure.', 'Seu treinador ainda está preparando o seu programa.': 'Your coach is still preparing your program.',
+  'Esta semana': 'This week', 'Sessão do dia': "Today's session", 'treinaram': 'trained', 'com atenção': 'need attention', 'resumo pronto': 'summary ready', '⚠ atenção': '⚠ attention', 'Ver aluno': 'View client', 'Resumo da semana': 'Weekly summary', 'não treinou': 'did not train', 'Sem treinos nesta semana.': 'No sessions this week.', 'Em preparação': 'Being prepared', 'Seu programa': 'Your program', 'Treino com o Victor': 'Session with Victor', 'Montada na hora pelo Victor': 'Built on the spot by Victor', 'Seu treino é montado na hora a partir da sua estrutura.': 'Your session is built on the spot from your structure.', 'Seu treinador ainda está preparando o seu programa.': 'Your coach is still preparing your program.',
   'Para fazer': 'To do', 'Responda o questionário inicial': 'Answer the initial questionnaire', 'Leva uns 5 minutos e ajuda a ajustar o seu treino': 'It takes about 5 minutes and helps tailor your training',
   'Registre as medidas de fim de ciclo': 'Log your end-of-cycle measurements', 'Registre suas medidas e fotos iniciais': 'Log your starting measurements and photos', 'Peso, medidas e fotos de frente, lado e costas': 'Weight, measurements and front, side and back photos',
   'Último treino': 'Last session', 'Para a próxima': 'For next time', 'Atividade diária': 'Daily activity', 'Sem treinar há': 'No training for'
