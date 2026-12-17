@@ -821,9 +821,9 @@ html[data-theme="dark"] .bm .m0 { fill: #43474C; }
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="VMC App">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<script>window.VMC_BUILD="1797512614";</script>
+<script>window.VMC_BUILD="1797513079";</script>
 <script src="vendor/supabase.js"></script>
-<script src="supa.js?v=1797512614"></script>
+<script src="supa.js?v=1797513079"></script>
 </head>
 <body>
 <header class="top">
@@ -4453,8 +4453,8 @@ function analyzeSession(sid, id) {
   runAI(id, prompt, { kind: 'sess', sid: sid, log: id, forT: L.updatedAt || '' });
 }
 function analyzeWeek(sid, mon) {
-  var end = addDays(mon, 6), ss = sessionsOf(sid).filter(function (c) { return progress(c).started && c.L.date >= mon && c.L.date <= end; });
-  var st = stu(sid) || {}, plan = weekPlanned(sid), prompt = aiRules(sid) + '\n\nPerfil:\n' + profileText(sid) + '\nAtendimento: ' + (isOnline(st) ? 'online (treina sozinho, o Victor acompanha pelo app)' : 'presencial (treina com o Victor)') +
+  var st = stu(sid) || {}, hyb = isHybrid(st), end = addDays(mon, 6), ss = sessionsOf(sid).filter(function (c) { return progress(c).started && c.L.date >= mon && c.L.date <= end && (!hyb || c.solo); });
+  var plan = hyb ? olPlanned(sid, st) : weekPlanned(sid), prompt = aiRules(sid) + '\n\nPerfil:\n' + profileText(sid) + '\nAtendimento: ' + (hyb ? 'híbrido: treina com o Victor e faz um plano extra sozinho. Analise SÓ os treinos do plano sozinho abaixo; os treinos com o Victor não entram' : isOnline(st) ? 'online (treina sozinho, o Victor acompanha pelo app)' : 'presencial (treina com o Victor)') +
     '\n\nSemana de ' + fmtDate(mon) + ' a ' + fmtDate(end) + ': ' + ss.length + ' treino(s) registrado(s)' + (plan ? ' de ' + plan + ' planejados' : '') + '.\n\n' + (ss.length ? ss.map(sessText).join('\n\n') : '(nenhum treino registrado)') +
     '\n\nFormato: {"resumo":"1 a 2 frases: aderência e como o aluno está evoluindo","atencao":["no máximo 2 pontos que pedem ação do Victor; vazio se nada"],"mensagem":"mensagem pronta para o Victor mandar ao aluno sobre a semana, 2 a 4 frases curtas, no tom descrito; se não treinou, uma mensagem leve para retomar"}';
   runAI(weekKey(sid, mon), prompt, { kind: 'week', sid: sid, week: mon });
@@ -5393,7 +5393,10 @@ Object.assign(I18N, {
 /* ================= v4.3 · Início (treinador e aluno) ================= */
 var WD_KEYS = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
 function dayDiff(a, b) { return Math.round((parseISO(b) - parseISO(a)) / 864e5); }
-function isOnline(st) { return st.atend ? st.atend !== 'pres' : !!(st.uid || st.invite); }
+function isOnline(st) { return !!st.atend && st.atend !== 'pres'; }
+/* treinos que contam no acompanhamento online: para híbrido, só os do plano sozinho */
+function olSess(sid, st) { var ss = sessionsOf(sid).filter(function (c) { return progress(c).started; }); return isHybrid(st) ? ss.filter(function (c) { return c.solo; }) : ss; }
+function olPlanned(sid, st) { if (isHybrid(st)) { var tp = todayPlan(sid, soloView(st)); return tp.kind === 'program' ? tp.items.length : 2; } return weekPlanned(sid); }
 function planInfo(st, sid) {
   if (st.mode !== 'program') return { kind: 'structure' };
   if (!st.program) return { kind: 'none' };
@@ -5612,8 +5615,8 @@ function doneToday(sid) { var day = todayISO(); return sessionsOf(sid).some(func
 function onlineStats() {
   var today = todayISO(), mon = mondayOf(today), wdi = (parseISO(today).getDay() + 6) % 7, rows = [];
   stuList().filter(function (x) { return !x.d.archived && isOnline(x.d); }).forEach(function (x) {
-    var ss = sessionsOf(x.id).filter(function (c) { return progress(c).started; }), wk = ss.filter(function (c) { return (c.L.date || '') >= mon; });
-    var done = wk.filter(function (c) { return progress(c).done || progress(c).got > 0; }).length, plan = weekPlanned(x.id) + (x.d.solo ? 2 : 0) || Math.max(done, 2);
+    var ss = olSess(x.id, x.d), wk = ss.filter(function (c) { return (c.L.date || '') >= mon; });
+    var done = wk.filter(function (c) { return progress(c).done || progress(c).got > 0; }).length, plan = olPlanned(x.id, x.d) || Math.max(done, 2);
     var ls = ss[ss.length - 1], since = ls ? dayDiff(ls.L.date, today) : 999, notes = wk.filter(function (c) { return c.L.note; }).length;
     var expect = Math.floor(plan * (wdi + 1) / 7), st = since >= 7 ? 'late' : done >= expect ? 'ok' : 'mid';
     var sub = since >= 999 ? 'Ainda não treinou' : since >= 7 ? since + ' dias sem treinar' : (since === 0 ? 'Treinou hoje' : since === 1 ? 'Treinou ontem' : 'Treinou há ' + since + ' dias') + (ls ? ' · ' + (ls.short || '') : '');
@@ -5712,7 +5715,7 @@ function olStuHTML(sid) {
   var h = '<button class="linkbtn" data-act="olback">‹ Online</button>';
   h += '<div class="v7top"><div><small>' + esc(isHybrid(st) ? 'Híbrido' : 'Online') + ' · ' + esc(stuLine(sid, st)) + '</small><h1>' + esc(st.name) + '</h1></div>' + (r ? '<span class="v7chip">' + r.done + '/' + r.plan + ' na semana</span>' : '') + '</div>';
   // semana
-  var L = LANG === 'en' ? ['M', 'T', 'W', 'T', 'F', 'S', 'S'] : ['S', 'T', 'Q', 'Q', 'S', 'S', 'D'], ss = sessionsOf(sid).filter(function (c) { return progress(c).started; });
+  var L = LANG === 'en' ? ['M', 'T', 'W', 'T', 'F', 'S', 'S'] : ['S', 'T', 'Q', 'Q', 'S', 'S', 'D'], ss = olSess(sid, st);
   h += '<div class="card v7att"><div class="v7h"><b>Esta semana</b></div><div class="v7wkline">';
   for (var i = 0; i < 7; i++) { var d = addDays(mon, i), dn = ss.filter(function (c) { return c.L.date === d; }), ok = dn.some(function (c) { return progress(c).done; }); h += '<span class="' + (ok ? 'd' : dn.length ? 'p' : '') + (d === today ? ' td' : '') + (d > today ? ' fu' : '') + '"><small>' + L[i] + '</small><b>' + (ok ? '✓' : dn.length ? '◐' : +d.slice(8)) + '</b></span>'; }
   h += '</div>' + (r ? '<p class="v7meta ' + (r.st === 'late' ? 'late' : '') + '">' + esc(r.sub) + '</p>' : '') + '</div>';
@@ -5751,7 +5754,7 @@ function olStuHTML(sid) {
 function olAutoAI(sid) {
   if (!SAMPLE || isStu() || ui.olsid !== sid || Object.keys(AIQ).length) return;
   var seen = docs['meta/seen'] || {}, wk7 = addDays(todayISO(), -7);
-  var c = sessionsOf(sid).filter(function (c) { return progress(c).done && (c.L.date || '') >= wk7 && !seen[c.id] && !docs['notes/' + c.id] && !AIFAIL[c.id]; }).pop();
+  var c = olSess(sid, stu(sid) || {}).filter(function (c) { return progress(c).done && (c.L.date || '') >= wk7 && !seen[c.id] && !docs['notes/' + c.id] && !AIFAIL[c.id]; }).pop();
   if (c) analyzeSession(sid, c.id);
 }
 Object.assign(actions, {
