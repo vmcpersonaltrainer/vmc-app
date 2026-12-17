@@ -800,9 +800,9 @@ html[data-theme="dark"] .bm .m0 { fill: #43474C; }
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="VMC App">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<script>window.VMC_BUILD="1797490818";</script>
+<script>window.VMC_BUILD="1797490827";</script>
 <script src="vendor/supabase.js"></script>
-<script src="supa.js?v=1797490818"></script>
+<script src="supa.js?v=1797490827"></script>
 </head>
 <body>
 <header class="top">
@@ -5576,7 +5576,7 @@ function coachHome7() {
   var semana = 0; stuList().forEach(function (x) { sessionsOf(x.id).forEach(function (c) { if ((c.L.date || '') >= mon && progress(c).done) semana++; }); });
   var os = onlineStats();
   h += '<div class="sec v7sec"><h2>Resumo</h2><div class="v7tiles">' + (MCP && ag.events ? '<div class="card v7t"><b>' + dadas + '<i>/' + evs.length + '</i></b><small>aulas dadas hoje</small></div>' : '') + '<div class="card v7t"><b>' + semana + '</b><small>treinos na semana</small></div>';
-  h += '<button class="card v7t v7wide" data-tab="online">' + ringSVG(os.act, os.n, 52, 7) + '<span class="v7tt"><b>Online: ' + os.spct + '% treinaram</b><small>' + os.act + ' de ' + os.n + ' alunos na semana · ' + os.done + '/' + os.plan + ' treinos' + (os.notes ? ' · ' + os.notes + ' recado' + (os.notes > 1 ? 's' : '') : '') + '</small></span><span class="v7go">Detalhar ›</span></button></div></div>';
+  h += '<button class="card v7t v7wide" data-tab="online">' + ringSVG(os.act, os.n, 52, 7) + '<span class="v7tt"><b>Online: ' + os.spct + '% treinaram</b><small>' + os.act + ' de ' + os.n + ' alunos · ' + os.done + '/' + os.plan + ' treinos' + (os.notes ? ' · ' + os.notes + ' recado' + (os.notes > 1 ? 's' : '') : '') + '</small></span><span class="v7go">Detalhar ›</span></button></div></div>';
   // atenção
   var al = []; stuList().forEach(function (x) { if (!x.d.archived) al = al.concat(alertsFor(x.id, x.d)); });
   al.sort(function (a, b) { return a.w - b.w; });
@@ -5601,7 +5601,7 @@ function onlineHTML() {
   var os = onlineStats();
   var h = '<div class="v7top"><div><small>Acompanhamento</small><h1>Online</h1></div><span class="v7chip">' + os.rows.length + ' aluno' + (os.rows.length === 1 ? '' : 's') + '</span></div>';
   if (!os.rows.length) return h + '<div class="card" style="padding:16px"><p class="muted">Nenhum aluno marcado como online ou híbrido. Marque o campo Atendimento no cadastro do aluno.</p></div>';
-  h += '<div class="v7next"><span class="v7lh"><small class="v7lab">ONLINE · ESTA SEMANA</small><small>' + (os.left > 0 ? 'faltam ' + os.left + ' dia' + (os.left > 1 ? 's' : '') : 'último dia') + '</small></span><div class="v7nr"><span class="v7rg sm">' + ringSVG(os.act, os.n, 76, 9, true) + '<span><b>' + os.spct + '%</b></span></span><span class="v7nt"><b>' + os.act + ' de ' + os.n + ' alunos treinaram</b><span>adesão da semana' + (os.n - os.act ? ' · ' + (os.n - os.act) + ' ainda não' : '') + '</span></span></div><div class="v7mini"><span><b>' + os.done + '/' + os.plan + '</b><small>treinos · ' + os.pct + '%</small></span><span><b>' + os.ok + '</b><small>em dia</small></span><span><b>' + os.late + '</b><small>atrasado' + (os.late === 1 ? '' : 's') + '</small></span><span><b>' + os.notes + '</b><small>recado' + (os.notes === 1 ? '' : 's') + '</small></span></div></div>';
+  h += '<div class="v7next"><span class="v7lh"><small class="v7lab">ONLINE · ESTA SEMANA</small><small>' + (os.left > 0 ? 'faltam ' + os.left + ' dia' + (os.left > 1 ? 's' : '') : 'último dia') + '</small></span><div class="v7nr"><span class="v7rg sm">' + ringSVG(os.act, os.n, 76, 9, true) + '<span><b>' + os.spct + '%</b></span></span><span class="v7nt"><b>' + os.act + ' de ' + os.n + ' alunos treinaram</b><span>adesão da semana' + (os.n - os.act ? ' · ' + (os.n - os.act) + ' ainda não' : '') + '</span></span></div><div class="v7mini"><span><b>' + os.done + '/' + os.plan + '</b><small>treinos</small></span><span><b>' + os.ok + '</b><small>em dia</small></span><span><b>' + os.late + '</b><small>atrasado' + (os.late === 1 ? '' : 's') + '</small></span><span><b>' + os.notes + '</b><small>recado' + (os.notes === 1 ? '' : 's') + '</small></span></div></div>';
   h += '<div class="card v7list"><div class="v7h"><b>Alunos online</b><small>semana · último treino</small></div>' + os.rows.map(function (r) {
     var pct = r.plan ? Math.round(100 * r.done / r.plan) : 0;
     return '<button class="v7srow" data-act="ovopen" data-sid="' + esc(r.id) + '"><span class="v7av">' + esc(ini(r.d.name)) + '<i class="v7dot ' + r.st + '"></i></span><span class="v7tt"><span class="v7l1"><b>' + esc(r.d.name) + '</b><b>' + r.done + '/' + r.plan + '</b></span><span class="v7bar"><i class="' + r.st + '" style="width:' + pct + '%"></i></span><small class="' + (r.st === 'late' ? 'late' : '') + '">' + esc(r.sub) + '</small></span></button>';
