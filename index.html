@@ -548,6 +548,53 @@ body.stu .who { display: none; }
 .ovst .nxt b span { font-size:14px; color:var(--ink-2); font-weight:600; } .ovst { margin:4px 0 6px; } .ovst .nxt { background:var(--card); border:1px solid var(--line); }
 .ovnote { padding:4px 14px 10px; font-size:13.5px; } .ovai { padding:0 14px 12px; } .item .t b.ovq, .ovq { font-weight:500; font-size:13.5px; }
 .ovt { text-align:left; display:flex; flex-direction:column; align-items:flex-start; padding:0; flex:1; min-width:0; } .cbx { display:inline-flex; width:18px; height:18px; border-radius:5px; border:1.5px solid var(--ink); align-items:center; justify-content:center; font-size:12px; font-weight:700; } .ctog[aria-pressed="true"] .cbx { background:var(--ink); color:var(--card); }
+
+/* v7 · menu embaixo */
+#tabs.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; margin: 0; border-radius: 0; background: var(--card); border-top: 1px solid var(--line); padding: 6px 8px calc(8px + env(safe-area-inset-bottom)); display: flex; justify-content: center; gap: 0; }
+#tabs.tabs button { flex: 1; max-width: 110px; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 0 4px; font-size: 11px; font-weight: 500; color: var(--muted); border-radius: 12px; background: none; }
+#tabs.tabs button svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#tabs.tabs button[aria-selected="true"] { background: none; color: var(--ink); font-weight: 700; }
+body:not(.stu) #tabs [data-tab="evolucao"], body.stu #tabs [data-tab="online"] { display: none; }
+main.wrap { padding-bottom: calc(90px + env(safe-area-inset-bottom)); }
+#rest { bottom: calc(84px + env(safe-area-inset-bottom)); }
+/* v7 · telas */
+.v7top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 16px 0 14px; }
+.v7top h1 { font-size: 26px; font-weight: 700; letter-spacing: -.5px; margin: 0; } .v7top small { color: var(--muted); font-size: 13px; }
+.v7chip { font-size: 12px; font-weight: 600; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; white-space: nowrap; color: inherit; }
+.v7ring { display: flex; align-items: center; gap: 18px; padding: 18px; border-radius: 24px; margin-bottom: 12px; }
+.v7rg { position: relative; flex: none; display: flex; } .v7rg > span { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.v7rg b { font-size: 28px; font-weight: 700; line-height: 1; } .v7rg b i { font-style: normal; font-size: 16px; color: var(--muted); } .v7rg small { font-size: 11px; color: var(--muted); }
+.v7rg.sm b { font-size: 18px; color: #fff; }
+.v7rt { display: flex; flex-direction: column; gap: 8px; min-width: 0; } .v7rt > b { font-size: 16px; } .v7rt small { font-size: 12px; color: var(--ink-2); }
+.v7days { display: flex; gap: 6px; flex-wrap: wrap; } .v7days button { width: 34px; height: 34px; border-radius: 10px; background: var(--paper, #f2f2f0); color: var(--muted); font-weight: 700; font-size: 13px; border: 2px solid transparent; }
+.v7days button.d { background: var(--fill); color: var(--on-fill); } .v7days button.nx { border-color: var(--ink); color: var(--ink); background: var(--card); }
+.v7next { display: flex; flex-direction: column; gap: 14px; width: 100%; box-sizing: border-box; text-align: left; background: #24272A; color: #fff; border-radius: 24px; padding: 18px; margin-bottom: 12px; border: 0; font: inherit; }
+.v7lh { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; background: none; border: 0; padding: 0; color: inherit; font: inherit; width: 100%; text-align: left; } .v7lh small { font-size: 12px; color: #D9D8D6; }
+.v7lab, .v7nt small { font-size: 11px !important; letter-spacing: 1.4px; font-weight: 600; color: #B9B9BB !important; }
+.v7big { font-size: 22px; font-weight: 600; } .v7sub { font-size: 13px; color: #B9B9BB; }
+.v7nr { display: flex; align-items: center; gap: 14px; } .v7tile { width: 64px; height: 64px; border-radius: 18px; background: #fff; color: #24272A; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 700; flex: none; } .v7tile.v7time { font-size: 17px; }
+.v7nt { display: flex; flex-direction: column; gap: 2px; min-width: 0; } .v7nt b { font-size: 20px; font-weight: 600; } .v7nt > span { font-size: 13px; color: #B9B9BB; }
+.v7nb { display: flex; gap: 8px; } .v7main { flex: 1.6; height: 50px; border: 0; border-radius: 14px; background: #fff; color: #24272A; font: inherit; font-size: 15px; font-weight: 600; }
+.v7ghost { flex: 1; height: 50px; border-radius: 14px; border: 1px solid rgba(255,255,255,.28); background: none; color: #fff; font: inherit; font-size: 14px; font-weight: 500; }
+.v7ok { align-self: flex-start; font-size: 12px; font-weight: 600; color: #24272A; background: #D9F0E0; border-radius: 999px; padding: 3px 10px; }
+.v7full { width: 100%; background: var(--fill); color: var(--on-fill); margin: 4px 0 12px; }
+.v7heat { padding: 16px 18px; border-radius: 22px; margin-bottom: 12px; } .v7h { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 10px; } .v7h b { font-size: 15px; } .v7h small { font-size: 12px; color: var(--muted); }
+.v7cells { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; } .v7cells i { height: 22px; border-radius: 6px; background: var(--track); } .v7cells i.on { background: var(--fill); } .v7cells i.fut { opacity: .4; } .v7cells i.td { outline: 2px solid var(--ink); outline-offset: 1px; }
+.v7sec h2 { margin-bottom: 8px; } .v7tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.v7t { padding: 14px; border-radius: 20px; display: flex; flex-direction: column; gap: 2px; text-align: left; color: inherit; font: inherit; border: 1px solid var(--line); } .v7t b { font-size: 24px; font-weight: 700; } .v7t b i { font-style: normal; font-size: 14px; color: var(--muted); } .v7t small { font-size: 12px; color: var(--ink-2); }
+.v7wide { grid-column: span 2; flex-direction: row; align-items: center; gap: 14px; } .v7wide .v7tt b { font-size: 15px; } .v7go { font-size: 13px; font-weight: 600; white-space: nowrap; }
+.v7tt { display: flex; flex-direction: column; flex: 1; min-width: 0; gap: 2px; }
+.v7att, .v7list { padding: 14px 16px; border-radius: 22px; margin: 12px 0; }
+.v7row, .v7srow { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 9px 0; border: 0; border-top: 1px solid var(--line); background: none; color: inherit; font: inherit; }
+.v7row .v7tt b, .v7srow .v7tt b { font-size: 14px; font-weight: 600; } .v7row small, .v7srow small { font-size: 12px; color: var(--ink-2); } .v7srow small.late { color: #B4532A; }
+.v7dot { width: 10px; height: 10px; border-radius: 50%; background: #9A9A9C; flex: none; display: inline-block; } .v7dot.ok { background: #2F7D4F; } .v7dot.late { background: #B4532A; }
+.v7av { position: relative; width: 38px; height: 38px; border-radius: 50%; background: var(--track); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; flex: none; } .v7av .v7dot { position: absolute; right: -1px; bottom: -1px; width: 11px; height: 11px; border: 2px solid var(--card); }
+.v7l1 { display: flex; justify-content: space-between; gap: 8px; } .v7bar { height: 5px; border-radius: 99px; background: var(--track); display: block; margin: 3px 0; } .v7bar i { display: block; height: 5px; border-radius: 99px; background: var(--fill); } .v7bar i.late { background: #B4532A; }
+.v7mini { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .v7mini span { background: rgba(255,255,255,.08); border-radius: 14px; padding: 8px 10px; display: flex; flex-direction: column; } .v7mini b { font-size: 17px; } .v7mini small { font-size: 11px; color: #D9D8D6; }
+.v7wk { display: flex; align-items: center; gap: 4px; margin-bottom: 12px; } .v7wkd { flex: 1; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; }
+.v7wkd button { border: 0; border-radius: 14px; padding: 8px 0; background: none; color: inherit; font: inherit; display: flex; flex-direction: column; align-items: center; } .v7wkd button small { font-size: 11px; color: var(--muted); } .v7wkd button b { font-size: 16px; }
+.v7wkd button.on { background: var(--fill); color: var(--on-fill); } .v7wkd button.on small { color: var(--on-fill-2); } .v7wkd button.td:not(.on) b { text-decoration: underline; }
+.v7more { display: block; margin: 4px 0 16px; } .v7link { cursor: pointer; } .v7btn { cursor: pointer; }
 .pl { padding: 0 14px; }
 .pl-row { display:flex; gap:12px; align-items:flex-start; width:100%; text-align:left; background:none; border:0; border-top:1px solid var(--line); padding:14px 0; color:inherit; font:inherit; }
 .pl > .pl-row:first-child { border-top:0; }
@@ -736,12 +783,13 @@ html[data-theme="dark"] .bm .m0 { fill: #43474C; }
 <main class="wrap">
   <div id="banner" class="banner" hidden></div>
   <div class="tabs" role="tablist" id="tabs">
-    <button role="tab" data-tab="inicio">Início</button>
-    <button role="tab" data-tab="treinar">Treinar</button>
-    <button role="tab" data-tab="evolucao">Evolução</button>
-    <button role="tab" data-tab="alunos">Alunos</button>
-    <button role="tab" data-tab="programas">Programas</button>
-    <button role="tab" data-tab="quiz">Questionário</button>
+    <button role="tab" data-tab="inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z" fill="currentColor" stroke="none"/></svg><span class="tl">Início</span></button>
+    <button role="tab" data-tab="online"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="tl">Online</span></button>
+    <button role="tab" data-tab="treinar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4M6 7v10M18 7v10M21 10v4M6 12h12"/></svg><span class="tl">Treinar</span></button>
+    <button role="tab" data-tab="evolucao"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg><span class="tl">Evolução</span></button>
+    <button role="tab" data-tab="alunos"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.3-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.6c2 .6 3.2 2.5 3.6 5.4"/></svg><span class="tl">Alunos</span></button>
+    <button role="tab" data-tab="programas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 9h8M8 13h8M8 17h5"/></svg><span class="tl">Programas</span></button>
+    <button role="tab" data-tab="quiz"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span class="tl">Questionário</span></button>
   </div>
   <div id="pvbar"></div>
   <div id="app"><div class="loading">Carregando…</div></div>
@@ -2898,11 +2946,12 @@ function render(force) {
   if (PREVIEW && !stu(PREVIEW)) PREVIEW = null;
   document.body.classList.toggle('stu', !!(STU || PREVIEW));
   if (STU || PREVIEW) { ui.sid = STU ? STU.sid : PREVIEW; ui.pair = null; ui.backPair = null; if (['treinar', 'evolucao', 'quiz', 'inicio'].indexOf(ui.tab) < 0) ui.tab = 'inicio'; }
-  var tl = { inicio: 'Início', treinar: isStu() ? 'Treino' : 'Treinar', evolucao: isStu() ? 'Progresso' : 'Evolução', alunos: 'Alunos', programas: 'Programas', quiz: 'Questionário' }; $$('#tabs button').forEach(function (b) { if (tl[b.dataset.tab] && b.textContent !== tr(tl[b.dataset.tab])) b.textContent = tl[b.dataset.tab]; });
+  var tl = { inicio: 'Início', online: 'Online', treinar: isStu() ? 'Treino' : 'Treinar', evolucao: isStu() ? 'Progresso' : 'Evolução', alunos: 'Alunos', programas: 'Programas', quiz: 'Questionário' }; $$('#tabs button').forEach(function (b) { var sp = $('.tl', b); if (sp && tl[b.dataset.tab] && sp.textContent !== tr(tl[b.dataset.tab])) sp.textContent = tl[b.dataset.tab]; });
   if (!confirmed && !timedOut && !localOnly) { app.innerHTML = '<div class="loading">Carregando…</div>'; return; }
   schedSync();
   var pvb = $('#pvbar'); if (pvb) pvb.innerHTML = previewBarHTML();
-  if (ui.tab === 'inicio') app.innerHTML = isStu() ? stuHomeHTML() : ui.wkv ? weekPageHTML() : coachHomeHTML();
+  if (ui.tab === 'inicio') app.innerHTML = isStu() ? stuHomeHTML() : ui.wkv ? weekPageHTML() : ui.agv ? agendaPage7() : coachHome7();
+  else if (ui.tab === 'online') app.innerHTML = isStu() ? stuHomeHTML() : ui.wkv ? weekPageHTML() : onlineHTML();
   else if (ui.tab === 'treinar') app.innerHTML = treinarHTML();
   else if (ui.tab === 'evolucao') { app.innerHTML = evoWithProgress(); bindBars(); }
   else if (ui.tab === 'quiz') app.innerHTML = quizHTML();
@@ -2987,7 +3036,7 @@ document.addEventListener('change', function (e) {
 });
 document.addEventListener('click', function (e) {
   var t = e.target.closest('button'); if (!t) return;
-  if (t.dataset.tab) { ui.ov = null; if (t.dataset.tab !== 'alunos') { ui.edit = null; draft = null; } if (t.dataset.tab !== 'programas') ui.pid = null; go(t.dataset.tab); return; }
+  if (t.dataset.tab) { ui.ov = null; ui.agv = false; ui.wkv = false; ui.oldHome = false; ui.sv = null; ui.cal = false; if (t.dataset.tab !== 'alunos') { ui.edit = null; draft = null; } if (t.dataset.tab !== 'programas') ui.pid = null; go(t.dataset.tab); return; }
   if (t.dataset.week) { navOf(ui.sid).week = Number(t.dataset.week); navOf(ui.sid).day = null; tgOpen = null; saveUi(); render(true); return; }
   if (t.dataset.day) { navOf(ui.sid).day = t.dataset.day; tgOpen = null; saveUi(); render(true); return; }
   if (t.dataset.sk) { navOf(ui.sid).sk = t.dataset.sk; navOf(ui.sid).choose = false; tgOpen = null; delArm = null; saveUi(); render(true); return; }
@@ -5383,10 +5432,128 @@ Object.assign(actions, {
   hsv: function (t) { ui.sv = { key: t.dataset.key, past: !!t.dataset.past }; render(true); window.scrollTo(0, 0); },
   hsvx: function () { ui.sv = null; render(true); }
 });
+/* ================= v7 · novo visual (menu embaixo, início do aluno e do treinador, aba Online) ================= */
+function ringSVG(done, total, size, stroke, light) {
+  var r = (size - stroke) / 2, c = 2 * Math.PI * r, f = total ? Math.min(1, done / total) : 0;
+  return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 ' + size + ' ' + size + '" aria-hidden="true"><circle cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" fill="none" stroke="' + (light ? 'rgba(255,255,255,.16)' : 'var(--track)') + '" stroke-width="' + stroke + '"/>' + (f ? '<circle cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" fill="none" stroke="' + (light ? '#fff' : 'var(--ink)') + '" stroke-width="' + stroke + '" stroke-linecap="round" stroke-dasharray="' + (c * f).toFixed(1) + ' ' + c.toFixed(1) + '" transform="rotate(-90 ' + size / 2 + ' ' + size / 2 + ')"/>' : '') + '</svg>';
+}
+function heatHTML(sid, title, link) {
+  var td = trainedDays(sid), today = todayISO(), start = addDays(mondayOf(today), -21), n = 0, cells = '';
+  for (var k = 0; k < 28; k++) { var d = addDays(start, k), on = !!td[d]; if (on) n++; cells += '<i class="' + (on ? 'on' : '') + (d > today ? ' fut' : '') + (d === today ? ' td' : '') + '"></i>'; }
+  return '<div class="card v7heat"><div class="v7h"><b>' + esc(title || 'Últimas 4 semanas') + '</b>' + (link ? '<button class="linkbtn" data-act="hcal">Calendário →</button>' : '<small>' + n + ' treinos</small>') + '</div><div class="v7cells">' + cells + '</div></div>';
+}
+function stuHome7(sid, st) {
+  var h = '<div class="v7top"><h1>Olá, ' + esc(firstName(st)) + '</h1>';
+  var tp = todayPlan(sid, st);
+  if (tp.kind === 'program') h += '<span class="v7chip">Semana ' + tp.wk + ' de ' + tp.nw + '</span>';
+  h += '</div>';
+  if (tp.kind !== 'program') return null;
+  var target = null, lbl = '', rest = false, doneTd = false;
+  if (tp.doneToday && (!tp.today || tp.today === tp.doneToday)) { target = tp.next; lbl = 'Próximo treino'; doneTd = true; }
+  else if (tp.today && !tp.today.p.done) { target = tp.today; lbl = 'Treino de hoje'; }
+  else if (tp.byWd) { target = tp.next; rest = true; lbl = 'Hoje é descanso · próximo'; }
+  else { target = tp.next; lbl = 'Próximo treino'; }
+  var nd = tp.items.filter(function (x) { return x.p.done; }).length, nt = tp.items.length;
+  h += '<div class="card v7ring"><div class="v7rg">' + ringSVG(nd, nt, 112, 12) + '<span><b>' + nd + '<i>/' + nt + '</i></b><small>treinos</small></span></div><div class="v7rt"><b>Esta semana</b><div class="v7days">' + tp.items.map(function (x) { return '<button data-act="hgo" data-hw="' + tp.wk + '" data-hd="' + esc(x.D.key) + '" class="' + (x.p.done ? 'd' : '') + (target && x.D.key === target.D.key ? ' nx' : '') + '" aria-label="' + esc(x.D.tab || x.D.key) + (x.p.done ? ' feito' : '') + '">' + esc(String(x.D.tab || x.D.key).slice(0, 2)) + '</button>'; }).join('') + '</div><small>' + (nd >= nt ? 'Semana completa ✓' : 'Faltam ' + (nt - nd) + ' para fechar a semana') + '</small></div></div>';
+  if (target) {
+    var D = target.D, c = target.c, ex = c ? allEx(c) : [], sets = 0; ex.forEach(function (e) { sets += T(c, e).sets; });
+    h += '<div class="v7next">' + (doneTd ? '<span class="v7ok">Treino de hoje concluído ✓</span>' : '') + '<div class="v7nr"><span class="v7tile">' + esc(String(D.tab || D.key).slice(0, 2)) + '</span><span class="v7nt"><small>' + esc(lbl.toUpperCase()) + '</small><b>' + esc(D.label || D.tab || D.key) + '</b><span>' + ex.length + ' exercícios · ' + sets + ' séries · ~' + (c ? minutesOf(c) : 45) + ' min</span></span></div>';
+    h += '<div class="v7nb">' + (c ? '<button class="v7ghost" data-act="hsv" data-key="' + esc(c.key) + '">Ver treino</button>' : '') + '<button class="v7main" data-act="hgo" data-hw="' + tp.wk + '" data-hd="' + esc(D.key) + '">' + (target.p.started ? 'Continuar' : rest ? 'Treinar mesmo assim' : 'Começar') + '</button></div></div>';
+  } else h += '<div class="v7next"><div class="v7nr"><span class="v7tile">✓</span><span class="v7nt"><small>SEMANA COMPLETA</small><b>Bom trabalho!</b><span>Todos os treinos desta semana foram feitos.</span></span></div><div class="v7nb"><button class="v7main" data-act="hgo">Ver treinos</button></div></div>';
+  h += heatHTML(sid, 'Últimas 4 semanas', true);
+  return { h: h, target: target };
+}
+/* ---------- treinador ---------- */
+function ptEvents() { return ((ag.events || []).filter(function (e) { return /^\s*PT\b/i.test(e.summary || '') && e.status !== 'cancelled'; })); }
+function evWho(e) { var out = []; evNames(e.summary).forEach(function (p) { matchStudents(p).forEach(function (x) { if (!out.some(function (o) { return o.id === x.id; })) out.push(x); }); }); return out; }
+function evTime(e) { var s = (e.start && (e.start.dateTime || e.start.date)) || ''; return s.length > 10 ? new Date(s) : null; }
+function hhmm(d) { return d ? ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2) : 'dia todo'; }
+function doneToday(sid) { var day = todayISO(); return sessionsOf(sid).some(function (c) { return progress(c).done && (c.L.date === day || isoDay(c.L.doneAt) === day); }); }
+function onlineStats() {
+  var today = todayISO(), mon = mondayOf(today), wdi = (parseISO(today).getDay() + 6) % 7, rows = [];
+  stuList().filter(function (x) { return !x.d.archived && isOnline(x.d); }).forEach(function (x) {
+    var ss = sessionsOf(x.id).filter(function (c) { return progress(c).started; }), wk = ss.filter(function (c) { return (c.L.date || '') >= mon; });
+    var done = wk.filter(function (c) { return progress(c).done || progress(c).got > 0; }).length, plan = weekPlanned(x.id) + (x.d.solo ? 2 : 0) || Math.max(done, 2);
+    var ls = ss[ss.length - 1], since = ls ? dayDiff(ls.L.date, today) : 999, notes = wk.filter(function (c) { return c.L.note; }).length;
+    var expect = Math.floor(plan * (wdi + 1) / 7), st = since >= 7 ? 'late' : done >= expect ? 'ok' : 'mid';
+    var sub = since >= 999 ? 'Ainda não treinou' : since >= 7 ? since + ' dias sem treinar' : (since === 0 ? 'Treinou hoje' : since === 1 ? 'Treinou ontem' : 'Treinou há ' + since + ' dias') + (ls ? ' · ' + (ls.short || '') : '');
+    if (notes) sub += ' · ' + notes + ' recado' + (notes > 1 ? 's' : '');
+    rows.push({ id: x.id, d: x.d, done: Math.min(done, plan), plan: plan, since: since, notes: notes, st: st, sub: sub });
+  });
+  rows.sort(function (a, b) { var o = { late: 0, mid: 1, ok: 2 }; return o[a.st] - o[b.st] || b.notes - a.notes || a.d.name.localeCompare(b.d.name); });
+  var D = 0, P = 0, N = 0; rows.forEach(function (r) { D += r.done; P += r.plan; N += r.notes; });
+  return { rows: rows, done: D, plan: P, notes: N, pct: P ? Math.round(100 * D / P) : 0, ok: rows.filter(function (r) { return r.st === 'ok'; }).length, late: rows.filter(function (r) { return r.st === 'late'; }).length, left: 6 - wdi };
+}
+function ini(n) { var p = String(n || '').trim().split(/\s+/); return ((p[0] || '')[0] || '').toUpperCase() + ((p.length > 1 ? p[p.length - 1][0] : (p[0] || '')[1]) || '').toUpperCase(); }
+function coachHome7() {
+  if (ui.oldHome) return '<button class="linkbtn" data-act="oldhome">‹ Voltar ao início</button>' + coachHomeHTML();
+  if (MCP && !ui.agv) { if (ag.day) { ag.day = null; } agWatch(); }
+  var now = new Date(), evs = ptEvents(), hr = now.getHours(), name = 'Victor';
+  var h = '<div class="v7top"><div><small>' + esc(longDate(todayISO())) + '</small><h1>' + (hr < 12 ? 'Bom dia' : hr < 18 ? 'Boa tarde' : 'Boa noite') + ', ' + name + '</h1></div>' + (MCP && ag.events ? '<span class="v7chip">' + evs.length + ' aula' + (evs.length === 1 ? '' : 's') + ' hoje</span>' : '') + '</div>';
+  // próxima aula
+  var next = null; evs.some(function (e) { var t = evTime(e), end = e.end && e.end.dateTime ? new Date(e.end.dateTime) : null; if (t && (end ? end > now : t > now - 3600e3)) { next = e; return true; } return false; });
+  if (!MCP) h += '';
+  else if (!ag.events) h += '<div class="v7next"><small class="v7lab">PRÓXIMA AULA</small><span class="v7sub">' + (ag.err ? 'Não consegui ler a agenda agora.' : 'Carregando agenda…') + '</span></div>';
+  else if (!next) h += '<button class="v7next v7btn" data-act="agview"><span class="v7lh"><small class="v7lab">PRÓXIMA AULA</small><small>Ver o dia ›</small></span><b class="v7big">Sem mais aulas hoje</b><span class="v7sub">' + (evs.length ? evs.length + ' aula' + (evs.length > 1 ? 's' : '') + ' no dia' : 'Nenhum evento "PT …" na agenda de hoje') + '</span></button>';
+  else {
+    var t = evTime(next), mins = t ? Math.round((t - now) / 60000) : null, who = evWho(next), w0 = who[0];
+    var when = mins === null ? '' : mins <= 0 ? 'AGORA' : mins < 60 ? 'EM ' + mins + ' MIN' : 'ÀS ' + hhmm(t);
+    var info = w0 ? stuLine(w0.id, w0.d) : '';
+    h += '<div class="v7next"><button class="v7lh v7link" data-act="agview"><small class="v7lab">PRÓXIMA AULA' + (when ? ' · ' + when : '') + '</small><small>Ver o dia ›</small></button><div class="v7nr"><span class="v7tile v7time">' + hhmm(t) + '</span><span class="v7nt"><b>' + esc(String(next.summary).replace(/^\s*PT\s+/i, '')) + '</b><span>' + esc(info) + '</span></span></div>' + (w0 ? '<div class="v7nb"><button class="v7main" data-act="selstu" data-sid="' + esc(w0.id) + '">Começar aula</button></div>' : '<div class="v7nb"><button class="v7main" data-act="agview">Abrir agenda</button></div>') + '</div>';
+  }
+  // resumo
+  var today = todayISO(), mon = mondayOf(today), dadas = 0;
+  evs.forEach(function (e) { if (evWho(e).some(function (x) { return doneToday(x.id); })) dadas++; });
+  var semana = 0; stuList().forEach(function (x) { sessionsOf(x.id).forEach(function (c) { if ((c.L.date || '') >= mon && progress(c).done) semana++; }); });
+  var os = onlineStats();
+  h += '<div class="sec v7sec"><h2>Resumo</h2><div class="v7tiles">' + (MCP && ag.events ? '<div class="card v7t"><b>' + dadas + '<i>/' + evs.length + '</i></b><small>aulas dadas hoje</small></div>' : '') + '<div class="card v7t"><b>' + semana + '</b><small>treinos na semana</small></div>';
+  h += '<button class="card v7t v7wide" data-tab="online">' + ringSVG(os.done, os.plan, 52, 7) + '<span class="v7tt"><b>Online: ' + os.pct + '% de adesão</b><small>' + os.done + ' de ' + os.plan + ' treinos' + (os.notes ? ' · ' + os.notes + ' recado' + (os.notes > 1 ? 's' : '') : '') + '</small></span><span class="v7go">Detalhar ›</span></button></div></div>';
+  // atenção
+  var al = []; stuList().forEach(function (x) { if (!x.d.archived) al = al.concat(alertsFor(x.id, x.d)); });
+  al.sort(function (a, b) { return a.w - b.w; });
+  h += '<div class="card v7att"><div class="v7h"><b>Precisa de atenção</b><small>' + (al.length ? al.length + ' aviso' + (al.length > 1 ? 's' : '') : 'tudo em ordem ✓') + '</small></div>' + al.slice(0, ui.attAll ? 99 : 3).map(function (a) { return '<button class="v7row" data-act="ovopen" data-sid="' + esc(a.sid) + '"><i class="v7dot ' + (a.w <= 1 || a.w === 3 ? 'late' : 'mid') + '"></i><span class="v7tt"><b>' + esc(a.st.name) + ' · ' + (isOnline(a.st) ? 'online' : 'presencial') + '</b><small>' + esc(a.t) + (a.s ? ' · ' + esc(a.s) : '') + '</small></span><span aria-hidden="true">›</span></button>'; }).join('') + (al.length > 3 && !ui.attAll ? '<button class="linkbtn" data-act="attall">Ver todos (' + al.length + ')</button>' : '') + '</div>';
+  h += '<button class="linkbtn v7more" data-act="oldhome">Painel completo (atividade e treinos recentes) ›</button>';
+  return h;
+}
+function stuLine(sid, st) {
+  if (st.mode === 'program' && st.program) { var tp = todayPlan(sid, st), tg = tp.today || tp.next; return (tg ? (tg.D.label || tg.D.tab || tg.D.key) + ' · ' : '') + 'semana ' + tp.wk + ' de ' + tp.nw; }
+  return 'Sessões variadas';
+}
+function longDate(iso) { var d = parseISO(iso), W = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'], M = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro']; return LANG === 'en' ? d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }) : W[d.getDay()] + ', ' + d.getDate() + ' de ' + M[d.getMonth()]; }
+function agendaPage7() {
+  var day = agDay(), mon = mondayOf(day), today = todayISO(), L = LANG === 'en' ? ['M', 'T', 'W', 'T', 'F', 'S', 'S'] : ['S', 'T', 'Q', 'Q', 'S', 'S', 'D'];
+  var h = '<button class="linkbtn" data-act="agclose">‹ Início</button><div class="v7top"><h1>Agenda</h1>' + (day !== today ? '<button class="v7chip" data-act="agtoday">Hoje</button>' : '<span class="v7chip">Hoje</span>') + '</div>';
+  h += '<div class="v7wk"><button class="x" data-act="agwk" data-d="-7" aria-label="Semana anterior">‹</button><div class="v7wkd">';
+  for (var i = 0; i < 7; i++) { var d = addDays(mon, i); h += '<button data-act="agset" data-d="' + d + '" class="' + (d === day ? 'on' : '') + (d === today ? ' td' : '') + '"><small>' + L[i] + '</small><b>' + +d.slice(8) + '</b></button>'; }
+  h += '</div><button class="x" data-act="agwk" data-d="7" aria-label="Próxima semana">›</button></div>';
+  return h + agendaHTML();
+}
+function onlineHTML() {
+  var os = onlineStats();
+  var h = '<div class="v7top"><div><small>Acompanhamento</small><h1>Online</h1></div><span class="v7chip">' + os.rows.length + ' aluno' + (os.rows.length === 1 ? '' : 's') + '</span></div>';
+  if (!os.rows.length) return h + '<div class="card" style="padding:16px"><p class="muted">Nenhum aluno marcado como online ou híbrido. Marque o campo Atendimento no cadastro do aluno.</p></div>';
+  h += '<div class="v7next"><span class="v7lh"><small class="v7lab">ONLINE · ESTA SEMANA</small><small>' + (os.left > 0 ? 'faltam ' + os.left + ' dia' + (os.left > 1 ? 's' : '') : 'último dia') + '</small></span><div class="v7nr"><span class="v7rg sm">' + ringSVG(os.done, os.plan, 76, 9, true) + '<span><b>' + os.pct + '%</b></span></span><span class="v7nt"><b>' + os.done + ' de ' + os.plan + ' treinos feitos</b><span>adesão da semana</span></span></div><div class="v7mini"><span><b>' + os.ok + '</b><small>em dia</small></span><span><b>' + os.late + '</b><small>atrasado' + (os.late === 1 ? '' : 's') + '</small></span><span><b>' + os.notes + '</b><small>recado' + (os.notes === 1 ? '' : 's') + '</small></span></div></div>';
+  h += '<div class="card v7list"><div class="v7h"><b>Alunos online</b><small>semana · último treino</small></div>' + os.rows.map(function (r) {
+    var pct = r.plan ? Math.round(100 * r.done / r.plan) : 0;
+    return '<button class="v7srow" data-act="ovopen" data-sid="' + esc(r.id) + '"><span class="v7av">' + esc(ini(r.d.name)) + '<i class="v7dot ' + r.st + '"></i></span><span class="v7tt"><span class="v7l1"><b>' + esc(r.d.name) + '</b><b>' + r.done + '/' + r.plan + '</b></span><span class="v7bar"><i class="' + r.st + '" style="width:' + pct + '%"></i></span><small class="' + (r.st === 'late' ? 'late' : '') + '">' + esc(r.sub) + '</small></span></button>';
+  }).join('') + '</div>';
+  h += '<button class="v7main v7full" data-act="wkopen">Resumo da semana e mensagens</button>';
+  return h;
+}
+Object.assign(actions, {
+  agview: function () { ui.agv = true; ag.day = null; render(true); window.scrollTo(0, 0); },
+  agclose: function () { ui.agv = false; ag.day = null; render(true); },
+  agset: function (t) { ag.day = t.dataset.d === todayISO() ? null : t.dataset.d; render(true); },
+  agwk: function (t) { ag.day = addDays(agDay(), +t.dataset.d); render(true); },
+  oldhome: function () { ui.oldHome = !ui.oldHome; render(true); window.scrollTo(0, 0); },
+  attall: function () { ui.attAll = true; render(true); }
+});
 function stuHomeHTML() {
   var sid = ui.sid, st = sid && stu(sid); if (!st) return '';
   if (ui.sv) { var cv = ctxOf(sid, ui.sv.key); if (cv) return sessDetailHTML(cv, ui.sv.past); ui.sv = null; }
   if (ui.cal) return fullCalHTML(sid);
+  var s7 = stuHome7(sid, st), target = s7 ? s7.target : null, h;
+  if (s7) h = s7.h; else {
   var h = '<div class="sthello"><small>' + esc(st.program && st.mode === 'program' ? st.program.name : 'VMC Training App') + '</small><h1>Olá, ' + esc(firstName(st)) + '</h1></div>';
   var tp = todayPlan(sid, st), target = null, lbl = '', sub = '', rest = false;
   if (tp.kind === 'program') {
@@ -5408,6 +5575,7 @@ function stuHomeHTML() {
     h += '<div class="panel sttoday"><small>Treino de hoje</small><h2>Sessão do dia</h2><p class="muted">Seu treino é montado na hora a partir da sua estrutura.</p><button class="finish" data-act="hgo">Treinar</button></div>';
   } else h += '<div class="panel sttoday"><small>Treino de hoje</small><p class="muted">Seu treinador ainda está preparando o seu programa.</p></div>';
   h += miniCalHTML(sid);
+  }
   h += soloHomeHTML(sid);
   // pendências
   var q = quizDoc(sid), cis = checkinsOf(sid), pi = planInfo(st, sid), todo = [];
