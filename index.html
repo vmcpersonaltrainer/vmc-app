@@ -800,9 +800,9 @@ html[data-theme="dark"] .bm .m0 { fill: #43474C; }
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="VMC App">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<script>window.VMC_BUILD="1797508304";</script>
+<script>window.VMC_BUILD="1797508563";</script>
 <script src="vendor/supabase.js"></script>
-<script src="supa.js?v=1797508304"></script>
+<script src="supa.js?v=1797508563"></script>
 </head>
 <body>
 <header class="top">
@@ -4990,11 +4990,15 @@ var ROLE = {
   vPush: [['UPS-068', 'UPS-061', 'UPS-059'], ['UPS-060', 'UPS-059', 'UPS-070', 'UPS-001'], ['UPS-002', 'UPS-045', 'UPS-074', 'UPS-071']],
   hPull: [['UPL-029', 'UPL-035', 'UPL-034', 'UPL-045'], ['UPL-044', 'UPL-034', 'UPL-029', 'UPL-027'], ['UPL-028', 'UPL-031', 'UPL-040', 'UPL-026']],
   vPull: [['UPL-013', 'UPL-017', 'UPL-021'], ['UPL-015', 'UPL-043', 'UPL-013', 'UPL-009'], ['UPL-020', 'UPL-009', 'UPL-014']],
+  hPushUni: [['UPS-011', 'UPS-015'], ['UPS-011', 'UPS-026', 'UPS-031'], ['UPS-012', 'UPS-025', 'UPS-003']],
+  hPullUni: [['UPL-027', 'UPL-036'], ['UPL-031', 'UPL-027', 'UPL-036'], ['UPL-033', 'UPL-032', 'UPL-039']],
+  powHinge: [['LPL-012', 'POT-056'], ['LPL-012', 'POT-056'], ['POT-054', 'POT-025', 'LPL-012']],
+  powRot: [['POT-045', 'POT-046'], ['POT-046', 'POT-048', 'POT-033'], ['POT-047', 'POT-033', 'POT-045']],
   coreAE: [['CAE-006', 'CAE-018', 'CAE-004', 'CAE-019'], ['CAE-024', 'CAE-022', 'CAE-020', 'CAE-028'], ['CAE-001', 'CAE-021', 'CAE-028', 'CAE-024']],
   coreAR: [['CAR-005', 'CAR-003', 'CAE-015'], ['CAR-004', 'CAR-002', 'CAR-006', 'CAR-020'], ['CAR-021', 'CAR-008', 'CAR-024', 'CAR-014']],
   coreRot: [['CRO-010', 'CRO-009'], ['CRO-011', 'CRO-009', 'CRO-013'], ['CRO-001', 'CRO-013', 'CRO-011']],
   carry: [['CRY-001', 'CRY-002'], ['CRY-001', 'CRY-002'], ['CRY-002', 'CRY-001']],
-  powLow: [['POT-061', 'POT-055', 'LPL-012'], ['POT-055', 'POT-057', 'POT-056', 'LPL-012'], ['POT-054', 'POT-031', 'POT-056', 'POT-022']],
+  powLow: [['POT-061', 'POT-055'], ['POT-055', 'POT-057'], ['POT-052', 'POT-031', 'POT-022']],
   powUp: [['POT-034', 'POT-059', 'POT-045'], ['POT-059', 'POT-045', 'POT-037'], ['POT-058', 'POT-040', 'UPS-050']],
   powLat: [['POT-061', 'LPS-029'], ['POT-032', 'POT-028'], ['POT-027', 'POT-016', 'POT-028']],
   react: [['PRE-002', 'POT-061'], ['PRE-002', 'POT-005', 'POT-031'], ['POT-014', 'POT-010', 'POT-005']],
@@ -5099,12 +5103,12 @@ function tplDays(prof, freq) {
   if (fat) { PRI = ['Circuito 1', 'bi-set · descanso 45–60 s']; SEC = ['Circuito 2', 'bi-set · descanso 45–60 s']; ACC = ['Circuito 3', 'tri-set · descanso curto, 30–45 s']; }
   var FIN = ['ESD (EXOS)', 'intervalos · forte / leve'];
   var sport = prof === 'soccer' ? { A: [['Velocidade', 'séries fixas · descanso completo', ['speed'], 'spd'], ['Potência', 'séries fixas · máxima intenção', ['powLow'], 'pow']], B: [['Mudança de direção', 'séries fixas · descanso completo', ['cod'], 'spd'], ['Potência', 'séries fixas · máxima intenção', ['powLat'], 'pow']] }
-    : prof === 'runner' ? { A: [['Reatividade', 'séries fixas · contato curto', ['react'], 'pow']], B: [['Potência', 'séries fixas · máxima intenção', ['powLow'], 'pow']] } : { A: [], B: [] };
-  if (!ath && !fat) sport = { A: [['Potência', 'séries fixas · máxima intenção', ['powLow'], 'pow']], B: [['Potência', 'séries fixas · máxima intenção', ['powUp'], 'pow']] };
+    : prof === 'runner' ? { A: [['Reatividade', 'séries fixas · contato curto', ['react'], 'pow']], B: [['Potência', 'séries fixas · máxima intenção', ['powHinge'], 'pow']] } : { A: [], B: [] };
+  if (!ath && !fat) sport = { A: [['Potência', 'séries fixas · máxima intenção', ['powLow'], 'pow']], B: [['Potência', 'séries fixas · máxima intenção', ['powHinge'], 'pow']], C: [['Potência', 'séries fixas · máxima intenção', ['powRot'], 'pow']] };
   if (fat) sport = { A: [], B: [] };
-  function accA() { return prof === 'soccer' ? ['coreAR', 'ham', 'adduct'] : prof === 'runner' ? ['coreAE', 'calf', 'abduct'] : prof === 'fatF' ? ['coreAE', 'abduct', 'rear'] : prof === 'fatM' ? ['coreAE', 'lat', 'bi'] : prof === 'hypF' ? ['abduct', 'kick', 'lat'] : ['lat', 'bi', 'tri']; }
-  function accB() { return prof === 'soccer' ? ['coreAE', 'calf', 'shoulderH'] : prof === 'runner' ? ['coreAR', 'tib', 'ham'] : prof === 'fatF' ? ['coreAR', 'kick', 'lat'] : prof === 'fatM' ? ['coreAR', 'tri', 'rear'] : prof === 'hypF' ? ['ham', 'rear', 'coreAE'] : ['chest', 'rear', 'coreAR']; }
-  function accC() { return prof === 'soccer' ? ['coreRot', 'ham', 'calf'] : prof === 'runner' ? ['coreRot', 'calf', 'abduct'] : prof === 'fatF' ? ['carry', 'abduct', 'coreRot'] : prof === 'fatM' ? ['carry', 'bi', 'coreRot'] : prof === 'hypF' ? ['kick', 'lat', 'coreAR'] : ['bi', 'tri', 'lat']; }
+  function accA() { return prof === 'soccer' ? ['coreAR', 'adduct', 'calf'] : prof === 'runner' ? ['coreAE', 'calf', 'tib'] : prof === 'fatF' ? ['coreAE', 'abduct', 'tri'] : prof === 'fatM' ? ['coreAE', 'quad', 'tri'] : prof === 'hypF' ? ['abduct', 'quad', 'tri'] : ['quad', 'tri', 'chest']; }
+  function accB() { return prof === 'soccer' ? ['ham', 'coreAE', 'shoulderH'] : prof === 'runner' ? ['ham', 'coreAR', 'calf'] : prof === 'fatF' ? ['coreAR', 'kick', 'rear'] : prof === 'fatM' ? ['coreAR', 'ham', 'bi'] : prof === 'hypF' ? ['ham', 'kick', 'rear'] : ['ham', 'bi', 'rear']; }
+  function accC() { return prof === 'soccer' ? ['coreRot', 'adduct', 'carry'] : prof === 'runner' ? ['coreRot', 'abduct', 'carry'] : ['coreRot', 'coreAR', 'carry']; }
   var fin = fat ? [[FIN[0], FIN[1], ['cond'], 'cond']] : [];
   var D = [];
   function day(key, label, short, focus, warm, blocks) { D.push({ key: key, label: label, short: short, focus: focus, warm: warm, blocks: blocks }); }
@@ -5116,9 +5120,9 @@ function tplDays(prof, freq) {
     return D;
   }
   var sA = sport.A, sB = sport.B;
-  day('A', 'Dia A', 'Joelho + empurrar', 'Corpo todo · Inferior empurrar + Superior empurrar na primária', ath ? 'athlete' : 'knee', sA.concat([[PRI[0], PRI[1], ['kneeBi', 'hPush'], 'main'], [SEC[0], SEC[1], [fem ? 'glute' : 'hingeUni', 'vPull'], 'main'], [ACC[0], ACC[1], accA(), 'acc']]).concat(fin));
-  day('B', 'Dia B', 'Quadril + puxar', 'Corpo todo · Inferior puxar + Superior puxar na primária', ath ? 'athlete' : 'hinge', sB.concat([[PRI[0], PRI[1], ['hingeBi', 'hPull'], 'main'], [SEC[0], SEC[1], ['kneeUni', 'vPush'], 'main'], [ACC[0], ACC[1], accB(), 'acc']]).concat(fin));
-  if (freq >= 3) day('C', 'Dia C', 'Unilateral + core', 'Full body · unilateral, glúteo e estabilidade', ath ? 'athlete' : 'full', (prof === 'soccer' ? [['Velocidade', 'séries fixas · descanso completo', ['speed'], 'spd'], ['Potência', 'séries fixas · máxima intenção', ['powUp'], 'pow']] : prof === 'runner' ? [['Reatividade', 'séries fixas · contato curto', ['react'], 'pow']] : []).concat([[PRI[0], PRI[1], [fem || prof === 'runner' ? 'kneeUni' : 'kneeBi', 'hPush'], 'main'], [SEC[0], SEC[1], [fem ? 'glute' : 'hingeUni', 'hPull'], 'main'], [ACC[0], ACC[1], accC(), 'acc']]).concat(fin));
+  day('A', 'Dia A', 'Joelho + empurrar', 'Corpo todo · agachar (joelho) + empurrar', ath ? 'athlete' : 'knee', sA.concat([[PRI[0], PRI[1], ['kneeBi', 'hPush'], 'main'], [SEC[0], SEC[1], ['kneeBi', 'vPush'], 'main'], [ACC[0], ACC[1], accA(), 'acc']]).concat(fin));
+  day('B', 'Dia B', 'Quadril + puxar', 'Corpo todo · dobrar o quadril + puxar', ath ? 'athlete' : 'hinge', sB.concat([[PRI[0], PRI[1], ['hingeBi', 'hPull'], 'main'], [SEC[0], SEC[1], ['glute', 'vPull'], 'main'], [ACC[0], ACC[1], accB(), 'acc']]).concat(fin));
+  if (freq >= 3) day('C', 'Dia C', 'Unilateral + core', 'Corpo todo · uma perna / um braço + core', ath ? 'athlete' : 'full', (prof === 'soccer' ? [['Velocidade', 'séries fixas · descanso completo', ['speed'], 'spd'], ['Potência', 'séries fixas · máxima intenção', ['powUp'], 'pow']] : prof === 'runner' ? [['Reatividade', 'séries fixas · contato curto', ['react'], 'pow']] : (sport.C || [])).concat([[PRI[0], PRI[1], ['kneeUni', 'hPullUni'], 'main'], [SEC[0], SEC[1], ['hingeUni', 'hPushUni'], 'main'], [ACC[0], ACC[1], accC(), 'acc']]).concat(fin));
   if (freq >= 4) day('D', 'Dia D', ath ? 'Potência + superiores' : 'Superiores + core', ath ? 'Potência, superiores e core' : 'Superiores e core', ath ? 'athlete' : 'upper', (ath ? [['Potência', 'séries fixas · máxima intenção', [prof === 'soccer' ? 'powLat' : 'powLow', 'powUp'], 'pow']] : []).concat([[PRI[0], PRI[1], ['vPush', 'vPull'], 'main'], [SEC[0], SEC[1], [prof === 'runner' ? 'hingeUni' : 'kneeUni', 'hPush'], 'main'], [ACC[0], ACC[1], prof === 'soccer' ? ['adduct', 'coreAE', 'rear'] : prof === 'runner' ? ['calf', 'coreAR', 'rear'] : ['coreRot', 'rear', 'tri'], 'acc']]).concat(ath && prof === 'runner' ? [] : fin));
   return D;
 }
