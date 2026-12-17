@@ -140,10 +140,25 @@
     }
   };
 
+  /* IA: função "ai" no Supabase (Claude via API). Só existe para o treinador e se a chave estiver configurada. */
+  var SAMPLE_P = null;
+  function sampleProvider() {
+    if (!TRAINER) return Promise.resolve(null);
+    if (!SAMPLE_P) SAMPLE_P = sb.functions.invoke('ai', { body: { ping: true } }).then(function (r) {
+      if (r.error || !r.data || !r.data.ok) return null;
+      return function (prompt, opts) {
+        return sb.functions.invoke('ai', { body: { prompt: prompt, tier: opts && opts.modelTier } }).then(function (x) {
+          if (x.error || !x.data || x.data.error) { var e = new Error((x.data && x.data.detail) || 'ai'); e.code = (x.data && x.data.error === 'not_granted') ? 'not_granted' : 'error'; throw e; }
+          return { text: x.data.text };
+        });
+      };
+    }, function () { return null; });
+    return SAMPLE_P;
+  }
   var ready = new Promise(function (res) { window.__vmcReady = res; });
   window.claude = {
     use: function (n) {
-      return ready.then(function () { return n === 'db' ? DB : n === 'user' ? USER : n === 'downloads' ? DOWNLOADS : null; });
+      return ready.then(function () { return n === 'sample' ? sampleProvider() : n === 'db' ? DB : n === 'user' ? USER : n === 'downloads' ? DOWNLOADS : null; });
     }
   };
 
