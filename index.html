@@ -579,7 +579,7 @@ main.wrap { padding-bottom: calc(90px + env(safe-area-inset-bottom)); }
 .v7ok { align-self: flex-start; font-size: 12px; font-weight: 600; color: #24272A; background: #D9F0E0; border-radius: 999px; padding: 3px 10px; }
 .v7full { width: 100%; background: var(--fill); color: var(--on-fill); margin: 4px 0 12px; }
 .v7heat { padding: 16px 18px; border-radius: 22px; margin-bottom: 12px; } .v7h { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 10px; } .v7h b { font-size: 15px; } .v7h small { font-size: 12px; color: var(--muted); }
-.v7cells { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; } .v7cells i { height: 22px; border-radius: 6px; background: var(--track); } .v7cells i.on { background: var(--fill); } .v7cells i.fut { opacity: .4; } .v7cells i.td { outline: 2px solid var(--ink); outline-offset: 1px; }
+.v7cells { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; } .v7cells em { font-style: normal; font-size: 10.5px; font-weight: 600; color: var(--muted); text-align: center; } .v7cells i { height: 34px; border-radius: 8px; background: var(--track); font-style: normal; font-size: 12.5px; font-weight: 600; color: var(--ink-2); display: flex; align-items: center; justify-content: center; line-height: 1; } .v7cells i span { display: flex; flex-direction: column; align-items: center; gap: 1px; } .v7cells i small { font-size: 8.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .3px; } .v7cells i.on { background: var(--fill); color: var(--on-fill); } .v7rng { font-size: 12px; color: var(--muted); font-weight: 500; } .v7heat .v7h { align-items: center; } .v7heat .linkbtn { white-space: nowrap; } .v7cells i.fut { opacity: .4; } .v7cells i.td { outline: 2px solid var(--ink); outline-offset: 1px; }
 .v7sec h2 { margin-bottom: 8px; } .v7tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .v7t { padding: 14px; border-radius: 20px; display: flex; flex-direction: column; gap: 2px; text-align: left; color: inherit; font: inherit; border: 1px solid var(--line); } .v7t b { font-size: 24px; font-weight: 700; } .v7t b i { font-style: normal; font-size: 14px; color: var(--muted); } .v7t small { font-size: 12px; color: var(--ink-2); }
 .v7wide { grid-column: span 2; flex-direction: row; align-items: center; gap: 14px; } .v7wide .v7tt b { font-size: 15px; } .v7go { font-size: 13px; font-weight: 600; white-space: nowrap; }
@@ -5439,8 +5439,11 @@ function ringSVG(done, total, size, stroke, light) {
 }
 function heatHTML(sid, title, link) {
   var td = trainedDays(sid), today = todayISO(), start = addDays(mondayOf(today), -21), n = 0, cells = '';
-  for (var k = 0; k < 28; k++) { var d = addDays(start, k), on = !!td[d]; if (on) n++; cells += '<i class="' + (on ? 'on' : '') + (d > today ? ' fut' : '') + (d === today ? ' td' : '') + '"></i>'; }
-  return '<div class="card v7heat"><div class="v7h"><b>' + esc(title || 'Últimas 4 semanas') + '</b>' + (link ? '<button class="linkbtn" data-act="hcal">Calendário →</button>' : '<small>' + n + ' treinos</small>') + '</div><div class="v7cells">' + cells + '</div></div>';
+  var MA = LANG === 'en' ? ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] : ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+  dayLetters().forEach(function (l) { cells += '<em data-noi18n>' + l + '</em>'; });
+  for (var k = 0; k < 28; k++) { var d = addDays(start, k), on = !!td[d], dn = +d.slice(8); if (on) n++; cells += '<i class="' + (on ? 'on' : '') + (d > today ? ' fut' : '') + (d === today ? ' td' : '') + '" data-noi18n>' + (dn === 1 || k === 0 ? '<span>' + dn + '<small>' + MA[+d.slice(5, 7) - 1] + '</small></span>' : dn) + '</i>'; }
+  var end = addDays(start, 27), m1 = MA[+start.slice(5, 7) - 1], m2 = MA[+end.slice(5, 7) - 1], rng = m1 === m2 ? m1 : m1 + ' – ' + m2;
+  return '<div class="card v7heat"><div class="v7h"><span class="v7tt"><b>' + esc(title || 'Últimas 4 semanas') + '</b><small class="v7rng" data-noi18n>' + rng + ' · ' + n + ' treino' + (n === 1 ? '' : 's') + '</small></span>' + (link ? '<button class="linkbtn" data-act="hcal">Calendário →</button>' : '') + '</div><div class="v7cells">' + cells + '</div></div>';
 }
 function stuHome7(sid, st) {
   var h = '<div class="v7top"><h1>Olá, ' + esc(firstName(st)) + '</h1>';
