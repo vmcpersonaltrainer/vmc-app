@@ -199,7 +199,7 @@
     + '#vmcauth .lk{display:block;margin:14px auto 0;background:none;border:0;color:#666;font:inherit;font-size:13px;text-decoration:underline}';
   function authUI(mode) {
     var en = /^en/i.test(navigator.language || '') && !/^pt/i.test(localStorage.getItem('vmc-lang') || '');
-    var T = en ? { t: 'Welcome', s: 'Sign in to see your training.', in: 'Sign in', up: 'Create account', em: 'Email', pw: 'Password', pw2: 'at least 6 characters', fg: 'Forgot my password', sent: 'We sent you an email to reset your password.', bad: 'Wrong email or password.', made: 'Account created. Signing in…', need: 'Fill in email and password.' }
+    var T = en ? { t: 'Welcome', s: 'Sign in to see your training. First time? Create your account, then enter the code Victor sent you.', in: 'Sign in', up: 'Create account', em: 'Email', pw: 'Password', pw2: 'at least 6 characters', fg: 'Forgot my password', sent: 'We sent you an email to reset your password.', bad: 'Wrong email or password.', made: 'Account created. Signing in…', need: 'Fill in email and password.' }
       : { t: 'Bem-vindo(a)', s: 'Entre para ver seu treino. Primeira vez? Crie sua conta e depois use o código que o Victor te mandou.', in: 'Entrar', up: 'Criar conta', em: 'E-mail', pw: 'Senha', pw2: 'mínimo 6 caracteres', fg: 'Esqueci minha senha', sent: 'Enviamos um e-mail para você criar uma senha nova.', bad: 'E-mail ou senha incorretos.', made: 'Conta criada. Entrando…', need: 'Preencha e-mail e senha.' };
     var el = document.getElementById('vmcauth');
     if (!el) { var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st); el = document.createElement('div'); el.id = 'vmcauth'; document.body.appendChild(el); }
