@@ -854,9 +854,9 @@ html[data-theme="dark"] .bm .m0 { fill: #43474C; }
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="VMC App">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<script>window.VMC_BUILD="1797585183";</script>
+<script>window.VMC_BUILD="1797585816";</script>
 <script src="vendor/supabase.js"></script>
-<script src="supa.js?v=1797585183"></script>
+<script src="supa.js?v=1797585816"></script>
 </head>
 <body>
 <header class="top">
@@ -5926,7 +5926,9 @@ function evTime(e) { var s = (e.start && (e.start.dateTime || e.start.date)) || 
 function hhmm(d) { return d ? ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2) : 'dia todo'; }
 function doneToday(sid) { var day = todayISO(); return sessionsOf(sid).some(function (c) { return progress(c).done && (c.L.date === day || isoDay(c.L.doneAt) === day); }); }
 /* grupos do acompanhamento: online (como sempre) e híbridos presenciais com plano VMC Solo (ex.: treinos de férias) */
-function olGroupOf(st) { return isOnline(st) ? 'on' : isHybrid(st) ? 'hyb' : null; }
+/* plano VMC Solo ativo: atribuído e ainda dentro das semanas do programa (+1 semana de folga) */
+function soloActive(st) { if (!isHybrid(st)) return false; var nw = nWeeks(st.solo.program) || 8, st0 = st.solo.start || todayISO(); return todayISO() < addDays(st0, nw * 7 + 7); }
+function olGroupOf(st) { if (st.atend === 'online') return 'on'; return soloActive(st) ? 'hyb' : null; }
 function onlineStats(g) {
   g = g || 'on';
   var today = todayISO(), mon = mondayOf(today), wdi = (parseISO(today).getDay() + 6) % 7, rows = [];
@@ -6070,6 +6072,7 @@ function olStuHTML(sid) {
   }).join('') + '</div>';
   h += '</div>';
   h += '<div class="v7nb2" style="margin:4px 0 16px">' + (st.phone ? '<a class="v7mini-btn v7wa" href="' + esc(waLink(st, 'Oi ' + firstName(st) + '! ')) + '" target="_blank" rel="noopener">Abrir WhatsApp</a>' : '') + '<button class="chipbtn" data-act="ovopen" data-sid="' + esc(sid) + '">Perfil completo</button></div>';
+  if (olGroupOf(st) === 'hyb') h += '<div class="card v7att"><div class="v7h"><b>Plano VMC Solo</b><small>' + esc(st.solo.program.name || '') + '</small></div><p class="v7meta">Começou em ' + esc(fmtDate(st.solo.start)) + ' · ' + nWeeks(st.solo.program) + ' semanas. Ao encerrar, o plano vai para o histórico do aluno e ele sai desta lista. O treino com você continua igual.</p><button class="btn danger" style="margin-top:8px" data-act="olsoloend" data-sid="' + esc(sid) + '">Encerrar plano VMC Solo</button></div>';
   return h;
 }
 /* gera sozinho a análise dos treinos pendentes desse aluno, um por vez */
@@ -6083,6 +6086,7 @@ Object.assign(actions, {
   olf: function (t) { var k = t.dataset.g === 'hyb' ? 'olfh' : 'olf'; ui[k] = ui[k] === t.dataset.v ? '' : t.dataset.v; render(true); },
   olsid: function (t) { ui.olsid = t.dataset.sid; render(true); window.scrollTo(0, 0); },
   olback: function () { ui.olsid = null; render(true); window.scrollTo(0, 0); },
+  olsoloend: function (t) { if (delArm !== 'olsolo') { delArm = 'olsolo'; t.textContent = 'Toque de novo para encerrar'; return; } delArm = null; var sid = t.dataset.sid, st = clone(stu(sid)); endSolo(sid); if (st && st.atend === 'hib') { var s2 = clone(stu(sid)); delete s2.updatedAt; s2.atend = 'pres'; setDoc('students/' + sid, s2); } ui.olsid = null; render(true); window.scrollTo(0, 0); },
   olall: function (t) { ui[t && t.dataset.g === 'hyb' ? 'olAllh' : 'olAll'] = true; render(true); },
   olok: function (t) { var p = {}; p[t.dataset.id] = new Date().toISOString(); patchDoc('meta/seen', p); render(true); }
 });
@@ -6914,7 +6918,7 @@ Object.assign(I18N, {'Toque num dia para ver ou começar': 'Tap a day to view or
 I18N_RULES.push([/^Feito (.+?)( · (\d+) min)?$/, function (m) { return 'Done ' + m[1] + (m[3] ? ' · ' + m[3] + ' min' : ''); }], [/^Próximo · (\d+) exercícios?( · cerca de (\d+) min)?$/, function (m) { return 'Next · ' + m[1] + ' exercises' + (m[3] ? ' · about ' + m[3] + ' min' : ''); }], [/^(\d+) exercícios?( · cerca de (\d+) min)?$/, function (m) { return m[1] + ' exercises' + (m[3] ? ' · about ' + m[3] + ' min' : ''); }], [/^Em andamento · (\d+) de (\d+) séries$/, function (m) { return 'In progress · ' + m[1] + ' of ' + m[2] + ' sets'; }]);
 I18N_RULES.push([/^(Faça (.+?) e depois (\S+)\. )?(Descanse (.+?)\. )?Repita (\d+) vez(es)?\.$/, function (m) { return (m[1] ? 'Do ' + m[2].replace(/, /g, ', ') + ' then ' + m[3] + '. ' : '') + (m[4] ? 'Rest ' + m[5].replace(/ s$/, ' s') + '. ' : '') + 'Repeat ' + m[6] + ' time' + (m[6] === '1' ? '' : 's') + '.'; }]);
 I18N_RULES.push([/^Feito · (\d+) séries? de (.+?)( · (.+))?$/, function (m) { return 'Done · ' + m[1] + ' set' + (m[1] === '1' ? '' : 's') + ' of ' + m[2] + (m[3] ? ' · ' + m[4] : ''); }]);
-Object.assign(I18N, {'Híbridos': 'Hybrid', 'Plano VMC Solo · treinos que fazem sozinhos': 'VMC Solo plan · sessions done on their own', 'Nenhum aluno online.': 'No online clients.'});
+Object.assign(I18N, {'Encerrar plano VMC Solo': 'End VMC Solo plan', 'Toque de novo para encerrar': 'Tap again to end', 'Plano VMC Solo': 'VMC Solo plan', 'Híbridos': 'Hybrid', 'Plano VMC Solo · treinos que fazem sozinhos': 'VMC Solo plan · sessions done on their own', 'Nenhum aluno online.': 'No online clients.'});
 Object.assign(I18N, {'✓ Todas': '✓ All', 'Exercício': 'Exercise', 'Opcional': 'Optional', 'Pulado': 'Skipped'});
 I18N_RULES.push([/^(\d+)\/(\d+) séries$/, function (m) { return m[1] + '/' + m[2] + ' sets'; }]);
 Object.assign(I18N, {'🏃 VMC SOLO': '🏃 VMC SOLO', 'VMC SOLO': 'VMC SOLO', 'VMC Coached': 'VMC Coached', '🧑‍🏫 VMC Coached': '🧑‍🏫 VMC Coached', '🏃 VMC Solo': '🏃 VMC Solo', 'Trocar plano VMC Solo': 'Change VMC Solo plan', 'Treinar VMC Solo': 'Train VMC Solo', 'Semana VMC Solo completa ✓': 'VMC Solo week complete ✓', 'Os treinos VMC Solo desta semana estão feitos.': 'This week\'s VMC Solo sessions are done.', 'Plano VMC Solo': 'VMC Solo plan', 'Plano VMC Solo (o aluno faz sozinho)': 'VMC Solo plan (done on their own)', '🏃 Como VMC Solo': '🏃 As VMC Solo', 'Plano VMC Solo encerrado. O histórico continua salvo.': 'VMC Solo plan ended. History is kept.'});
