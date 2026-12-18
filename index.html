@@ -824,9 +824,9 @@ html[data-theme="dark"] .bm .m0 { fill: #43474C; }
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="VMC App">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<script>window.VMC_BUILD="1797561607";</script>
+<script>window.VMC_BUILD="1797567797";</script>
 <script src="vendor/supabase.js"></script>
-<script src="supa.js?v=1797561607"></script>
+<script src="supa.js?v=1797567797"></script>
 </head>
 <body>
 <header class="top">
@@ -1764,8 +1764,8 @@ function treinarHTML() {
   var st = ui.sid && stuT(ui.sid);
   if (ui.pair && pairOf(ui.pair)) return pairHTML(ui.pair);
   if (!st || st.archived) { ui.sid = null; return pickerHTML('Quem você vai treinar?'); }
-  var nv = navOf(ui.sid), c = null, spk = STU && ui.spick;
-  var h = whoBar(st) + (STU && !spk ? stuPickRow(st) : (spk ? '<div class="spick-h"><b>Escolher treino</b><button class="chipbtn" data-act="spick">Pronto</button></div>' : '') + trackBar(ui.sid));
+  var nv = navOf(ui.sid), c = null, SV = isStu(), spk = SV && ui.spick, inFx = SV && !!ui.fx && !spk;
+  var h = whoBar(st) + (inFx ? '' : SV && !spk ? stuPickRow(st) : (spk ? '<div class="spick-h"><b>Escolher treino</b><button class="chipbtn" data-act="spick">Pronto</button></div>' : '') + trackBar(ui.sid));
   if (st.mode === 'program') {
     if (!st.program) return h + '<div class="panel"><div class="empty">Nenhum programa atribuído. Atribua um na aba Programas ou mude para modo estrutura em Alunos.</div></div>';
     var nw = nWeeks(st.program);
@@ -1774,14 +1774,14 @@ function treinarHTML() {
     var mz = mesoAt(st.program, nv.week), days = mz.m.days || [];
     if (!nv.day || !days.some(function (d) { return d.key === nv.day; })) nv.day = firstOpenDay(st, nv.week) || (days[0] && days[0].key);
     if (ui.cyc === ui.sid && !STU && !PREVIEW) return h + cycleHTML(st);
-    h += STU ? (spk ? weekBar(st, nv) + dayBar(st, nv, days) : '') : weekBar(st, nv) + '<div class="cycbtn"><button class="chipbtn" data-act="cycopen">📊 Visão do ciclo</button></div>' + dayBar(st, nv, days);
+    h += SV ? (spk ? weekBar(st, nv) + dayBar(st, nv, days) : '') : weekBar(st, nv) + '<div class="cycbtn"><button class="chipbtn" data-act="cycopen">📊 Visão do ciclo</button></div>' + dayBar(st, nv, days);
     c = ctxOf(ui.sid, pKey(st.pa, nv.week, nv.day));
     if (!c) return h + '<div class="empty">Dia não encontrado no programa.</div>';
   } else {
     var ss = sessionsOf(ui.sid).filter(function (x) { return x.kind === 's'; });
     if (nv.sk && !ss.some(function (x) { return x.key === nv.sk; })) nv.sk = null;
     if (!nv.sk && !nv.choose) { var lastS = ss[ss.length - 1]; if (lastS && !lastS.L.done) nv.sk = lastS.key; }
-    h += sessBar(ss, nv);
+    if (!inFx) h += sessBar(ss, nv);
     if (!nv.sk) return h + builderHTML(st, ss);
     c = ctxOf(ui.sid, nv.sk);
   }
@@ -3120,7 +3120,7 @@ document.addEventListener('click', function (e) {
   var t = e.target.closest('button, [role="button"][data-act]'); if (!t) return;
   if (t.dataset.tab) { ui.ov = null; ui.olsid = null; ui.spick = false; ui.agv = false; ui.wkv = false; ui.oldHome = false; ui.sv = null; ui.cal = false; if (t.dataset.tab !== 'alunos') { ui.edit = null; draft = null; } if (t.dataset.tab !== 'programas') ui.pid = null; go(t.dataset.tab); return; }
   if (t.dataset.week) { navOf(ui.sid).week = Number(t.dataset.week); navOf(ui.sid).day = null; tgOpen = null; saveUi(); render(true); return; }
-  if (t.dataset.day) { navOf(ui.sid).day = t.dataset.day; tgOpen = null; if (STU) ui.spick = false; saveUi(); render(true); return; }
+  if (t.dataset.day) { navOf(ui.sid).day = t.dataset.day; tgOpen = null; if (isStu()) ui.spick = false; saveUi(); render(true); return; }
   if (t.dataset.sk) { navOf(ui.sid).sk = t.dataset.sk; navOf(ui.sid).choose = false; tgOpen = null; delArm = null; saveUi(); render(true); return; }
   if (t.dataset.pweek) { navOf('pair:' + ui.pair).week = +t.dataset.pweek; navOf('pair:' + ui.pair).day = null; saveUi(); render(true); return; }
   if (t.dataset.pday) { navOf('pair:' + ui.pair).day = t.dataset.pday; saveUi(); render(true); return; }
