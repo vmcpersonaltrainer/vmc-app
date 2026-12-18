@@ -643,8 +643,19 @@ main.wrap { padding-bottom: calc(90px + env(safe-area-inset-bottom)); }
 .pe-dirty { margin-top: 12px; padding: 12px; border-radius: 12px; background: #FFF6E0; border: 1px solid #F0D99A; font-size: 13px; } .pe-dirty b { display: block; } .pe-dirty span { display: block; color: var(--ink-2); margin: 2px 0 8px; } .pe-dirty div { display: flex; gap: 8px; flex-wrap: wrap; }
 .pe-h { margin-top: 16px; font-size: 15px; } .pe-warm { font-size: 12px; color: var(--muted); margin-top: 6px; }
 .pe-b { margin-top: 10px; } .pe-b > small { display: block; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
-.pe-row { display: flex; align-items: center; gap: 8px; padding: 7px 0; border-top: 1px solid var(--line); } .pe-row > i { font-style: normal; font-weight: 700; font-size: 12px; min-width: 22px; color: var(--ink-2); } .pe-row > span { flex: 1; min-width: 0; } .pe-row b { display: block; font-size: 13.5px; font-weight: 600; } .pe-row em { display: block; font-style: normal; font-size: 11.5px; color: var(--muted); }
+.pe-row { display: flex; align-items: center; gap: 8px; padding: 7px 0; border-top: 1px solid var(--line); } .pe-row > .pe-drag { flex: none; } .pe-row > i { font-style: normal; font-weight: 700; font-size: 12px; min-width: 22px; color: var(--ink-2); } .pe-row > span { flex: 1; min-width: 0; } .pe-row b { display: block; font-size: 13.5px; font-weight: 600; } .pe-row em { display: block; font-style: normal; font-size: 11.5px; color: var(--muted); }
 .pe-btn { flex: none; width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--line); background: var(--card, #fff); font: inherit; font-size: 14px; cursor: pointer; color: var(--ink); }
+.pe-b > small[role="button"] { cursor: pointer; } .pe-b > small span { font-weight: 400; }
+.pe-drag { flex: none; width: 22px; text-align: center; color: var(--muted); font-size: 14px; letter-spacing: -2px; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; padding: 8px 0; }
+.pe-main { cursor: pointer; } .pe-lift { position: relative; z-index: 5; background: var(--card, #fff); box-shadow: 0 6px 18px rgba(0,0,0,.18); border-radius: 10px; }
+.pe-over-t { box-shadow: inset 0 3px 0 var(--ink, #22262A); } .pe-over-b { box-shadow: inset 0 -3px 0 var(--ink, #22262A); }
+.pe-drop { display: none; margin: 6px 0; padding: 9px; border: 1.5px dashed var(--line); border-radius: 10px; font-size: 12px; color: var(--muted); text-align: center; } body.pe-dragging .pe-drop { display: block; } .pe-drop.on { border-color: var(--ink, #22262A); color: var(--ink); background: #F6F6F4; }
+body.pe-dragging { user-select: none; -webkit-user-select: none; }
+.pe-vol { margin-top: 14px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; } .pe-vol-h { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; } .pe-vol-h b { font-size: 14px; } .pe-vol-h span { font-size: 12px; color: var(--muted); }
+.pe-vol-g { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; margin-top: 8px; } .pe-vol-g div { background: #F6F6F4; border-radius: 10px; padding: 7px 9px; } .pe-vol-g small { display: block; font-size: 11px; color: var(--muted); } .pe-vol-g b { font-size: 15px; } .pe-vol-g .t { background: var(--ink, #22262A); color: #fff; } .pe-vol-g .t small { color: #C9CACB; }
+.pe-det { padding: 4px 16px 18px; overflow: auto; } .pe-det .lb { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin: 12px 0 6px; } .pe-det > input, .pe-det textarea { width: 100%; font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; }
+.pe-chips { display: flex; flex-wrap: wrap; gap: 6px; } .pe-chips .chip { font: inherit; font-size: 13px; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--card, #fff); color: var(--ink); cursor: pointer; } .pe-chips .chip[aria-pressed="true"] { background: var(--ink, #22262A); color: #fff; border-color: var(--ink, #22262A); } .pe-wkh { display: flex; justify-content: space-between; align-items: center; gap: 8px; } .pe-wkh .chipbtn { margin-top: 6px; }
+.pe-wk { display: grid; grid-template-columns: 34px 52px 12px 1fr 64px; gap: 6px; align-items: center; margin-top: 6px; } .pe-wk span { font-size: 12px; font-weight: 700; color: var(--muted); } .pe-wk i { font-style: normal; color: var(--muted); text-align: center; } .pe-wk input { font: inherit; padding: 8px; border: 1px solid var(--line); border-radius: 9px; min-width: 0; text-align: center; }
 .acc-title { font-size: 19px; font-weight: 700; line-height: 1.2; margin: 6px 0 0; } .acc-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 12px 0 8px; } .acc-top > span { font-size: 13px; color: var(--muted); font-weight: 600; }
 .acc-prg { height: 6px; background: #E6E6E3; border-radius: 4px; overflow: hidden; margin-bottom: 12px; } .acc-prg i { display: block; height: 100%; background: var(--ink, #22262A); }
 .card.acc { padding: 0; overflow: hidden; } .acc-row { display: flex; align-items: center; gap: 12px; padding: 13px 14px; border-top: 1px solid var(--line); cursor: pointer; } .card.acc > :first-child { border-top: 0; }
@@ -842,9 +853,9 @@ html[data-theme="dark"] .bm .m0 { fill: #43474C; }
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="VMC App">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<script>window.VMC_BUILD="1797575610";</script>
+<script>window.VMC_BUILD="1797581655";</script>
 <script src="vendor/supabase.js"></script>
-<script src="supa.js?v=1797575610"></script>
+<script src="supa.js?v=1797581655"></script>
 </head>
 <body>
 <header class="top">
@@ -3007,7 +3018,8 @@ function progDetail(pid) {
   var sig = function (m) { return (m.days || []).map(function (D) { return D.key + ':' + (D.blocks || []).map(function (b) { return b.ex.map(function (e) { return e.id; }).join(','); }).join('|'); }).join(';'); };
   var same = P.mesos.every(function (m) { return sig(m) === sig(P.mesos[0]); });
   var views = same ? [{ m: P.mesos[0], head: '' }] : P.mesos.map(function (m) { return { m: m, head: m.name }; });
-  h += '<p class="muted" style="margin-top:14px">Toque em ⇄ para trocar um exercício ou em ✕ para tirar. A troca vale para todas as semanas.</p>';
+  h += peVolHTML(P);
+  h += '<p class="muted" style="margin-top:14px">Toque no exercício para mudar séries, reps ou tempo. Segure ⋮⋮ e arraste para mudar a ordem ou o bloco. ⇄ troca e ✕ tira. Tudo vale para todas as semanas.</p>';
   views.forEach(function (v) {
     if (v.head) h += '<h3 class="pe-h">' + esc(v.head) + '</h3>';
     h += '<div class="pv">';
@@ -3015,9 +3027,9 @@ function progDetail(pid) {
       h += '<div class="d"><b>' + esc(D.label || D.key) + (D.short ? ' · ' + esc(D.short) : '') + '</b>' + (D.focus ? '<small>' + esc(D.focus) + '</small>' : '');
       if (D.warm && D.warm.length) h += '<div class="pe-warm">🔥 ' + esc(D.warm.map(function (w) { return w.name; }).join(' · ')) + '</div>';
       (D.blocks || []).forEach(function (b, bi) {
-        h += '<div class="pe-b"><small>' + esc(b.title) + (b.note ? ' · ' + esc(b.note) : '') + '</small>';
-        b.ex.forEach(function (x, xi) { h += '<div class="pe-row"><i>' + (bi + 1) + 'ABCDEF'.charAt(xi) + '</i><span><b>' + esc(x.name) + '</b><em>' + esc(peProg(P, x.id)) + '</em></span><button class="pe-btn" data-act="peswap" data-x="' + esc(x.id) + '" aria-label="Trocar exercício">⇄</button><button class="pe-btn" data-act="perm" data-x="' + esc(x.id) + '" aria-label="Tirar exercício">✕</button></div>'; });
-        h += '</div>';
+        h += '<div class="pe-b"><small role="button" tabindex="0" data-act="peblk" data-day="' + esc(D.key) + '" data-bi="' + bi + '">' + esc(b.title) + (b.note ? ' · ' + esc(b.note) : '') + ' <span aria-hidden="true">✎</span></small>';
+        b.ex.forEach(function (x, xi) { h += '<div class="pe-row" data-x="' + esc(x.id) + '"><span class="pe-drag" data-drag="' + esc(x.id) + '" aria-label="Arrastar para mudar a ordem">⋮⋮</span><i>' + (bi + 1) + 'ABCDEF'.charAt(xi) + '</i><span class="pe-main" role="button" tabindex="0" data-act="pedet" data-x="' + esc(x.id) + '"><b>' + esc(x.name) + '</b><em>' + esc(peProg(P, x.id)) + '</em></span><button class="pe-btn" data-act="peswap" data-x="' + esc(x.id) + '" aria-label="Trocar exercício">⇄</button><button class="pe-btn" data-act="perm" data-x="' + esc(x.id) + '" aria-label="Tirar exercício">✕</button></div>'; });
+        h += '<div class="pe-drop" data-day="' + esc(D.key) + '" data-bi="' + bi + '" data-kind="end">Soltar aqui: junto deste bloco</div></div><div class="pe-drop" data-day="' + esc(D.key) + '" data-bi="' + bi + '" data-kind="new">＋ Soltar aqui: novo bloco</div>';
       });
       h += '</div>';
     });
@@ -3026,6 +3038,119 @@ function progDetail(pid) {
   return h + '</div>';
 }
 function peEach(P, xid, fn) { P.mesos.forEach(function (m) { (m.days || []).forEach(function (D) { (D.blocks || []).forEach(function (b) { b.ex.forEach(function (e) { if (e.id === xid) fn(e, b, D); }); }); }); }); }
+/* volume semanal (séries) por grupo, semana 1 → semana de pico */
+var PE_GRP = [['Joelho', /^Lower push$/], ['Quadril', /^Lower pull$/], ['Empurrar', /^Upper push$/], ['Puxar', /^Upper pull$/], ['Core', /^Core(?! rotação \(potência\))|^Carry/], ['Potência', /potência|Pliometria|Sprint/i]];
+function peGrp(x) {
+  var r = x.bank && BANK_BY_ID[x.bank], p = r ? r[1] : (x.pat || ''); if (r && p === 'Acessórios') p = r[10] || 'Acessórios';
+  if (/^ESD|Cardio|Mobilidade|Preparação|Pescoço/.test(p)) return null;
+  for (var i = 0; i < PE_GRP.length; i++) if (PE_GRP[i][1].test(p)) return PE_GRP[i][0];
+  return 'Outros';
+}
+function peVolHTML(P) {
+  var weeks = [], wk = 0;
+  P.mesos.forEach(function (m) { for (var w = 1; w <= m.weeks; w++) { wk++; var o = {}; (m.days || []).forEach(function (D) { (D.blocks || []).forEach(function (b) { if (/ESD/.test(b.title)) return; b.ex.forEach(function (x) { var g = peGrp(x); if (g) o[g] = (o[g] || 0) + tAt(x.t, w).s; }); }); }); weeks.push(o); } });
+  if (!weeks.length) return '';
+  var tot = function (o) { return Object.keys(o).reduce(function (a, k) { return a + o[k]; }, 0); }, pk = 0;
+  weeks.forEach(function (o, i) { if (tot(o) > tot(weeks[pk])) pk = i; });
+  var names = PE_GRP.map(function (g) { return g[0]; }).concat(['Outros']).filter(function (g) { return weeks.some(function (o) { return o[g]; }); });
+  return '<div class="pe-vol"><div class="pe-vol-h"><b>Volume por semana</b><span>séries · S1' + (pk ? ' → S' + (pk + 1) + ' (pico)' : '') + '</span></div><div class="pe-vol-g">' + names.map(function (g) { var a = weeks[0][g] || 0, b = weeks[pk][g] || 0; return '<div><small>' + esc(g) + '</small><b>' + a + (pk && b !== a ? ' → ' + b : '') + '</b></div>'; }).join('') + '<div class="t"><small>Total</small><b>' + tot(weeks[0]) + (pk ? ' → ' + tot(weeks[pk]) : '') + '</b></div></div></div>';
+}
+/* mover exercício (arrastar): antes/depois de outro, no fim de um bloco ou em bloco novo — em todas as fases */
+function peMove(xid, tg) {
+  var dr = ui.pdraft; if (!dr || !tg || tg.id === xid) return;
+  dr.P.mesos.forEach(function (m) {
+    var obj = null; (m.days || []).forEach(function (D) { (D.blocks || []).forEach(function (b) { var k = b.ex.findIndex(function (e) { return e.id === xid; }); if (k >= 0) obj = b.ex.splice(k, 1)[0]; }); });
+    if (!obj) return; var done = false;
+    (m.days || []).forEach(function (D) {
+      if (done) return;
+      if (tg.id) (D.blocks || []).forEach(function (b) { if (done) return; var k = b.ex.findIndex(function (e) { return e.id === tg.id; }); if (k >= 0) { b.ex.splice(tg.after ? k + 1 : k, 0, obj); done = true; } });
+      else if (D.key === tg.day && D.blocks[tg.bi]) { if (tg.kind === 'end') D.blocks[tg.bi].ex.push(obj); else D.blocks.splice(tg.bi + 1, 0, { title: 'Bloco', note: '', ex: [obj] }); done = true; }
+    });
+    if (!done) (m.days || [])[0] && m.days[0].blocks.push({ title: 'Bloco', note: '', ex: [obj] });
+    (m.days || []).forEach(function (D) { D.blocks = D.blocks.filter(function (b) { return b.ex.length; }); });
+  });
+  dr.dirty = true;
+}
+(function () {
+  var drag = null;
+  function clear() { $$('.pe-over-t,.pe-over-b,.pe-drop.on').forEach(function (e) { e.classList.remove('pe-over-t', 'pe-over-b', 'on'); }); }
+  function targetAt(x, y) {
+    var el = document.elementFromPoint(x, y); if (!el) return null; clear();
+    var d = el.closest('.pe-drop'); if (d) { d.classList.add('on'); return { day: d.dataset.day, bi: +d.dataset.bi, kind: d.dataset.kind }; }
+    var r = el.closest('.pe-row'); if (r && r.dataset.x !== drag.id) { var bb = r.getBoundingClientRect(), after = y > bb.top + bb.height / 2; r.classList.add(after ? 'pe-over-b' : 'pe-over-t'); return { id: r.dataset.x, after: after }; }
+    return null;
+  }
+  document.addEventListener('pointerdown', function (e) {
+    var h = e.target.closest && e.target.closest('.pe-drag'); if (!h) return;
+    e.preventDefault(); peKeep(); var row = h.closest('.pe-row');
+    drag = { id: h.dataset.drag, row: row, y0: e.clientY, tg: null, pid: e.pointerId };
+    var top0 = row.getBoundingClientRect().top; document.body.classList.add('pe-dragging'); row.classList.add('pe-lift');
+    var dy = row.getBoundingClientRect().top - top0; if (dy) window.scrollBy(0, dy);
+    try { h.setPointerCapture(e.pointerId); } catch (er) {}
+  });
+  document.addEventListener('pointermove', function (e) {
+    if (!drag) return; e.preventDefault();
+    drag.row.style.transform = 'translateY(' + (e.clientY - drag.y0) + 'px)';
+    drag.row.style.pointerEvents = 'none';
+    drag.tg = targetAt(e.clientX, e.clientY);
+    if (e.clientY < 90) window.scrollBy(0, -12); else if (e.clientY > window.innerHeight - 110) window.scrollBy(0, 12);
+  }, { passive: false });
+  function end() {
+    if (!drag) return; var d = drag; drag = null; clear();
+    document.body.classList.remove('pe-dragging'); d.row.classList.remove('pe-lift'); d.row.style.transform = ''; d.row.style.pointerEvents = '';
+    if (d.tg) { var y = window.scrollY; peMove(d.id, d.tg); render(true); window.scrollTo(0, y); }
+  }
+  document.addEventListener('pointerup', end); document.addEventListener('pointercancel', end);
+})();
+/* detalhe do exercício no editor: nome, medida, carga, séries × reps/tempo por semana, dica */
+var PE_UNITS = [['reps', 'reps'], ['reps/lado', 'reps/lado'], ['s', 'segundos'], ['s/lado', 'seg/lado'], ['m', 'metros']];
+function peDetSheet(xid) {
+  var dr = ui.pdraft; if (!dr) return; var x = peFind(dr.P, xid); if (!x) return;
+  ui.pedet = { x: xid, unit: x.unit || 'reps', load: x.load === 'kg' ? 'kg' : x.load === 'assist' ? 'assist' : '' };
+  var rows = '', wk = 0;
+  dr.P.mesos.forEach(function (m, mi) { for (var w = 1; w <= m.weeks; w++) { wk++; var e = null; (m.days || []).forEach(function (D) { (D.blocks || []).forEach(function (b) { b.ex.forEach(function (q) { if (q.id === xid) e = q; }); }); }); if (!e) continue; var t = tAt(e.t, w);
+    rows += '<div class="pe-wk" data-m="' + mi + '" data-w="' + w + '"><span>S' + wk + '</span><input inputmode="numeric" data-f="s" value="' + t.s + '" aria-label="Séries semana ' + wk + '"><i>×</i><input data-f="r" value="' + esc(t.r) + '" aria-label="Reps ou tempo semana ' + wk + '"><input data-f="rpe" value="' + esc(t.rpe || '') + '" placeholder="RPE" aria-label="RPE semana ' + wk + '"></div>'; } });
+  var chips = function (k, list, cur) { return '<div class="pe-chips">' + list.map(function (u) { return '<button class="chip" data-act="pedchip" data-k="' + k + '" data-v="' + u[0] + '" aria-pressed="' + (cur === u[0]) + '">' + u[1] + '</button>'; }).join('') + '</div>'; };
+  var h = '<button class="sheet-bg" data-act="pedclose" aria-label="Fechar"></button><div class="sheet-panel" role="dialog" aria-modal="true" aria-label="Detalhes do exercício"><div class="sheet-h"><div><b>Detalhes do exercício</b><small>vale para todas as fases do programa</small></div><button class="sheet-x" data-act="pedclose" aria-label="Fechar">✕</button></div><div class="pe-det">';
+  h += '<label class="lb" for="pedn">Nome</label><input id="pedn" value="' + esc(x.name) + '">';
+  h += '<span class="lb">Medida</span>' + chips('unit', PE_UNITS, ui.pedet.unit);
+  h += '<span class="lb">Carga</span>' + chips('load', [['kg', 'kg'], ['', 'Sem carga'], ['assist', 'Assistida']], ui.pedet.load);
+  h += '<div class="pe-wkh"><span class="lb">Séries × <span id="pedu">' + esc((PE_UNITS.filter(function (u) { return u[0] === ui.pedet.unit; })[0] || PE_UNITS[0])[1]) + '</span> por semana</span><button class="chipbtn" data-act="pedcopy">Copiar S1 para todas</button></div>' + rows;
+  h += '<label class="lb" for="pedc">Dica para o aluno</label><textarea id="pedc" rows="2">' + esc(x.cue || '') + '</textarea>';
+  h += '<div class="btn-row" style="margin-top:12px"><button class="btn sec" style="flex:1" data-act="pedsplit">Separar em bloco próprio</button><button class="btn" style="flex:1" data-act="pedsave">Salvar</button></div></div></div>';
+  var sh = $('#sheet'); sh.innerHTML = h; sh.hidden = false; document.body.style.overflow = 'hidden';
+}
+var PE_ACTIONS = {
+  pedet: function (t) { peKeep(); peDetSheet(t.dataset.x); },
+  pedclose: function () { ui.pedet = null; closeSheet(); },
+  pedchip: function (t) { if (!ui.pedet) return; ui.pedet[t.dataset.k] = t.dataset.v; $$('.pe-chips [data-k="' + t.dataset.k + '"]').forEach(function (b) { b.setAttribute('aria-pressed', b === t); });
+    if (t.dataset.k === 'unit') { var u = $('#pedu'); if (u) u.textContent = t.textContent; if (/^s|^m$/.test(t.dataset.v)) { $$('.pe-chips [data-k="load"]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.v === ''); }); ui.pedet.load = ''; $$('.pe-wk [data-f="r"]').forEach(function (i) { if (/^\d+(–\d+)?$/.test(i.value) && +i.value.split('–')[0] < 20) i.value = '30'; }); } } },
+  pedcopy: function () { var w = $$('.pe-wk'); if (!w.length) return; var f = w[0]; w.forEach(function (r) { ['s', 'r', 'rpe'].forEach(function (k) { $('[data-f="' + k + '"]', r).value = $('[data-f="' + k + '"]', f).value; }); }); },
+  pedsave: function () {
+    var dr = ui.pdraft, pd = ui.pedet; if (!dr || !pd) return;
+    var name = ($('#pedn').value || '').trim(), cue = $('#pedc').value.trim(), byM = {};
+    $$('.pe-wk').forEach(function (r) { var mi = +r.dataset.m, w = +r.dataset.w; (byM[mi] = byM[mi] || [])[w - 1] = [Math.max(1, parseInt($('[data-f="s"]', r).value, 10) || 1), ($('[data-f="r"]', r).value || '').trim() || '10', ($('[data-f="rpe"]', r).value || '').trim() || null]; });
+    dr.P.mesos.forEach(function (m, mi) { (m.days || []).forEach(function (D) { (D.blocks || []).forEach(function (b) { b.ex.forEach(function (e) { if (e.id !== pd.x) return;
+      if (name) e.name = name; e.unit = pd.unit; e.load = pd.load || null; if (e.load !== 'kg') delete e.loadNote; e.cue = cue; if (byM[mi]) e.t = byM[mi].map(function (q) { return q[2] ? q : [q[0], q[1]]; }); }); }); }); });
+    dr.dirty = true; ui.pedet = null; closeSheet(); var y = window.scrollY; render(true); window.scrollTo(0, y);
+  },
+  pedsplit: function () {
+    var dr = ui.pdraft, pd = ui.pedet; if (!dr || !pd) return;
+    dr.P.mesos.forEach(function (m) { (m.days || []).forEach(function (D) { for (var i = 0; i < D.blocks.length; i++) { var b = D.blocks[i], k = b.ex.findIndex(function (e) { return e.id === pd.x; }); if (k >= 0 && b.ex.length > 1) { var o = b.ex.splice(k, 1)[0]; D.blocks.splice(i + 1, 0, { title: 'Bloco', note: '', ex: [o] }); return; } } }); });
+    dr.dirty = true; ui.pedet = null; closeSheet(); var y = window.scrollY; render(true); window.scrollTo(0, y);
+  },
+  peblk: function (t) {
+    peKeep(); var dr = ui.pdraft; if (!dr) return; var D = null; dr.P.mesos[0].days.forEach(function (d) { if (d.key === t.dataset.day) D = d; }); var b = D && D.blocks[+t.dataset.bi]; if (!b) return;
+    ui.peblk = { day: t.dataset.day, bi: +t.dataset.bi };
+    var h = '<button class="sheet-bg" data-act="pedclose" aria-label="Fechar"></button><div class="sheet-panel" role="dialog" aria-modal="true" aria-label="Editar bloco"><div class="sheet-h"><div><b>Editar bloco</b><small>nome e instrução que o aluno vê</small></div><button class="sheet-x" data-act="pedclose" aria-label="Fechar">✕</button></div><div class="pe-det"><label class="lb" for="pebt">Nome</label><input id="pebt" value="' + esc(b.title) + '"><label class="lb" for="pebn">Instrução</label><input id="pebn" value="' + esc(b.note || '') + '" placeholder="ex.: Bi-set · descanso 60–90 s"><div class="btn-row" style="margin-top:12px"><button class="btn" style="flex:1" data-act="pebsave">Salvar</button></div></div></div>';
+    var sh = $('#sheet'); sh.innerHTML = h; sh.hidden = false; document.body.style.overflow = 'hidden';
+  },
+  pebsave: function () {
+    var dr = ui.pdraft, k = ui.peblk; if (!dr || !k) return; var ti = $('#pebt').value.trim(), no = $('#pebn').value.trim();
+    dr.P.mesos.forEach(function (m) { (m.days || []).forEach(function (D) { if (D.key === k.day && D.blocks[k.bi]) { if (ti) D.blocks[k.bi].title = ti; D.blocks[k.bi].note = no; } }); });
+    dr.dirty = true; ui.peblk = null; closeSheet(); var y = window.scrollY; render(true); window.scrollTo(0, y);
+  }
+};
 function peFind(P, xid) { var r = null; peEach(P, xid, function (e) { if (!r) r = e; }); return r; }
 function peSheet(xid) {
   var dr = ui.pdraft; if (!dr) return; var x = peFind(dr.P, xid); if (!x) return;
@@ -5559,6 +5684,7 @@ function programasHTML2() {
   h += '<button class="btn wide" style="margin-top:12px" data-act="openprog" data-pid="' + id + '">Ver programa e atribuir</button><p class="muted" style="margin-top:8px">' + esc(T.name) + ' · ' + nWeeks(T) + ' semanas · ' + esc(T.mesos.map(function (m) { return m.name + ' (' + m.weeks + ' sem.)'; }).join(' → ')) + '</p></div>';
   return h;
 }
+Object.assign(actions, PE_ACTIONS);
 Object.assign(actions, {
   pmode: function (t) { ui.pmode = t.dataset.v; ui.pid = null; render(true); },
   tprof: function (t) { ui.tprof = ui.tprof === t.dataset.v ? null : t.dataset.v; render(true); },
