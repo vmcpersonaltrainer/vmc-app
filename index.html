@@ -837,9 +837,9 @@ html[data-theme="dark"] .bm .m0 { fill: #43474C; }
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="VMC App">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<script>window.VMC_BUILD="1797570844";</script>
+<script>window.VMC_BUILD="1797572746";</script>
 <script src="vendor/supabase.js"></script>
-<script src="supa.js?v=1797570844"></script>
+<script src="supa.js?v=1797572746"></script>
 </head>
 <body>
 <header class="top">
@@ -6701,6 +6701,8 @@ Object.assign(I18N, {'‹ Visão geral': '‹ Overview'});
 I18N_RULES.push([/^(\d+) de (\d+) partes$/, function (m) { return m[1] + ' of ' + m[2] + ' parts'; }], [/^volta (\d+) de (\d+)$/, function (m) { return 'round ' + m[1] + ' of ' + m[2]; }], [/^Próximo: (.+) ›$/, function (m) { return 'Next: ' + tr(m[1]) + ' ›'; }]);
 Object.assign(I18N, {'Toque num dia para ver ou começar': 'Tap a day to view or start', 'Ver outras semanas ›': 'Other weeks ›', '‹ Minha semana': '‹ My week', 'Montada na hora pelo Victor': 'Built on the spot by Victor', 'Começar': 'Start'});
 I18N_RULES.push([/^Feito (.+?)( · (\d+) min)?$/, function (m) { return 'Done ' + m[1] + (m[3] ? ' · ' + m[3] + ' min' : ''); }], [/^Próximo · (\d+) exercícios?( · cerca de (\d+) min)?$/, function (m) { return 'Next · ' + m[1] + ' exercises' + (m[3] ? ' · about ' + m[3] + ' min' : ''); }], [/^(\d+) exercícios?( · cerca de (\d+) min)?$/, function (m) { return m[1] + ' exercises' + (m[3] ? ' · about ' + m[3] + ' min' : ''); }], [/^Em andamento · (\d+) de (\d+) séries$/, function (m) { return 'In progress · ' + m[1] + ' of ' + m[2] + ' sets'; }]);
+I18N_RULES.push([/^(Faça (.+?) e depois (\S+)\. )?(Descanse (.+?)\. )?Repita (\d+) vez(es)?\.$/, function (m) { return (m[1] ? 'Do ' + m[2].replace(/, /g, ', ') + ' then ' + m[3] + '. ' : '') + (m[4] ? 'Rest ' + m[5].replace(/ s$/, ' s') + '. ' : '') + 'Repeat ' + m[6] + ' time' + (m[6] === '1' ? '' : 's') + '.'; }]);
+I18N_RULES.push([/^Feito · (\d+) séries? de (.+?)( · (.+))?$/, function (m) { return 'Done · ' + m[1] + ' set' + (m[1] === '1' ? '' : 's') + ' of ' + m[2] + (m[3] ? ' · ' + m[4] : ''); }]);
 Object.assign(I18N, {'✓ Todas': '✓ All', 'Exercício': 'Exercise', 'Opcional': 'Optional', 'Pulado': 'Skipped'});
 I18N_RULES.push([/^(\d+)\/(\d+) séries$/, function (m) { return m[1] + '/' + m[2] + ' sets'; }]);
 Object.assign(I18N, {'🏃 VMC SOLO': '🏃 VMC SOLO', 'VMC SOLO': 'VMC SOLO', 'VMC Coached': 'VMC Coached', '🧑‍🏫 VMC Coached': '🧑‍🏫 VMC Coached', '🏃 VMC Solo': '🏃 VMC Solo', 'Trocar plano VMC Solo': 'Change VMC Solo plan', 'Treinar VMC Solo': 'Train VMC Solo', 'Semana VMC Solo completa ✓': 'VMC Solo week complete ✓', 'Os treinos VMC Solo desta semana estão feitos.': 'This week\'s VMC Solo sessions are done.', 'Plano VMC Solo': 'VMC Solo plan', 'Plano VMC Solo (o aluno faz sozinho)': 'VMC Solo plan (done on their own)', '🏃 Como VMC Solo': '🏃 As VMC Solo', 'Plano VMC Solo encerrado. O histórico continua salvo.': 'VMC Solo plan ended. History is kept.'});
