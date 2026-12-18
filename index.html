@@ -657,6 +657,8 @@ body.pe-dragging { user-select: none; -webkit-user-select: none; }
 .pe-chips { display: flex; flex-wrap: wrap; gap: 6px; } .pe-chips .chip { font: inherit; font-size: 13px; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--card, #fff); color: var(--ink); cursor: pointer; } .pe-chips .chip[aria-pressed="true"] { background: var(--ink, #22262A); color: #fff; border-color: var(--ink, #22262A); } .pe-wkh { display: flex; justify-content: space-between; align-items: center; gap: 8px; } .pe-wkh .chipbtn { margin-top: 6px; }
 .pe-wk { display: grid; grid-template-columns: 34px 52px 12px 1fr 64px; gap: 6px; align-items: center; margin-top: 6px; } .pe-wk span { font-size: 12px; font-weight: 700; color: var(--muted); } .pe-wk i { font-style: normal; color: var(--muted); text-align: center; } .pe-wk input { font: inherit; padding: 8px; border: 1px solid var(--line); border-radius: 9px; min-width: 0; text-align: center; }
 .v7top.v7sec2 { margin-top: 26px; }
+.vthumb { position: relative; width: 46px; height: 58px; padding: 0; border: 0; border-radius: 10px; overflow: hidden; background: #22262A; cursor: pointer; flex: none; vertical-align: middle; } .vthumb video { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; } .vthumb span { position: absolute; right: 3px; bottom: 2px; font-size: 9px; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.6); }
+.lv-panel { display: flex; flex-direction: column; } .lv-big { display: block; width: 100%; max-height: 72vh; background: #000; object-fit: contain; border-radius: 0 0 16px 16px; }
 .acc-title { font-size: 19px; font-weight: 700; line-height: 1.2; margin: 6px 0 0; } .acc-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 12px 0 8px; } .acc-top > span { font-size: 13px; color: var(--muted); font-weight: 600; }
 .acc-prg { height: 6px; background: #E6E6E3; border-radius: 4px; overflow: hidden; margin-bottom: 12px; } .acc-prg i { display: block; height: 100%; background: var(--ink, #22262A); }
 .card.acc { padding: 0; overflow: hidden; } .acc-row { display: flex; align-items: center; gap: 12px; padding: 13px 14px; border-top: 1px solid var(--line); cursor: pointer; } .card.acc > :first-child { border-top: 0; }
@@ -854,9 +856,9 @@ html[data-theme="dark"] .bm .m0 { fill: #43474C; }
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="VMC App">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<script>window.VMC_BUILD="1797594134";</script>
+<script>window.VMC_BUILD="1797597228";</script>
 <script src="vendor/supabase.js"></script>
-<script src="supa.js?v=1797594134"></script>
+<script src="supa.js?v=1797597228"></script>
 </head>
 <body>
 <header class="top">
@@ -2196,7 +2198,9 @@ function exBlock(c, ex, tag, optional, isLast, canNow) {
   if (c.kind === 's' && !ex.extra && !(ex.slot && ex.slot.fixed)) h += '<button class="reroll" data-act="reroll">🎲 Sortear</button>';
   h += '<button class="swap" data-act="swap">⇄ Trocar</button>' + (ex.extra ? '<button class="swap" data-act="rmextra">🗑 Remover</button>' : '<button class="swap" data-act="skip">⏭ Pular</button>');
   var bkr = (ex.pick && ex.pick.id && BANK_BY_ID[ex.pick.id]) || (!ex.swapped && ex.bank && BANK_BY_ID[ex.bank]); var vurl = VIDEO_FIX[ex.video] || (bkr && bkr[8]) || ex.video || vidByName(ex.name);
-  if (vurl) h += '<a class="vid" href="' + esc(vidHref(vurl)) + '" target="_blank" rel="noopener">▶ Vídeo</a>';
+  var lv = bkr && LOCAL_VID[bkr[0]];
+  if (lv) h += '<button class="vthumb" data-act="lvid" data-v="' + esc(lv) + '" data-n="' + esc(LANG === 'pt' && bkr[4] ? bkr[4] : ex.name) + '" aria-label="Ver vídeo do exercício"><video src="' + esc(lv) + '#t=0.1" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video><span>▶</span></button>';
+  else if (vurl) h += '<a class="vid" href="' + esc(vidHref(vurl)) + '" target="_blank" rel="noopener">▶ Vídeo</a>';
   if (!isStu() && !exMsg(c, ex) && cmOpen !== ex.id) h += '<button class="swap" data-act="cmedit">💬 Recado</button>';
   if (ex.swapped && !ex.carried) h += '<span class="swapped">' + (ex.autoEq ? 'adaptado ao equipamento · ' : ex.future ? 'troca fixa · ' : '') + 'no lugar de ' + esc(ex.slotName) + '</span>';
   h += '</div></div><button class="goal' + (t.adj ? ' adj' : '') + '" data-act="tgedit" aria-label="Editar séries e reps">' + esc(t.sets + ' × ' + t.reps + suffix(ex)) + '<small>' + (t.adj ? 'ajustado' : (t.rpe ? 'RPE ' + esc(t.rpe) : 'meta')) + ' ✎</small></button></div>';
@@ -5314,6 +5318,8 @@ var VID_N = null;
 /* v6.0 · tentativa de abrir no player embed (youtube-nocookie) revertida: fora de um iframe dá "Error 153". */
 var VID_PLAIN = {};
 function ytId(u) { var m = /(?:[?&]v=|youtu\.be\/|\/shorts\/|\/embed\/)([\w-]{11})/.exec(String(u || '')); return m ? m[1] : ''; }
+/* vídeos próprios do VMC (arquivos curtos em loop, servidos junto do app): código do banco → arquivo */
+var LOCAL_VID = { 'LPS-017': 'vid/LPS-017.mp4' };
 function vidHref(u) { return u; } /* v6.0: o player embed aberto direto dá "Error 153" (o YouTube exige o site de origem); volta ao link normal */
 function wuVid(w) { var r = w.bank && BANK_BY_ID[w.bank]; var u = (w.video && (VIDEO_FIX[w.video] || w.video)) || (r && r[8]) || vidByName(w.name); return u ? '<a class="vid wuv" href="' + esc(vidHref(u)) + '" target="_blank" rel="noopener">▶ ' + (LANG === 'en' ? 'Video' : 'Vídeo') + '</a>' : ''; }
 function vidByName(n) { if (!n) return ''; if (!VID_N) { VID_N = {}; BANK.forEach(function (r) { if (r[8]) { VID_N[r[3]] = r[8]; if (r[4]) VID_N[r[4]] = r[8]; } }); } return VID_N[n] || ''; }
@@ -5700,6 +5706,13 @@ function programasHTML2() {
   return h;
 }
 Object.assign(actions, PE_ACTIONS);
+Object.assign(actions, {
+  lvid: function (t) {
+    var sh = $('#sheet'); sh.innerHTML = '<button class="sheet-bg" data-act="lvclose" aria-label="Fechar"></button><div class="sheet-panel lv-panel" role="dialog" aria-modal="true" aria-label="Vídeo do exercício"><div class="sheet-h"><div><b data-noi18n>' + esc(t.dataset.n || '') + '</b></div><button class="sheet-x" data-act="lvclose" aria-label="Fechar">✕</button></div><video class="lv-big" src="' + esc(t.dataset.v) + '" autoplay loop muted playsinline controls></video></div>';
+    sh.hidden = false; document.body.style.overflow = 'hidden';
+  },
+  lvclose: function () { var v = $('#sheet video'); if (v) v.pause(); closeSheet(); }
+});
 Object.assign(actions, {
   pmode: function (t) { ui.pmode = t.dataset.v; ui.pid = null; render(true); },
   tprof: function (t) { ui.tprof = ui.tprof === t.dataset.v ? null : t.dataset.v; render(true); },
