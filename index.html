@@ -656,6 +656,7 @@ body.pe-dragging { user-select: none; -webkit-user-select: none; }
 .pe-det { padding: 4px 16px 18px; overflow: auto; } .pe-det .lb { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin: 12px 0 6px; } .pe-det > input, .pe-det textarea { width: 100%; font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; }
 .pe-chips { display: flex; flex-wrap: wrap; gap: 6px; } .pe-chips .chip { font: inherit; font-size: 13px; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--card, #fff); color: var(--ink); cursor: pointer; } .pe-chips .chip[aria-pressed="true"] { background: var(--ink, #22262A); color: #fff; border-color: var(--ink, #22262A); } .pe-wkh { display: flex; justify-content: space-between; align-items: center; gap: 8px; } .pe-wkh .chipbtn { margin-top: 6px; }
 .pe-wk { display: grid; grid-template-columns: 34px 52px 12px 1fr 64px; gap: 6px; align-items: center; margin-top: 6px; } .pe-wk span { font-size: 12px; font-weight: 700; color: var(--muted); } .pe-wk i { font-style: normal; color: var(--muted); text-align: center; } .pe-wk input { font: inherit; padding: 8px; border: 1px solid var(--line); border-radius: 9px; min-width: 0; text-align: center; }
+.v7top.v7sec2 { margin-top: 26px; }
 .acc-title { font-size: 19px; font-weight: 700; line-height: 1.2; margin: 6px 0 0; } .acc-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 12px 0 8px; } .acc-top > span { font-size: 13px; color: var(--muted); font-weight: 600; }
 .acc-prg { height: 6px; background: #E6E6E3; border-radius: 4px; overflow: hidden; margin-bottom: 12px; } .acc-prg i { display: block; height: 100%; background: var(--ink, #22262A); }
 .card.acc { padding: 0; overflow: hidden; } .acc-row { display: flex; align-items: center; gap: 12px; padding: 13px 14px; border-top: 1px solid var(--line); cursor: pointer; } .card.acc > :first-child { border-top: 0; }
@@ -853,9 +854,9 @@ html[data-theme="dark"] .bm .m0 { fill: #43474C; }
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="VMC App">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<script>window.VMC_BUILD="1797581655";</script>
+<script>window.VMC_BUILD="1797585183";</script>
 <script src="vendor/supabase.js"></script>
-<script src="supa.js?v=1797581655"></script>
+<script src="supa.js?v=1797585183"></script>
 </head>
 <body>
 <header class="top">
@@ -5924,9 +5925,12 @@ function evWho(e) { var out = []; evNames(e.summary).forEach(function (p) { matc
 function evTime(e) { var s = (e.start && (e.start.dateTime || e.start.date)) || ''; return s.length > 10 ? new Date(s) : null; }
 function hhmm(d) { return d ? ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2) : 'dia todo'; }
 function doneToday(sid) { var day = todayISO(); return sessionsOf(sid).some(function (c) { return progress(c).done && (c.L.date === day || isoDay(c.L.doneAt) === day); }); }
-function onlineStats() {
+/* grupos do acompanhamento: online (como sempre) e híbridos presenciais com plano VMC Solo (ex.: treinos de férias) */
+function olGroupOf(st) { return isOnline(st) ? 'on' : isHybrid(st) ? 'hyb' : null; }
+function onlineStats(g) {
+  g = g || 'on';
   var today = todayISO(), mon = mondayOf(today), wdi = (parseISO(today).getDay() + 6) % 7, rows = [];
-  stuList().filter(function (x) { return !x.d.archived && isOnline(x.d); }).forEach(function (x) {
+  stuList().filter(function (x) { return !x.d.archived && olGroupOf(x.d) === g; }).forEach(function (x) {
     var ss = olSess(x.id, x.d), wk = ss.filter(function (c) { return (c.L.date || '') >= mon; });
     var done = wk.filter(function (c) { return progress(c).done || progress(c).got > 0; }).length, plan = olPlanned(x.id, x.d) || Math.max(done, 2);
     var ls = ss[ss.length - 1], since = ls ? dayDiff(ls.L.date, today) : 999, notes = wk.filter(function (c) { return c.L.note; }).length;
@@ -5991,11 +5995,18 @@ function agendaPage7() {
 function whenTxt(iso) { var n = dayDiff(iso || todayISO(), todayISO()); return n <= 0 ? 'hoje' : n === 1 ? 'ontem' : 'há ' + n + ' dias'; }
 function onlineHTML() {
   if (ui.olsid && stu(ui.olsid)) return olStuHTML(ui.olsid);
-  var os = onlineStats(), f = ui.olf || '';
-  var h = '<div class="v7top"><div><small>Acompanhamento</small><h1>Online</h1></div><span class="v7chip">' + os.rows.length + ' aluno' + (os.rows.length === 1 ? '' : 's') + '</span></div>';
-  if (!os.rows.length) return h + '<div class="card" style="padding:16px"><p class="muted">Nenhum aluno marcado como online ou híbrido. Marque o campo Atendimento no cadastro do aluno.</p></div>';
-  function tile(k, n, lbl) { return '<button data-act="olf" data-v="' + k + '" aria-pressed="' + (f === k) + '"><b>' + n + '</b><small>' + lbl + '</small></button>'; }
-  h += '<div class="v7next"><span class="v7lh"><small class="v7lab">ONLINE · ESTA SEMANA</small><small>' + (os.left > 0 ? 'faltam ' + os.left + ' dia' + (os.left > 1 ? 's' : '') : 'último dia') + '</small></span><div class="v7nr"><span class="v7rg sm">' + ringSVG(os.act, os.n, 76, 9, true) + '<span><b>' + os.spct + '%</b></span></span><span class="v7nt"><b>' + os.act + ' de ' + os.n + ' alunos treinaram</b><span>' + os.done + ' de ' + os.plan + ' treinos feitos na semana</span></span></div>';
+  var on = onlineStats('on'), hy = onlineStats('hyb');
+  var h = '<div class="v7top"><div><small>Acompanhamento</small><h1>Online</h1></div><span class="v7chip">' + on.rows.length + ' aluno' + (on.rows.length === 1 ? '' : 's') + '</span></div>';
+  if (!on.rows.length && !hy.rows.length) return h + '<div class="card" style="padding:16px"><p class="muted">Nenhum aluno marcado como online ou híbrido. Marque o campo Atendimento no cadastro do aluno ou atribua um plano VMC Solo.</p></div>';
+  h += on.rows.length ? olSecHTML(on, 'on') : '<div class="card" style="padding:16px"><p class="muted">Nenhum aluno online.</p></div>';
+  if (hy.rows.length) h += '<div class="v7top v7sec2"><div><small>Plano VMC Solo · treinos que fazem sozinhos</small><h1>Híbridos</h1></div><span class="v7chip">' + hy.rows.length + ' aluno' + (hy.rows.length === 1 ? '' : 's') + '</span></div>' + olSecHTML(hy, 'hyb');
+  h += '<button class="v7ghost2 v7full" data-act="wkopen">Resumo da semana de todos</button>';
+  return h;
+}
+function olSecHTML(os, g) {
+  var hyb = g === 'hyb', f = (hyb ? ui.olfh : ui.olf) || '', all = hyb ? ui.olAllh : ui.olAll, ga = ' data-g="' + g + '"', h = '';
+  function tile(k, n, lbl) { return '<button data-act="olf"' + ga + ' data-v="' + k + '" aria-pressed="' + (f === k) + '"><b>' + n + '</b><small>' + lbl + '</small></button>'; }
+  h += '<div class="v7next"><span class="v7lh"><small class="v7lab">' + (hyb ? 'HÍBRIDOS' : 'ONLINE') + ' · ESTA SEMANA</small><small>' + (os.left > 0 ? 'faltam ' + os.left + ' dia' + (os.left > 1 ? 's' : '') : 'último dia') + '</small></span><div class="v7nr"><span class="v7rg sm">' + ringSVG(os.act, os.n, 76, 9, true) + '<span><b>' + os.spct + '%</b></span></span><span class="v7nt"><b>' + os.act + ' de ' + os.n + ' alunos treinaram</b><span>' + os.done + ' de ' + os.plan + ' treinos feitos na semana</span></span></div>';
   h += '<div class="v7mini v7fil">' + tile('tr', os.act, 'treinaram') + tile('no', os.n - os.act, 'sem treino') + tile('rev', os.rv, 'revisar') + tile('msg', os.ms, 'recados') + '</div></div>';
   if (!f) {
     // o que fazer agora
@@ -6003,26 +6014,25 @@ function onlineHTML() {
     revs.sort(function (a, b) { return (b.c.L.note ? 1 : 0) - (a.c.L.note ? 1 : 0) || String(b.c.L.date).localeCompare(String(a.c.L.date)); });
     var nud = os.rows.filter(function (r) { return r.nudge && !r.rev.length; });
     var h2 = '';
-    if (revs.length) h2 += '<div class="v7grp"><small>DAR RETORNO · ' + revs.length + ' treino' + (revs.length > 1 ? 's' : '') + '</small>' + revs.slice(0, ui.olAll ? 99 : 5).map(function (x) {
+    if (revs.length) h2 += '<div class="v7grp"><small>DAR RETORNO · ' + revs.length + ' treino' + (revs.length > 1 ? 's' : '') + '</small>' + revs.slice(0, all ? 99 : 5).map(function (x) {
       return '<button class="v7row" data-act="olsid" data-sid="' + esc(x.r.id) + '"><span class="v7av">' + esc(ini(x.r.d.name)) + '</span><span class="v7tt"><b>' + esc(x.r.d.name) + '</b><small>' + esc(x.c.short || 'Treino') + ' · ' + esc(whenTxt(x.c.L.date)) + ' · ' + progress(x.c).got + ' de ' + progress(x.c).total + ' séries' + (x.c.L.note ? ' · 💬 deixou recado' : '') + '</small></span><span class="v7chev" aria-hidden="true">›</span></button>';
-    }).join('') + (revs.length > 5 && !ui.olAll ? '<button class="linkbtn v7more" data-act="olall">Ver todos os ' + revs.length + ' ›</button>' : '') + '</div>';
+    }).join('') + (revs.length > 5 && !all ? '<button class="linkbtn v7more" data-act="olall"' + ga + '>Ver todos os ' + revs.length + ' ›</button>' : '') + '</div>';
     if (nud.length) h2 += '<div class="v7grp"><small>PUXAR CONVERSA · ' + nud.length + '</small>' + nud.slice(0, 3).map(function (r) {
       return '<button class="v7row" data-act="olsid" data-sid="' + esc(r.id) + '"><span class="v7av">' + esc(ini(r.d.name)) + '<i class="v7dot late"></i></span><span class="v7tt"><b>' + esc(r.d.name) + '</b><small class="late">' + esc(r.since >= 999 ? 'Ainda não treinou' : r.since >= 5 ? r.since + ' dias sem treinar' : 'Nenhum treino nesta semana') + '</small></span><span class="v7chev" aria-hidden="true">›</span></button>';
-    }).join('') + (nud.length > 3 ? '<button class="linkbtn v7more" data-act="olf" data-v="no">Ver todos os ' + nud.length + ' ›</button>' : '') + '</div>';
+    }).join('') + (nud.length > 3 ? '<button class="linkbtn v7more" data-act="olf"' + ga + ' data-v="no">Ver todos os ' + nud.length + ' ›</button>' : '') + '</div>';
     h += '<div class="card v7att v7todo2"><div class="v7h"><b>O que fazer agora</b><small>' + (revs.length + nud.length ? (revs.length + nud.length) + ' pendente' + (revs.length + nud.length > 1 ? 's' : '') : '') + '</small></div>' + (h2 || '<p class="v7ok2">Tudo em dia ✓ Nenhum treino para revisar e ninguém parado.</p>') + '</div>';
   }
   var rows = os.rows.filter(function (r) { return !f || (f === 'tr' ? r.tw : f === 'no' ? !r.tw : f === 'rev' ? r.rev.length : r.msg); });
   var ttl = { '': 'Todos os alunos', tr: 'Treinaram nesta semana', no: 'Ainda não treinaram', rev: 'Com treino para revisar', msg: 'Deixaram recado' }[f];
-  h += '<div class="card v7list"><div class="v7h"><b>' + ttl + '</b>' + (f ? '<button class="linkbtn" data-act="olf" data-v="">Limpar filtro</button>' : '<small>semana · último treino</small>') + '</div>' + (rows.length ? rows.map(function (r) {
+  h += '<div class="card v7list"><div class="v7h"><b>' + ttl + '</b>' + (f ? '<button class="linkbtn" data-act="olf"' + ga + ' data-v="">Limpar filtro</button>' : '<small>semana · último treino</small>') + '</div>' + (rows.length ? rows.map(function (r) {
     var pct = r.plan ? Math.round(100 * r.done / r.plan) : 0;
     return '<button class="v7srow" data-act="olsid" data-sid="' + esc(r.id) + '"><span class="v7av">' + esc(ini(r.d.name)) + '<i class="v7dot ' + r.st + '"></i></span><span class="v7tt"><span class="v7l1"><b>' + esc(r.d.name) + '</b><b>' + r.done + '/' + r.plan + '</b></span><span class="v7bar"><i class="' + r.st + '" style="width:' + pct + '%"></i></span><small class="' + (r.st === 'late' ? 'late' : '') + '">' + esc(r.sub) + (r.rev.length ? ' · ' + r.rev.length + ' p/ revisar' : '') + '</small></span></button>';
   }).join('') : '<p class="muted" style="padding:8px 0 12px">Ninguém aqui.</p>') + '</div>';
-  h += '<button class="v7ghost2 v7full" data-act="wkopen">Resumo da semana de todos</button>';
   return h;
 }
 /* detalhe de um aluno online: semana, treinos para revisar, mensagem pronta */
 function olStuHTML(sid) {
-  var st = stu(sid), os = onlineStats(), r = os.rows.filter(function (x) { return x.id === sid; })[0], today = todayISO(), mon = mondayOf(today), seen = docs['meta/seen'] || {};
+  var st = stu(sid), os = onlineStats(olGroupOf(st) || 'on'), r = os.rows.filter(function (x) { return x.id === sid; })[0], today = todayISO(), mon = mondayOf(today), seen = docs['meta/seen'] || {};
   setTimeout(function () { olAutoAI(sid); }, 400);
   var h = '<button class="linkbtn" data-act="olback">‹ Online</button>';
   h += '<div class="v7top"><div><small>' + esc(isHybrid(st) ? 'Híbrido' : 'Online') + ' · ' + esc(stuLine(sid, st)) + '</small><h1>' + esc(st.name) + '</h1></div>' + (r ? '<span class="v7chip">' + r.done + '/' + r.plan + ' na semana</span>' : '') + '</div>';
@@ -6070,10 +6080,10 @@ function olAutoAI(sid) {
   if (c) analyzeSession(sid, c.id);
 }
 Object.assign(actions, {
-  olf: function (t) { ui.olf = ui.olf === t.dataset.v ? '' : t.dataset.v; render(true); },
+  olf: function (t) { var k = t.dataset.g === 'hyb' ? 'olfh' : 'olf'; ui[k] = ui[k] === t.dataset.v ? '' : t.dataset.v; render(true); },
   olsid: function (t) { ui.olsid = t.dataset.sid; render(true); window.scrollTo(0, 0); },
   olback: function () { ui.olsid = null; render(true); window.scrollTo(0, 0); },
-  olall: function () { ui.olAll = true; render(true); },
+  olall: function (t) { ui[t && t.dataset.g === 'hyb' ? 'olAllh' : 'olAll'] = true; render(true); },
   olok: function (t) { var p = {}; p[t.dataset.id] = new Date().toISOString(); patchDoc('meta/seen', p); render(true); }
 });
 Object.assign(actions, {
@@ -6904,6 +6914,7 @@ Object.assign(I18N, {'Toque num dia para ver ou começar': 'Tap a day to view or
 I18N_RULES.push([/^Feito (.+?)( · (\d+) min)?$/, function (m) { return 'Done ' + m[1] + (m[3] ? ' · ' + m[3] + ' min' : ''); }], [/^Próximo · (\d+) exercícios?( · cerca de (\d+) min)?$/, function (m) { return 'Next · ' + m[1] + ' exercises' + (m[3] ? ' · about ' + m[3] + ' min' : ''); }], [/^(\d+) exercícios?( · cerca de (\d+) min)?$/, function (m) { return m[1] + ' exercises' + (m[3] ? ' · about ' + m[3] + ' min' : ''); }], [/^Em andamento · (\d+) de (\d+) séries$/, function (m) { return 'In progress · ' + m[1] + ' of ' + m[2] + ' sets'; }]);
 I18N_RULES.push([/^(Faça (.+?) e depois (\S+)\. )?(Descanse (.+?)\. )?Repita (\d+) vez(es)?\.$/, function (m) { return (m[1] ? 'Do ' + m[2].replace(/, /g, ', ') + ' then ' + m[3] + '. ' : '') + (m[4] ? 'Rest ' + m[5].replace(/ s$/, ' s') + '. ' : '') + 'Repeat ' + m[6] + ' time' + (m[6] === '1' ? '' : 's') + '.'; }]);
 I18N_RULES.push([/^Feito · (\d+) séries? de (.+?)( · (.+))?$/, function (m) { return 'Done · ' + m[1] + ' set' + (m[1] === '1' ? '' : 's') + ' of ' + m[2] + (m[3] ? ' · ' + m[4] : ''); }]);
+Object.assign(I18N, {'Híbridos': 'Hybrid', 'Plano VMC Solo · treinos que fazem sozinhos': 'VMC Solo plan · sessions done on their own', 'Nenhum aluno online.': 'No online clients.'});
 Object.assign(I18N, {'✓ Todas': '✓ All', 'Exercício': 'Exercise', 'Opcional': 'Optional', 'Pulado': 'Skipped'});
 I18N_RULES.push([/^(\d+)\/(\d+) séries$/, function (m) { return m[1] + '/' + m[2] + ' sets'; }]);
 Object.assign(I18N, {'🏃 VMC SOLO': '🏃 VMC SOLO', 'VMC SOLO': 'VMC SOLO', 'VMC Coached': 'VMC Coached', '🧑‍🏫 VMC Coached': '🧑‍🏫 VMC Coached', '🏃 VMC Solo': '🏃 VMC Solo', 'Trocar plano VMC Solo': 'Change VMC Solo plan', 'Treinar VMC Solo': 'Train VMC Solo', 'Semana VMC Solo completa ✓': 'VMC Solo week complete ✓', 'Os treinos VMC Solo desta semana estão feitos.': 'This week\'s VMC Solo sessions are done.', 'Plano VMC Solo': 'VMC Solo plan', 'Plano VMC Solo (o aluno faz sozinho)': 'VMC Solo plan (done on their own)', '🏃 Como VMC Solo': '🏃 As VMC Solo', 'Plano VMC Solo encerrado. O histórico continua salvo.': 'VMC Solo plan ended. History is kept.'});
