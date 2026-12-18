@@ -854,9 +854,9 @@ html[data-theme="dark"] .bm .m0 { fill: #43474C; }
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="VMC App">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<script>window.VMC_BUILD="1797585816";</script>
+<script>window.VMC_BUILD="1797586826";</script>
 <script src="vendor/supabase.js"></script>
-<script src="supa.js?v=1797585816"></script>
+<script src="supa.js?v=1797586826"></script>
 </head>
 <body>
 <header class="top">
@@ -3340,7 +3340,7 @@ document.addEventListener('change', function (e) {
 });
 document.addEventListener('click', function (e) {
   var t = e.target.closest('button, [role="button"][data-act]'); if (!t) return;
-  if (t.dataset.tab) { ui.ov = null; ui.olsid = null; ui.spick = false; ui.sday = false; ui.fx = null; ui.agv = false; ui.wkv = false; ui.oldHome = false; ui.sv = null; ui.cal = false; if (t.dataset.tab !== 'alunos') { ui.edit = null; draft = null; } if (t.dataset.tab !== 'programas') ui.pid = null; go(t.dataset.tab); return; }
+  if (t.dataset.tab) { ui.olScroll = t.dataset.olg || null; ui.ov = null; ui.olsid = null; ui.spick = false; ui.sday = false; ui.fx = null; ui.agv = false; ui.wkv = false; ui.oldHome = false; ui.sv = null; ui.cal = false; if (t.dataset.tab !== 'alunos') { ui.edit = null; draft = null; } if (t.dataset.tab !== 'programas') ui.pid = null; go(t.dataset.tab); return; }
   if (t.dataset.week) { navOf(ui.sid).week = Number(t.dataset.week); navOf(ui.sid).day = null; tgOpen = null; saveUi(); render(true); return; }
   if (t.dataset.day) { navOf(ui.sid).day = t.dataset.day; tgOpen = null; if (isStu()) { ui.spick = false; ui.sday = true; } saveUi(); render(true); return; }
   if (t.dataset.sk) { navOf(ui.sid).sk = t.dataset.sk; navOf(ui.sid).choose = false; tgOpen = null; delArm = null; saveUi(); render(true); return; }
@@ -5973,7 +5973,9 @@ function coachHome7() {
   var semana = 0; stuList().forEach(function (x) { sessionsOf(x.id).forEach(function (c) { if ((c.L.date || '') >= mon && progress(c).done) semana++; }); });
   var os = onlineStats();
   h += '<div class="sec v7sec"><h2>Resumo</h2><div class="v7tiles">' + (MCP && ag.events ? '<div class="card v7t"><b>' + dadas + '<i>/' + evs.length + '</i></b><small>aulas dadas hoje</small></div>' : '') + '<div class="card v7t"><b>' + semana + '</b><small>treinos na semana</small></div>';
-  h += '<button class="card v7t v7wide" data-tab="online">' + ringSVG(os.act, os.n, 52, 7) + '<span class="v7tt"><b>Online: ' + os.spct + '% treinaram</b><small>' + os.act + ' de ' + os.n + ' alunos · ' + os.done + '/' + os.plan + ' treinos' + (os.rv ? ' · ' + os.rv + ' p/ revisar' : '') + '</small></span><span class="v7go">Detalhar ›</span></button></div></div>';
+  var hy = onlineStats('hyb');
+  function olCard(o, g, lbl) { return '<button class="card v7t v7wide" data-tab="online" data-olg="' + g + '">' + ringSVG(o.act, o.n, 52, 7) + '<span class="v7tt"><b>' + lbl + ': ' + o.spct + '% treinaram</b><small>' + o.act + ' de ' + o.n + ' alunos · ' + o.done + '/' + o.plan + ' treinos' + (o.rv ? ' · ' + o.rv + ' p/ revisar' : '') + '</small></span><span class="v7go">Detalhar ›</span></button>'; }
+  h += olCard(os, 'on', 'Online') + (hy.n ? olCard(hy, 'hyb', 'Híbridos') : '') + '</div></div>';
   // atenção
   var al = []; stuList().forEach(function (x) { if (!x.d.archived) al = al.concat(alertsFor(x.id, x.d)); });
   al.sort(function (a, b) { return a.w - b.w; });
@@ -5998,6 +6000,7 @@ function whenTxt(iso) { var n = dayDiff(iso || todayISO(), todayISO()); return n
 function onlineHTML() {
   if (ui.olsid && stu(ui.olsid)) return olStuHTML(ui.olsid);
   var on = onlineStats('on'), hy = onlineStats('hyb');
+  if (ui.olScroll) { var gS = ui.olScroll; ui.olScroll = null; setTimeout(function () { var el = gS === 'hyb' ? $('.v7sec2') : null; if (el) { el.scrollIntoView(); window.scrollBy(0, -70); } else window.scrollTo(0, 0); }, 80); }
   var h = '<div class="v7top"><div><small>Acompanhamento</small><h1>Online</h1></div><span class="v7chip">' + on.rows.length + ' aluno' + (on.rows.length === 1 ? '' : 's') + '</span></div>';
   if (!on.rows.length && !hy.rows.length) return h + '<div class="card" style="padding:16px"><p class="muted">Nenhum aluno marcado como online ou híbrido. Marque o campo Atendimento no cadastro do aluno ou atribua um plano VMC Solo.</p></div>';
   h += on.rows.length ? olSecHTML(on, 'on') : '<div class="card" style="padding:16px"><p class="muted">Nenhum aluno online.</p></div>';
@@ -6918,6 +6921,7 @@ Object.assign(I18N, {'Toque num dia para ver ou começar': 'Tap a day to view or
 I18N_RULES.push([/^Feito (.+?)( · (\d+) min)?$/, function (m) { return 'Done ' + m[1] + (m[3] ? ' · ' + m[3] + ' min' : ''); }], [/^Próximo · (\d+) exercícios?( · cerca de (\d+) min)?$/, function (m) { return 'Next · ' + m[1] + ' exercises' + (m[3] ? ' · about ' + m[3] + ' min' : ''); }], [/^(\d+) exercícios?( · cerca de (\d+) min)?$/, function (m) { return m[1] + ' exercises' + (m[3] ? ' · about ' + m[3] + ' min' : ''); }], [/^Em andamento · (\d+) de (\d+) séries$/, function (m) { return 'In progress · ' + m[1] + ' of ' + m[2] + ' sets'; }]);
 I18N_RULES.push([/^(Faça (.+?) e depois (\S+)\. )?(Descanse (.+?)\. )?Repita (\d+) vez(es)?\.$/, function (m) { return (m[1] ? 'Do ' + m[2].replace(/, /g, ', ') + ' then ' + m[3] + '. ' : '') + (m[4] ? 'Rest ' + m[5].replace(/ s$/, ' s') + '. ' : '') + 'Repeat ' + m[6] + ' time' + (m[6] === '1' ? '' : 's') + '.'; }]);
 I18N_RULES.push([/^Feito · (\d+) séries? de (.+?)( · (.+))?$/, function (m) { return 'Done · ' + m[1] + ' set' + (m[1] === '1' ? '' : 's') + ' of ' + m[2] + (m[3] ? ' · ' + m[4] : ''); }]);
+I18N_RULES.push([/^Híbridos: (\d+)% treinaram$/, function (m) { return 'Hybrid: ' + m[1] + '% trained'; }]);
 Object.assign(I18N, {'Encerrar plano VMC Solo': 'End VMC Solo plan', 'Toque de novo para encerrar': 'Tap again to end', 'Plano VMC Solo': 'VMC Solo plan', 'Híbridos': 'Hybrid', 'Plano VMC Solo · treinos que fazem sozinhos': 'VMC Solo plan · sessions done on their own', 'Nenhum aluno online.': 'No online clients.'});
 Object.assign(I18N, {'✓ Todas': '✓ All', 'Exercício': 'Exercise', 'Opcional': 'Optional', 'Pulado': 'Skipped'});
 I18N_RULES.push([/^(\d+)\/(\d+) séries$/, function (m) { return m[1] + '/' + m[2] + ' sets'; }]);
