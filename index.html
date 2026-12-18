@@ -633,6 +633,7 @@ main.wrap { padding-bottom: calc(90px + env(safe-area-inset-bottom)); }
 .v7wkd button.on { background: var(--fill); color: var(--on-fill); } .v7wkd button.on small { color: var(--on-fill-2); } .v7wkd button.td:not(.on) b { text-decoration: underline; }
 .v7more { display: block; margin: 4px 0 16px; } .v7link { cursor: pointer; } .v7btn { cursor: pointer; }
 .pl { padding: 0 14px; }
+.pl-row { cursor: pointer; -webkit-tap-highlight-color: transparent; height: auto; } .pl-row b, .pl-row small, .pl-row span { white-space: normal; overflow-wrap: anywhere; } .pl-grp { display: block; font-size: 11.5px !important; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--muted) !important; margin: 0 0 2px !important; } .pl-row.ok .pl-exn { color: var(--muted); }
 .pl-row { display:flex; gap:12px; align-items:flex-start; width:100%; text-align:left; background:none; border:0; border-top:1px solid var(--line); padding:14px 0; color:inherit; font:inherit; }
 .pl > .pl-row:first-child { border-top:0; }
 .pl-row.here { margin:4px -8px; padding:12px 8px; width:calc(100% + 16px); border:2px solid var(--ink); border-radius:12px; }
@@ -821,9 +822,9 @@ html[data-theme="dark"] .bm .m0 { fill: #43474C; }
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="VMC App">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<script>window.VMC_BUILD="1797513692";</script>
+<script>window.VMC_BUILD="1797556724";</script>
 <script src="vendor/supabase.js"></script>
-<script src="supa.js?v=1797513692"></script>
+<script src="supa.js?v=1797556724"></script>
 </head>
 <body>
 <header class="top">
@@ -1765,7 +1766,7 @@ function treinarHTML() {
     var mz = mesoAt(st.program, nv.week), days = mz.m.days || [];
     if (!nv.day || !days.some(function (d) { return d.key === nv.day; })) nv.day = firstOpenDay(st, nv.week) || (days[0] && days[0].key);
     if (ui.cyc === ui.sid && !STU && !PREVIEW) return h + cycleHTML(st);
-    h += weekBar(st, nv) + '<div class="cycbtn"><button class="chipbtn" data-act="cycopen">📊 Visão do ciclo</button></div>' + dayBar(st, nv, days);
+    h += (STU ? '' : weekBar(st, nv) + '<div class="cycbtn"><button class="chipbtn" data-act="cycopen">📊 Visão do ciclo</button></div>') + dayBar(st, nv, days);
     c = ctxOf(ui.sid, pKey(st.pa, nv.week, nv.day));
     if (!c) return h + '<div class="empty">Dia não encontrado no programa.</div>';
   } else {
@@ -3108,7 +3109,7 @@ document.addEventListener('change', function (e) {
   if (t.dataset.f === 'wd') { var c = curCtx(); if (c) { patchLog(c, pathObj(['wu', t.closest('.wu').dataset.wid, 'd'], t.checked)); } }
 });
 document.addEventListener('click', function (e) {
-  var t = e.target.closest('button'); if (!t) return;
+  var t = e.target.closest('button, [role="button"][data-act]'); if (!t) return;
   if (t.dataset.tab) { ui.ov = null; ui.olsid = null; ui.agv = false; ui.wkv = false; ui.oldHome = false; ui.sv = null; ui.cal = false; if (t.dataset.tab !== 'alunos') { ui.edit = null; draft = null; } if (t.dataset.tab !== 'programas') ui.pid = null; go(t.dataset.tab); return; }
   if (t.dataset.week) { navOf(ui.sid).week = Number(t.dataset.week); navOf(ui.sid).day = null; tgOpen = null; saveUi(); render(true); return; }
   if (t.dataset.day) { navOf(ui.sid).day = t.dataset.day; tgOpen = null; saveUi(); render(true); return; }
@@ -4311,16 +4312,15 @@ function stuSessionHTML(c) {
   h += '<div class="sec"><div class="card pl">';
   if (c.warm.length) {
     var wo = ui.wuOpen === c.id;
-    h += '<button class="pl-row' + (wuDone ? ' ok' : '') + '" data-act="wuopen"><span class="pl-n">' + (wuDone ? '✓' : '🔥') + '</span><span class="pl-t"><b>Aquecimento</b><small>' + (wuDone ? 'Feito · ' : '') + c.warm.length + ' exercícios · uns 5 min</small></span><span class="pl-go">' + (wo ? '▴' : '▾') + '</span></button>';
+    h += '<div role="button" tabindex="0" class="pl-row' + (wuDone ? ' ok' : '') + '" data-act="wuopen"><span class="pl-n">' + (wuDone ? '✓' : '🔥') + '</span><span class="pl-t"><b>Aquecimento</b><small>' + (wuDone ? 'Feito · ' : '') + c.warm.length + ' exercícios · uns 5 min</small></span><span class="pl-go">' + (wo ? '▴' : '▾') + '</span></div>';
     if (wo) { h += '<div class="pl-wu">'; c.warm.forEach(function (w) { var wu = (L.wu && L.wu[w.id]) || {}; h += '<label class="wu' + (w.skip ? ' wskip' : '') + '" data-wid="' + esc(w.id) + '"><input type="checkbox" data-f="wd"' + (wu.d ? ' checked' : '') + '><span class="t"><b>' + esc(w.name) + '</b><div>' + esc(w.detail || '') + '</div>' + wuActs(w) + '</span>' + wuVid(w) + '</label>'; }); h += '</div>'; }
   }
   parts.forEach(function (P, i) {
     var done = partDone(c, P), pl = partPlain(c, P), here = i === cur, msg = P.live.map(function (x) { return exMsg(c, x); }).filter(Boolean)[0];
     var multi = P.live.length > 1;
-    h += '<button class="pl-row' + (done ? ' ok' : '') + (here ? ' here' : '') + '" data-act="fx" data-ex="' + esc(P.live[0].id) + '"><span class="pl-n">' + (done ? '✓' : P.opt ? '+' : i + 1) + '</span><span class="pl-t">';
+    h += '<div role="button" tabindex="0" class="pl-row' + (done ? ' ok' : '') + (here ? ' here' : '') + '" data-act="fx" data-ex="' + esc(P.live[0].id) + '"><span class="pl-n">' + (done ? '✓' : P.opt ? '+' : i + 1) + '</span><span class="pl-t">';
     if (multi) {
-      h += '<b>' + esc(pl.what) + '</b>';
-      if (done) h += '<small>Feito</small>';
+      h += '<small class="pl-grp">' + (P.live.length === 2 ? 'Superset' : 'Circuito') + ' · ' + pl.rounds + ' voltas' + (done ? ' · feito ✓' : '') + '</small>';
       h += '<span class="pl-ex">';
       P.live.forEach(function (x) { var tx = T(c, x), lw = loadFor(c, x), u = suffix(x); h += '<span class="pl-exr"><i>' + esc(String(x.tag || '').replace(/^\d+/, '')) + '</i><span><span class="pl-exn">' + esc(x.name) + '</span><small>' + esc(tx.reps + (u === '/lado' ? ' por lado' : u === '' ? ' reps' : u === ' s' ? ' segundos' : u)) + (lw && !done ? ' · <b>' + esc(lw) + '</b>' : '') + '</small></span></span>'; });
       h += '</span>';
@@ -4328,16 +4328,16 @@ function stuSessionHTML(c) {
       h += '<b class="pl-exn">' + esc(P.live[0].name) + '</b><small>' + (done ? 'Feito · ' : P.opt ? 'Opcional, se der tempo · ' : '') + esc(pl.what) + '</small>';
       if (!done && pl.loads.length) h += '<span class="pl-w">Use <b>' + esc(pl.loads[0]) + '</b>' + (pl.delta ? ' <small>' + esc(pl.delta) + '</small>' : '') + '</span>';
     }
-    if (!done && (pl.rir || pl.rest)) h += '<small>' + esc([pl.rir ? pl.rir.charAt(0).toUpperCase() + pl.rir.slice(1) : '', pl.rest].filter(Boolean).join(' · ')) + '</small>';
+
     if (msg && !done) h += '<i class="sxm" data-noi18n>💬 ' + esc(msg) + '</i>';
-    h += '</span>' + (here ? '<span class="pl-now">agora</span>' : '<span class="pl-go">›</span>') + '</button>';
+    h += '</span>' + (here ? '<span class="pl-now">agora</span>' : '<span class="pl-go">›</span>') + '</div>';
   });
   h += '</div></div>';
   if (cur < 0 && !L.done && p.started) h += '<div class="pl-alldone"><b>Tudo feito ✓</b><span>Toque em <b>Concluir treino</b> para o Victor receber o seu treino.</span><button class="finish" data-act="done">Concluir treino</button></div>';
   if (cur >= 0) h += '<button class="finish pl-start" data-act="fx" data-ex="' + esc(parts[cur].live[0].id) + '">' + (nDone || p.started ? 'Continuar · parte ' + (cur + 1) : 'Começar treino') + '</button>';
-  h += bodyCardHTML(LANG === 'en' ? 'Muscles in this workout' : 'Músculos deste treino', '', [c], true, true);
-  if (!(cur < 0 && !L.done && p.started)) h += '<button class="finish' + (L.done ? ' is-done' : cur >= 0 ? ' sec' : '') + '" data-act="done">' + (L.done ? 'Treino concluído ✓ · tocar para reabrir' : 'Concluir treino') + '</button>';
-  h += '<button class="btn sec wide wa" style="margin-top:10px" data-act="wa">📄 Resumo / PDF</button>';
+  if (L.done) h += bodyCardHTML(LANG === 'en' ? 'Muscles in this workout' : 'Músculos deste treino', '', [c], true, true);
+  if (!(cur < 0 && !L.done && p.started) && (p.started || L.done)) h += '<button class="finish' + (L.done ? ' is-done' : cur >= 0 ? ' sec' : '') + '" data-act="done">' + (L.done ? 'Treino concluído ✓ · tocar para reabrir' : 'Concluir treino') + '</button>';
+  if (L.done) h += '<button class="btn sec wide wa" style="margin-top:10px" data-act="wa">📄 Resumo / PDF</button>';
   return h;
 }
 function focusHTML(c, ex) {
@@ -5934,6 +5934,7 @@ Object.assign(I18N, {"Zona 2: ritmo constante em que dá para conversar (RPE 3�
 I18N_RULES.push([/^(\d+) exercícios? com recado$/, function (m) { return m[1] + ' exercise' + (m[1] === '1' ? '' : 's') + ' with a note'; }], [/^Usar todos \((\d+)\)$/, function (m) { return 'Use all (' + m[1] + ')'; }]);
 Object.assign(I18N, {"PARA VOCÊ FAZER SOZINHO": "ON YOUR OWN", "Com o Victor": "With Victor", "Treinos com o Victor": "Sessions with Victor", "Ver treino": "View workout", "Começar": "Start", "Próximo treino": "Next workout", "Semana completa ✓": "Week complete ✓", "Treinar mesmo assim": "Train anyway", "Esta semana": "This week"});
 I18N_RULES.push([/^Plano VMC Solo atribuído: (.+)\. Semana 1 a partir de (.+)\.$/, function (m) { return 'VMC Solo plan assigned: ' + m[1] + '. Week 1 from ' + m[2] + '.'; }]);
+I18N_RULES.push([/^(Superset|Circuito) · (\d+) voltas( · feito ✓)?$/, function (m) { return (m[1] === 'Circuito' ? 'Circuit' : 'Superset') + ' · ' + m[2] + ' rounds' + (m[3] ? ' · done ✓' : ''); }]);
 I18N_RULES.push([/^(\d+) de (\d+) na semana$/, function (m) { return m[1] + ' of ' + m[2] + ' this week'; }], [/^Faltam? (\d+) para fechar a semana$/, function (m) { return m[1] + ' to go this week'; }], [/^Montada na hora pelo Victor · (\d+) na semana$/, function (m) { return 'Built on the spot by Victor · ' + m[1] + ' this week'; }]);
 Object.assign(I18N, {"🧑‍🏫 VMC Coached": "🧑‍🏫 With Victor", "🧑‍🏫 VMC Coached": "🧑‍🏫 With me", "🏃 VMC Solo": "🏃 Solo", "Treinos para você fazer por conta própria. Registre as séries normalmente: o Victor acompanha tudo.": "Workouts for you to do on your own. Log your sets as usual: Victor follows everything.", "Plano VMC Solo (o aluno faz sozinho)": "Plan for the client to do on their own", "🏃 VMC Solo": "🏃 Solo training plan", "Aluno híbrido: além do seu plano, ele recebe um plano para treinar por conta própria (viagem, ou os outros dias da semana). Na tela de treino dele aparece ao lado, em \"🏃 VMC Solo\", e você acompanha tudo.": "Hybrid client: besides your plan, they get a plan to train on their own (travel, or the other days of the week). It shows up next to yours on their training screen, under \"🏃 Solo\", and you follow everything.", "Equipamento quando treina sozinho": "Equipment when training solo", "Ex.: academia do hotel ou só halteres em casa. Os exercícios do plano sozinho são trocados automaticamente para o que ele tiver.": "E.g. hotel gym or just dumbbells at home. Exercises in the solo plan are swapped automatically to what they have.", "Trocar o plano VMC Solo": "Change the solo plan", "Plano VMC Solo": "Solo plan", "Trocar plano VMC Solo": "Change solo plan", "Tornar híbrido": "Make hybrid", "Encerrar": "End", "Toque de novo para encerrar": "Tap again to end", "Cópia do programa atual do aluno (mesmo treino)": "Copy of the client's current program (same workouts)", "Escolha o plano…": "Choose the plan…", "🧑‍🏫 Programa com você (Comigo)": "🧑‍🏫 Program with you (With me)", "⇄ Inverter: o VMC Solo vira o VMC Coached e vice-versa": "⇄ Swap: the solo plan becomes yours and vice versa", "Toque de novo para inverter": "Tap again to swap", "Invertido. Comigo: ": "Swapped. With me: ", " · Sozinho: ": " · Solo: ", "⚠️ É igual ao programa que você faz com ele. Para treinos diferentes, troque abaixo.": "⚠️ Same as the program you do with them. For different workouts, change it below.", "Escolha o plano para fazer sozinho.": "Choose the solo plan.", "Escolha o plano para fazer sozinho na lista acima.": "Choose the solo plan from the list above.", "Não encontrei esse programa.": "Couldn't find that program.", "Plano VMC Solo encerrado. O histórico continua na evolução.": "Solo plan ended. Its history stays in Progress.", "🏃 Como VMC Solo": "🏃 As solo plan", "🏃 VMC Solo": "🏃 To do on your own", "Treinar VMC Solo": "Train solo", "Continuar": "Continue", "Sozinho": "Solo", "Início (semana 1)": "Start (week 1)"});
 I18N_RULES.push([/^Plano VMC Solo atribuído: (.+)\. Semana 1 a partir de (.+)\.$/, function (m) { return 'Solo plan assigned: ' + m[1] + '. Week 1 from ' + m[2] + '.'; }]);
@@ -6412,7 +6413,7 @@ function trackBar(sid) {
   var st = stu(sid); if (!isHybrid(st)) return '';
   var t = trackOf(sid), me = isStu();
   var h = '<div class="seg trk"><button data-act="track" data-v="main" aria-pressed="' + (t === 'main') + '">' + (me ? '🧑‍🏫 VMC Coached' : '🧑‍🏫 VMC Coached') + '</button><button data-act="track" data-v="solo" aria-pressed="' + (t === 'solo') + '">🏃 VMC Solo</button></div>';
-  if (t === 'solo') h += '<p class="muted trkn">' + (me ? 'Treinos para você fazer por conta própria. Registre as séries normalmente: o Victor acompanha tudo.' : 'Plano VMC Solo (o aluno faz sozinho)') + ' · <span data-noi18n>' + esc(trL(st.solo.program.name, LANG)) + '</span></p>';
+  if (t === 'solo' && !me) h += '<p class="muted trkn">' + (me ? 'Treinos para você fazer por conta própria. Registre as séries normalmente: o Victor acompanha tudo.' : 'Plano VMC Solo (o aluno faz sozinho)') + ' · <span data-noi18n>' + esc(trL(st.solo.program.name, LANG)) + '</span></p>';
   return h;
 }
 function soloOptionsHTML(d) {
