@@ -864,9 +864,9 @@ html[data-theme="dark"] .bm .m0 { fill: #43474C; }
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="VMC App">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<script>window.VMC_BUILD="1797605206";</script>
+<script>window.VMC_BUILD="1797607498";</script>
 <script src="vendor/supabase.js"></script>
-<script src="supa.js?v=1797605206"></script>
+<script src="supa.js?v=1797607498"></script>
 </head>
 <body>
 <header class="top">
@@ -3313,6 +3313,8 @@ function curCtx() {
 }
 function patchLog(c, p) {
   var base = c.kind === 'p' ? { sid: c.sid, kind: 'p', key: c.key, pa: c.pa, week: c.week, day: c.day, date: todayISO(), createdAt: new Date().toISOString() } : null;
+  /* o dia do treino é o dia da 1ª série registrada, não o dia em que o treino foi só aberto/ajustado */
+  try { if (c.L && !c.L.done && c.L.date && c.L.date < todayISO() && p && p.ex && /"s":/.test(JSON.stringify(p)) && !progress(c).got) p.date = todayISO(); } catch (e) {}
   patchDoc('logs/' + c.id, p, base);
   c.L = docs['logs/' + c.id];
 }
@@ -4086,8 +4088,9 @@ function syncPortal() {
     Object.keys(ids).forEach(function (id) {
       var lp = sc + '/' + id, rp = pp + '/' + sc + '/' + id, a = docs[lp], b = docs[rp];
       if (busy(lp) || busy(rp)) return;
-      if (a && !b) { if (a._sy) delDoc(lp); else { var a1 = clone(a); a1._sy = 1; putDoc(rp, a1); putDoc(lp, a1); } changed = true; return; }
-      if (b && !a) { if (b._sy) delDoc(rp); else { var b1 = clone(b); b1._sy = 1; putDoc(lp, b1); putDoc(rp, b1); } changed = true; return; }
+      /* nunca apaga sozinho: se só existe de um lado, copia para o outro (apagar é só pelo botão, que apaga dos dois) */
+      if (a && !b) { var a1 = clone(a); a1._sy = 1; putDoc(rp, a1); if (!a._sy) putDoc(lp, a1); changed = true; return; }
+      if (b && !a) { var b1 = clone(b); b1._sy = 1; putDoc(lp, b1); if (!b._sy) putDoc(rp, b1); changed = true; return; }
       var ta = String(a.updatedAt || ''), tb = String(b.updatedAt || '');
       if (ta > tb) { var a2 = clone(a); a2._sy = 1; putDoc(rp, a2); if (!a._sy) putDoc(lp, a2); changed = true; }
       else if (tb > ta) { var b2 = clone(b); b2._sy = 1; putDoc(lp, b2); if (!b._sy) putDoc(rp, b2); changed = true; }
@@ -5683,7 +5686,7 @@ function buildHyb(prof, freq, lvI) {
   var P = TPL_PROFILES.filter(function (p) { return p[0] === prof; })[0];
   return { name: P[2] + ' · ' + freq + 'x/semana · ' + TPL_LV[lvI][1], desc: P[3] + ' Exercícios trocam sozinhos pelo equipamento disponível do aluno.', tpl: { profile: prof, freq: freq, level: TPL_LV[lvI][0] }, mesos: M };
 }
-try { window.__vmcDbg = function () { return { tplAll: tplAll, tAt: tAt }; }; } catch (e) {}
+try { window.__vmcDbg = function () { return { tplAll: tplAll, tAt: tAt, sessionsOf: sessionsOf, progress: progress, ctxOf: ctxOf, docs: docs, trainedDays: trainedDays, ovHTML: ovHTML }; }; } catch (e) {}
 function tplId(prof, freq, lvI) { return 'tpl-' + prof + '-' + freq + '-' + TPL_LV[lvI][2]; }
 function tplAll() {
   if (TPL_CACHE) return TPL_CACHE;
