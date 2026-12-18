@@ -659,6 +659,8 @@ body.pe-dragging { user-select: none; -webkit-user-select: none; }
 .v7top.v7sec2 { margin-top: 26px; }
 .vthumb { position: relative; width: 46px; height: 58px; padding: 0; border: 0; border-radius: 10px; overflow: hidden; background: #22262A; cursor: pointer; flex: none; vertical-align: middle; } .vthumb video { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; } .vthumb span { position: absolute; right: 3px; bottom: 2px; font-size: 9px; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.6); }
 .lv-panel { display: flex; flex-direction: column; } .lv-big { display: block; width: 100%; max-height: 72vh; background: #000; object-fit: contain; border-radius: 0 0 16px 16px; }
+.ex-h > .vthumb { width: 56px; height: 56px; border-radius: 12px; margin-right: 2px; align-self: flex-start; }
+.lvrs { display: flex; flex: none; align-self: center; } .lvr { width: 34px; height: 34px; border-radius: 50%; overflow: hidden; background: #22262A; border: 2px solid var(--card, #fff); } .lvr + .lvr { margin-left: -10px; } .lvr video { width: 100%; height: 100%; object-fit: cover; display: block; }
 .acc-title { font-size: 19px; font-weight: 700; line-height: 1.2; margin: 6px 0 0; } .acc-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 12px 0 8px; } .acc-top > span { font-size: 13px; color: var(--muted); font-weight: 600; }
 .acc-prg { height: 6px; background: #E6E6E3; border-radius: 4px; overflow: hidden; margin-bottom: 12px; } .acc-prg i { display: block; height: 100%; background: var(--ink, #22262A); }
 .card.acc { padding: 0; overflow: hidden; } .acc-row { display: flex; align-items: center; gap: 12px; padding: 13px 14px; border-top: 1px solid var(--line); cursor: pointer; } .card.acc > :first-child { border-top: 0; }
@@ -856,9 +858,9 @@ html[data-theme="dark"] .bm .m0 { fill: #43474C; }
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="VMC App">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<script>window.VMC_BUILD="1797597228";</script>
+<script>window.VMC_BUILD="1797597634";</script>
 <script src="vendor/supabase.js"></script>
-<script src="supa.js?v=1797597228"></script>
+<script src="supa.js?v=1797597634"></script>
 </head>
 <body>
 <header class="top">
@@ -2184,7 +2186,7 @@ function exBlock(c, ex, tag, optional, isLast, canNow) {
   if (e.skip) return '<div class="ex skipped" data-exid="' + esc(ex.id) + '"><div class="ex-h"><span class="tag">' + tag + '</span><div class="ex-n"><b>' + esc(ex.name) + '</b><small>Pulado · dá para incluir em outra sessão da semana</small></div><button class="swap" data-act="unskip">Desfazer</button></div></div>';
   var t = T(c, ex), n = rowCount(c, ex), last = lastFor(c, ex);
   var h = '<div class="ex" data-exid="' + esc(ex.id) + '"' + (isLast ? ' data-last="1"' : '') + '>';
-  h += '<div class="ex-h"><span class="tag">' + tag + '</span><div class="ex-n"><b>' + esc(ex.name) + (optional ? '<span class="opt-flag">Opcional</span>' : '') + '</b>';
+  h += '<div class="ex-h">' + lvThumb(ex) + '<span class="tag">' + tag + '</span><div class="ex-n"><b>' + esc(ex.name) + (optional ? '<span class="opt-flag">Opcional</span>' : '') + '</b>';
   var nparts = [];
   if (c.kind === 's' && ex.pat) { nparts.push('<span>' + esc(ex.pat) + '</span>'); if (ex.slot && ex.slot.use) nparts.push('<span>' + esc(ex.slot.use) + '</span>'); }
   var nt = (ex.loadNote ? '<span>' + esc(ex.loadNote) + '</span>. ' : '') + (ex.cue ? '<span>' + esc(ex.cue) + '</span>' : '');
@@ -2198,8 +2200,7 @@ function exBlock(c, ex, tag, optional, isLast, canNow) {
   if (c.kind === 's' && !ex.extra && !(ex.slot && ex.slot.fixed)) h += '<button class="reroll" data-act="reroll">🎲 Sortear</button>';
   h += '<button class="swap" data-act="swap">⇄ Trocar</button>' + (ex.extra ? '<button class="swap" data-act="rmextra">🗑 Remover</button>' : '<button class="swap" data-act="skip">⏭ Pular</button>');
   var bkr = (ex.pick && ex.pick.id && BANK_BY_ID[ex.pick.id]) || (!ex.swapped && ex.bank && BANK_BY_ID[ex.bank]); var vurl = VIDEO_FIX[ex.video] || (bkr && bkr[8]) || ex.video || vidByName(ex.name);
-  var lv = bkr && LOCAL_VID[bkr[0]];
-  if (lv) h += '<button class="vthumb" data-act="lvid" data-v="' + esc(lv) + '" data-n="' + esc(LANG === 'pt' && bkr[4] ? bkr[4] : ex.name) + '" aria-label="Ver vídeo do exercício"><video src="' + esc(lv) + '#t=0.1" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video><span>▶</span></button>';
+  if (lvOf(ex)) { }
   else if (vurl) h += '<a class="vid" href="' + esc(vidHref(vurl)) + '" target="_blank" rel="noopener">▶ Vídeo</a>';
   if (!isStu() && !exMsg(c, ex) && cmOpen !== ex.id) h += '<button class="swap" data-act="cmedit">💬 Recado</button>';
   if (ex.swapped && !ex.carried) h += '<span class="swapped">' + (ex.autoEq ? 'adaptado ao equipamento · ' : ex.future ? 'troca fixa · ' : '') + 'no lugar de ' + esc(ex.slotName) + '</span>';
@@ -4600,7 +4601,7 @@ function stuSessionHTML(c) {
 
     if (!multi && skOf(P.b).length) h += '<span class="pl-ex">' + skOf(P.b).map(skLine).join('') + '</span>';
     if (msg && !done) h += '<i class="sxm" data-noi18n>💬 ' + esc(msg) + '</i>';
-    h += '</span>' + (here ? '<span class="pl-now">agora</span>' : '<span class="pl-go">›</span>') + '</div>';
+    h += '</span>' + lvDots(P.live) + (here ? '<span class="pl-now">agora</span>' : '<span class="pl-go">›</span>') + '</div>';
   }
   var pi = 0;
   c.blocks.forEach(function (b) {
@@ -4651,7 +4652,7 @@ function focusHTML(c, ex) {
     var x = '<div role="button" tabindex="0" class="acc-row' + (done ? ' ok' : '') + '" data-act="fxgo" data-ex="' + esc(P.live[0].id) + '"><span class="pl-n">' + (done ? '✓' : P.opt ? '+' : i + 1) + '</span><span class="pl-t">';
     if (multi) { x += '<small class="pl-grp">' + (P.live.length === 2 ? 'Superset' : 'Circuito') + ' · ' + pl.rounds + ' voltas' + (done ? ' · feito ✓' : '') + '</small>'; P.live.forEach(function (e) { x += '<b>' + esc(String(e.tag || '').replace(/^\d+/, '')) + ' · ' + esc(e.name) + '</b>'; }); }
     else x += '<b>' + esc(P.live[0].name) + '</b><small>' + (done ? 'Feito · ' : '') + esc(pl.what) + (pl.loads.length && !done ? ' · ' + esc(pl.loads[0]) : '') + '</small>';
-    return x + '</span><span class="pl-go">›</span></div>';
+    return x + '</span>' + lvDots(P.live) + '<span class="pl-go">›</span></div>';
   }
   c.blocks.forEach(function (bk) {
     var P = parts[pi];
@@ -5320,6 +5321,11 @@ var VID_PLAIN = {};
 function ytId(u) { var m = /(?:[?&]v=|youtu\.be\/|\/shorts\/|\/embed\/)([\w-]{11})/.exec(String(u || '')); return m ? m[1] : ''; }
 /* vídeos próprios do VMC (arquivos curtos em loop, servidos junto do app): código do banco → arquivo */
 var LOCAL_VID = { 'LPS-017': 'vid/LPS-017.mp4' };
+function lvOf(ex) { var code = (ex.pick && ex.pick.id) || (!ex.swapped && ex.bank); return code && LOCAL_VID[code] ? { src: LOCAL_VID[code], code: code } : null; }
+function lvName(ex, code) { var r = BANK_BY_ID[code]; return LANG === 'pt' && r && r[4] ? r[4] : ex.name; }
+/* A: miniatura no cabeçalho do exercício · C: miniatura redonda nas linhas da lista */
+function lvThumb(ex, cls) { var v = lvOf(ex); if (!v) return ''; return '<button class="' + (cls || 'vthumb') + '" data-act="lvid" data-v="' + esc(v.src) + '" data-n="' + esc(lvName(ex, v.code)) + '" aria-label="Ver vídeo do exercício"><video src="' + esc(v.src) + '#t=0.1" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>' + (cls ? '' : '<span>▶</span>') + '</button>'; }
+function lvDots(list) { var h = ''; list.forEach(function (e) { var v = lvOf(e); if (v) h += '<span class="lvr" aria-hidden="true"><video src="' + esc(v.src) + '#t=0.1" muted loop playsinline autoplay preload="metadata"></video></span>'; }); return h ? '<span class="lvrs">' + h + '</span>' : ''; }
 function vidHref(u) { return u; } /* v6.0: o player embed aberto direto dá "Error 153" (o YouTube exige o site de origem); volta ao link normal */
 function wuVid(w) { var r = w.bank && BANK_BY_ID[w.bank]; var u = (w.video && (VIDEO_FIX[w.video] || w.video)) || (r && r[8]) || vidByName(w.name); return u ? '<a class="vid wuv" href="' + esc(vidHref(u)) + '" target="_blank" rel="noopener">▶ ' + (LANG === 'en' ? 'Video' : 'Vídeo') + '</a>' : ''; }
 function vidByName(n) { if (!n) return ''; if (!VID_N) { VID_N = {}; BANK.forEach(function (r) { if (r[8]) { VID_N[r[3]] = r[8]; if (r[4]) VID_N[r[4]] = r[8]; } }); } return VID_N[n] || ''; }
