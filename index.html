@@ -633,6 +633,7 @@ main.wrap { padding-bottom: calc(90px + env(safe-area-inset-bottom)); }
 .v7wkd button.on { background: var(--fill); color: var(--on-fill); } .v7wkd button.on small { color: var(--on-fill-2); } .v7wkd button.td:not(.on) b { text-decoration: underline; }
 .v7more { display: block; margin: 4px 0 16px; } .v7link { cursor: pointer; } .v7btn { cursor: pointer; }
 .pl { padding: 0 14px; }
+.pl-skd { border-top: 1px solid var(--line); padding: 10px 0 12px; } .pl-skd small { display: block; font-size: 11px; font-weight: 600; letter-spacing: 1px; color: var(--muted); margin-bottom: 4px; } .pl-skd span { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); text-decoration: line-through; padding: 3px 0; } .pl-skd .linkbtn { text-decoration: none; white-space: nowrap; }
 .spick-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 14px 0 -2px; min-height: 36px; } .spick-row > span { font-weight: 600; font-size: 13.5px; color: var(--muted); } .spick-h { display: flex; justify-content: space-between; align-items: center; margin: 14px 0 6px; } .spick-h b { font-size: 16px; }
 .pl-row { cursor: pointer; -webkit-tap-highlight-color: transparent; height: auto; } .pl-row b, .pl-row small, .pl-row span { white-space: normal; overflow-wrap: anywhere; } .pl-grp { display: block; font-size: 11.5px !important; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--muted) !important; margin: 0 0 2px !important; } .pl-row.ok .pl-exn { color: var(--muted); }
 .pl-row { display:flex; gap:12px; align-items:flex-start; width:100%; text-align:left; background:none; border:0; border-top:1px solid var(--line); padding:14px 0; color:inherit; font:inherit; }
@@ -823,9 +824,9 @@ html[data-theme="dark"] .bm .m0 { fill: #43474C; }
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="VMC App">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<script>window.VMC_BUILD="1797559477";</script>
+<script>window.VMC_BUILD="1797560286";</script>
 <script src="vendor/supabase.js"></script>
-<script src="supa.js?v=1797559477"></script>
+<script src="supa.js?v=1797560286"></script>
 </head>
 <body>
 <header class="top">
@@ -3149,7 +3150,11 @@ document.addEventListener('click', function (e) {
   if (act === 'ordreset') { patchLog(c, { bord: '', eord: '', lay: '' }); render(true); return; }
   if (act === 'tgreset') { patchLog(c, pathObj(['ex', exId, 'tg'], { s: '', r: '' })); render(true); return; }
   if (act === 'swap') { openSheet(c, exId); return; }
-  if (act === 'skip') { patchLog(c, pathObj(['ex', exId, 'skip'], true)); render(true); return; }
+  if (act === 'skip') {
+    patchLog(c, pathObj(['ex', exId, 'skip'], true));
+    if (isStu() && ui.fx && ui.fx.c === c.id) { var nx = null; partsOf(c).some(function (P) { return P.live.some(function (e) { if (e.id !== exId && !exDone(c, e)) { nx = e; return true; } }); }); ui.fx = nx ? { c: c.id, ex: nx.id } : null; }
+    render(true); window.scrollTo(0, 0); return;
+  }
   if (act === 'unskip') { patchLog(c, pathObj(['ex', exId, 'skip'], false)); render(true); return; }
   if (act === 'reroll') {
     var ex0 = findEx(c, exId), nx = rerollNext(c, ex0); if (!nx) return;
@@ -4339,6 +4344,8 @@ function stuSessionHTML(c) {
     if (msg && !done) h += '<i class="sxm" data-noi18n>💬 ' + esc(msg) + '</i>';
     h += '</span>' + (here ? '<span class="pl-now">agora</span>' : '<span class="pl-go">›</span>') + '</div>';
   });
+  var skd = []; c.blocks.forEach(function (bk) { bk.ex.forEach(function (x) { if (exEntry(L, x.id).skip) skd.push(x); }); });
+  if (skd.length) h += '<div class="pl-skd"><small>PULADOS</small>' + skd.map(function (x) { return '<span>' + esc(x.name) + '<button class="linkbtn" data-act="unskipx" data-ex="' + esc(x.id) + '">↺ Desfazer</button></span>'; }).join('') + '</div>';
   h += '</div></div>';
   if (cur < 0 && !L.done && p.started) h += '<div class="pl-alldone"><b>Tudo feito ✓</b><span>Toque em <b>Concluir treino</b> para o Victor receber o seu treino.</span><button class="finish" data-act="done">Concluir treino</button></div>';
   if (cur >= 0) h += '<button class="finish pl-start" data-act="fx" data-ex="' + esc(parts[cur].live[0].id) + '">' + (nDone || p.started ? 'Continuar · parte ' + (cur + 1) : 'Começar treino') + '</button>';
@@ -6459,6 +6466,7 @@ function endSolo(sid) {
   if (ui.track) delete ui.track[sid];
 }
 Object.assign(actions, {
+  unskipx: function (t) { var c = curCtx(); if (!c) return; patchLog(c, pathObj(['ex', t.dataset.ex, 'skip'], false)); render(true); },
   spick: function () { ui.spick = !ui.spick; render(true); window.scrollTo(0, 0); },
   track: function (t) { ui.track = ui.track || {}; ui.track[ui.sid] = t.dataset.v; tgOpen = null; cmOpen = null; ui.fx = null; saveUi(); render(true); window.scrollTo(0, 0); },
   sfsoloassign: function () {
@@ -6589,6 +6597,8 @@ Object.assign(I18N, {
 Object.assign(I18N, {'Últimas 4 semanas': 'Last 4 weeks', 'Calendário →': 'Calendar →', 'agora': 'now', 'Começar treino': 'Start workout', 'Registre cada série no exercício que acabou de fazer.': 'Log each set on the exercise you just did.', 'Tudo feito ✓': 'All done ✓', 'Feito': 'Done', 'Opcional, se der tempo': "Optional, if there's time", 'Salvando…': 'Saving…', 'Treino concluído ✓ · tocar para reabrir': 'Workout done ✓ · tap to reopen', 'Concluir treino': 'Finish workout', 'Continuar': 'Continue', 'Início': 'Home', 'Questionário': 'Questionnaire'});
 I18N_RULES.push([/^cerca de (\d+) min$/, function (m) { return 'about ' + m[1] + ' min'; }], [/^uns (\d+) min$/, function (m) { return 'about ' + m[1] + ' min'; }], [/^(\d+) de (\d+) partes feitas$/, function (m) { return m[1] + ' of ' + m[2] + ' parts done'; }], [/^(\d+) séries de (.+)$/, function (m) { return m[1] + ' sets of ' + tr(m[2]); }], [/^([\d–\-]+) por lado$/, function (m) { return m[1] + ' per side'; }], [/^parte (\d+)$/, function (m) { return 'part ' + m[1]; }], [/^Faça (.+) e depois (\w+)\. Descanse o quanto precisar\. Repita (\d+) vezes\.$/, function (m) { return 'Do ' + m[1] + ' and then ' + m[2] + '. Rest as needed. Repeat ' + m[3] + ' times.'; }], [/^Faça os (\d+) em sequência$/, function (m) { return 'Do the ' + m[1] + ' in a row'; }], [/^(\d+) of (\d+) sets · concluído$/, function (m) { return m[1] + ' of ' + m[2] + ' sets · done'; }]);
 Object.assign(I18N, {'Trocar treino ›': 'Change workout ›', 'Escolher treino': 'Choose workout', 'Pronto': 'Done'});
+Object.assign(I18N, {'PULADOS': 'SKIPPED', '↺ Desfazer': '↺ Undo', 'séries fixas': 'fixed sets', 'máxima intenção': 'maximal intent', 'recuperação completa': 'full recovery', 'vs. última vez': 'vs. last time'});
+I18N_RULES.push([/^\+([\d.,]+) kg vs\. última vez$/, function (m) { return '+' + m[1] + ' kg vs. last time'; }]);
 Object.assign(I18N, {'🏃 VMC SOLO': '🏃 VMC SOLO', 'VMC SOLO': 'VMC SOLO', 'VMC Coached': 'VMC Coached', '🧑‍🏫 VMC Coached': '🧑‍🏫 VMC Coached', '🏃 VMC Solo': '🏃 VMC Solo', 'Trocar plano VMC Solo': 'Change VMC Solo plan', 'Treinar VMC Solo': 'Train VMC Solo', 'Semana VMC Solo completa ✓': 'VMC Solo week complete ✓', 'Os treinos VMC Solo desta semana estão feitos.': 'This week\'s VMC Solo sessions are done.', 'Plano VMC Solo': 'VMC Solo plan', 'Plano VMC Solo (o aluno faz sozinho)': 'VMC Solo plan (done on their own)', '🏃 Como VMC Solo': '🏃 As VMC Solo', 'Plano VMC Solo encerrado. O histórico continua salvo.': 'VMC Solo plan ended. History is kept.'});
 start();
 })();
