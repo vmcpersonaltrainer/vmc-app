@@ -822,9 +822,9 @@ html[data-theme="dark"] .bm .m0 { fill: #43474C; }
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="VMC App">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<script>window.VMC_BUILD="1797556724";</script>
+<script>window.VMC_BUILD="1797556959";</script>
 <script src="vendor/supabase.js"></script>
-<script src="supa.js?v=1797556724"></script>
+<script src="supa.js?v=1797556959"></script>
 </head>
 <body>
 <header class="top">
@@ -6578,6 +6578,8 @@ Object.assign(I18N, {
   'Inferior · empurrar (joelho)': 'Lower push (knee)', 'Inferior · puxar (quadril)': 'Lower pull (hip)', 'Superior · empurrar': 'Upper push', 'Superior · puxar': 'Upper pull', 'Cardio / ESD': 'Cardio / ESD', 'Corpo todo': 'Full body', 'Outros': 'Other',
   'Toque num padrão para ver os exercícios de cada dia.': 'Tap a pattern to see each day\'s exercises.', 'trocado': 'swapped', 'equipamento': 'equipment'
 });
+Object.assign(I18N, {'Últimas 4 semanas': 'Last 4 weeks', 'Calendário →': 'Calendar →', 'agora': 'now', 'Começar treino': 'Start workout', 'Registre cada série no exercício que acabou de fazer.': 'Log each set on the exercise you just did.', 'Tudo feito ✓': 'All done ✓', 'Feito': 'Done', 'Opcional, se der tempo': "Optional, if there's time", 'Salvando…': 'Saving…', 'Treino concluído ✓ · tocar para reabrir': 'Workout done ✓ · tap to reopen', 'Concluir treino': 'Finish workout', 'Continuar': 'Continue', 'Início': 'Home', 'Questionário': 'Questionnaire'});
+I18N_RULES.push([/^cerca de (\d+) min$/, function (m) { return 'about ' + m[1] + ' min'; }], [/^uns (\d+) min$/, function (m) { return 'about ' + m[1] + ' min'; }], [/^(\d+) de (\d+) partes feitas$/, function (m) { return m[1] + ' of ' + m[2] + ' parts done'; }], [/^(\d+) séries de (.+)$/, function (m) { return m[1] + ' sets of ' + tr(m[2]); }], [/^([\d–\-]+) por lado$/, function (m) { return m[1] + ' per side'; }], [/^parte (\d+)$/, function (m) { return 'part ' + m[1]; }], [/^Faça (.+) e depois (\w+)\. Descanse o quanto precisar\. Repita (\d+) vezes\.$/, function (m) { return 'Do ' + m[1] + ' and then ' + m[2] + '. Rest as needed. Repeat ' + m[3] + ' times.'; }], [/^Faça os (\d+) em sequência$/, function (m) { return 'Do the ' + m[1] + ' in a row'; }], [/^(\d+) of (\d+) sets · concluído$/, function (m) { return m[1] + ' of ' + m[2] + ' sets · done'; }]);
 Object.assign(I18N, {'🏃 VMC SOLO': '🏃 VMC SOLO', 'VMC SOLO': 'VMC SOLO', 'VMC Coached': 'VMC Coached', '🧑‍🏫 VMC Coached': '🧑‍🏫 VMC Coached', '🏃 VMC Solo': '🏃 VMC Solo', 'Trocar plano VMC Solo': 'Change VMC Solo plan', 'Treinar VMC Solo': 'Train VMC Solo', 'Semana VMC Solo completa ✓': 'VMC Solo week complete ✓', 'Os treinos VMC Solo desta semana estão feitos.': 'This week\'s VMC Solo sessions are done.', 'Plano VMC Solo': 'VMC Solo plan', 'Plano VMC Solo (o aluno faz sozinho)': 'VMC Solo plan (done on their own)', '🏃 Como VMC Solo': '🏃 As VMC Solo', 'Plano VMC Solo encerrado. O histórico continua salvo.': 'VMC Solo plan ended. History is kept.'});
 start();
 })();
