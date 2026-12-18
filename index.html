@@ -661,6 +661,11 @@ body.pe-dragging { user-select: none; -webkit-user-select: none; }
 .lv-panel { display: flex; flex-direction: column; } .lv-big { display: block; width: 100%; max-height: 72vh; background: #000; object-fit: contain; border-radius: 0 0 16px 16px; }
 .ex-h > .vthumb { width: 56px; height: 56px; border-radius: 12px; margin-right: 2px; align-self: flex-start; }
 .lvrs { display: flex; flex: none; align-self: center; } .lvr { width: 34px; height: 34px; border-radius: 50%; overflow: hidden; background: #22262A; border: 2px solid var(--card, #fff); } .lvr + .lvr { margin-left: -10px; } .lvr video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ex-h.has-v { display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 12px; row-gap: 8px; align-items: center; }
+.ex-h.has-v > .vthumb { width: 64px; height: 64px; border-radius: 14px; margin: 0; align-self: center; } .ex-head { min-width: 0; } .ex-head .tag { display: inline-block; margin: 0 0 4px; }
+.ex-head b { display: block; font-size: 16px; font-weight: 600; line-height: 1.25; } .goal.inl { display: flex; gap: 8px; align-items: baseline; text-align: left; padding: 0; margin-top: 4px; font-size: 14px; font-weight: 600; color: var(--ink-2); } .goal.inl small { display: inline; }
+.ex-rest { grid-column: 1 / -1; } .ex-rest > .swaprow:first-child { margin-top: 0; }
+.lvl { display: flex !important; align-items: center; gap: 8px; } .lvl .lvr { width: 28px; height: 28px; border-width: 0; flex: none; } .pl-exr .lvr { width: 28px; height: 28px; border-width: 0; flex: none; margin-right: 6px; } .pl-exr { align-items: center; }
 .acc-title { font-size: 19px; font-weight: 700; line-height: 1.2; margin: 6px 0 0; } .acc-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 12px 0 8px; } .acc-top > span { font-size: 13px; color: var(--muted); font-weight: 600; }
 .acc-prg { height: 6px; background: #E6E6E3; border-radius: 4px; overflow: hidden; margin-bottom: 12px; } .acc-prg i { display: block; height: 100%; background: var(--ink, #22262A); }
 .card.acc { padding: 0; overflow: hidden; } .acc-row { display: flex; align-items: center; gap: 12px; padding: 13px 14px; border-top: 1px solid var(--line); cursor: pointer; } .card.acc > :first-child { border-top: 0; }
@@ -858,9 +863,9 @@ html[data-theme="dark"] .bm .m0 { fill: #43474C; }
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="VMC App">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<script>window.VMC_BUILD="1797597634";</script>
+<script>window.VMC_BUILD="1797597891";</script>
 <script src="vendor/supabase.js"></script>
-<script src="supa.js?v=1797597634"></script>
+<script src="supa.js?v=1797597891"></script>
 </head>
 <body>
 <header class="top">
@@ -2186,7 +2191,9 @@ function exBlock(c, ex, tag, optional, isLast, canNow) {
   if (e.skip) return '<div class="ex skipped" data-exid="' + esc(ex.id) + '"><div class="ex-h"><span class="tag">' + tag + '</span><div class="ex-n"><b>' + esc(ex.name) + '</b><small>Pulado · dá para incluir em outra sessão da semana</small></div><button class="swap" data-act="unskip">Desfazer</button></div></div>';
   var t = T(c, ex), n = rowCount(c, ex), last = lastFor(c, ex);
   var h = '<div class="ex" data-exid="' + esc(ex.id) + '"' + (isLast ? ' data-last="1"' : '') + '>';
-  h += '<div class="ex-h">' + lvThumb(ex) + '<span class="tag">' + tag + '</span><div class="ex-n"><b>' + esc(ex.name) + (optional ? '<span class="opt-flag">Opcional</span>' : '') + '</b>';
+  var hv = !!lvOf(ex), goalB = '<button class="goal' + (t.adj ? ' adj' : '') + (hv ? ' inl' : '') + '" data-act="tgedit" aria-label="Editar séries e reps">' + esc(t.sets + ' × ' + t.reps + suffix(ex)) + '<small>' + (t.adj ? 'ajustado' : (t.rpe ? 'RPE ' + esc(t.rpe) : 'meta')) + ' ✎</small></button>';
+  if (hv) h += '<div class="ex-h has-v">' + lvThumb(ex) + '<div class="ex-head"><span class="tag">' + tag + '</span><b>' + esc(ex.name) + (optional ? '<span class="opt-flag">Opcional</span>' : '') + '</b>' + goalB + '</div><div class="ex-n ex-rest">';
+  else h += '<div class="ex-h">' + lvThumb(ex) + '<span class="tag">' + tag + '</span><div class="ex-n"><b>' + esc(ex.name) + (optional ? '<span class="opt-flag">Opcional</span>' : '') + '</b>';
   var nparts = [];
   if (c.kind === 's' && ex.pat) { nparts.push('<span>' + esc(ex.pat) + '</span>'); if (ex.slot && ex.slot.use) nparts.push('<span>' + esc(ex.slot.use) + '</span>'); }
   var nt = (ex.loadNote ? '<span>' + esc(ex.loadNote) + '</span>. ' : '') + (ex.cue ? '<span>' + esc(ex.cue) + '</span>' : '');
@@ -2204,7 +2211,7 @@ function exBlock(c, ex, tag, optional, isLast, canNow) {
   else if (vurl) h += '<a class="vid" href="' + esc(vidHref(vurl)) + '" target="_blank" rel="noopener">▶ Vídeo</a>';
   if (!isStu() && !exMsg(c, ex) && cmOpen !== ex.id) h += '<button class="swap" data-act="cmedit">💬 Recado</button>';
   if (ex.swapped && !ex.carried) h += '<span class="swapped">' + (ex.autoEq ? 'adaptado ao equipamento · ' : ex.future ? 'troca fixa · ' : '') + 'no lugar de ' + esc(ex.slotName) + '</span>';
-  h += '</div></div><button class="goal' + (t.adj ? ' adj' : '') + '" data-act="tgedit" aria-label="Editar séries e reps">' + esc(t.sets + ' × ' + t.reps + suffix(ex)) + '<small>' + (t.adj ? 'ajustado' : (t.rpe ? 'RPE ' + esc(t.rpe) : 'meta')) + ' ✎</small></button></div>';
+  h += '</div></div>' + (hv ? '' : goalB) + '</div>';
   var prh = prBadge(c, ex); h += '<div class="prb"' + (prh ? '' : ' hidden') + '>' + prh + '</div>';
   if (tgOpen === ex.id) h += '<div class="tgedit"><label>Séries<input data-f="tgs" type="text" inputmode="numeric" maxlength="2" value="' + esc(t.sets) + '"></label><label>Reps<input data-f="tgr" type="text" inputmode="numeric" maxlength="5" value="' + esc(t.reps) + '"></label><button data-act="tgreset">Padrão ' + esc(t.base.s + '×' + t.base.r) + '</button><button class="go" data-act="tgdone">OK</button>' + (/^s|^m$|^(min|rounds|voltas|ciclos|mt|hits)$/.test(ex.unit) ? '' : '<div class="tgpre">' + PRESETS.map(function (p) { var on = t.sets === p[0] && String(t.reps) === String(p[1]); return '<button data-act="tgpre" data-s="' + p[0] + '" data-r="' + p[1] + '"' + (on ? ' class="on"' : '') + '>' + p[0] + '×' + p[1] + '</button>'; }).join('') + '</div><button class="all" data-act="tgall">Usar ' + esc(t.sets + '×' + t.reps) + ' em todos os exercícios de reps deste treino</button>') + '</div>';
   h += lastHint(c, ex) + sugHTML(c, ex);
@@ -4591,17 +4598,17 @@ function stuSessionHTML(c) {
     if (multi) {
       h += '<small class="pl-grp">' + (P.live.length === 2 ? 'Superset' : 'Circuito') + ' · ' + pl.rounds + ' voltas' + (done ? ' · feito ✓' : '') + '</small>';
       h += '<span class="pl-ex">';
-      P.live.forEach(function (x) { var tx = T(c, x), lw = loadFor(c, x), u = suffix(x); h += '<span class="pl-exr"><i>' + esc(String(x.tag || '').replace(/^\d+/, '')) + '</i><span><span class="pl-exn">' + esc(x.name) + '</span><small>' + esc(tx.reps + (u === '/lado' ? ' por lado' : u === '' ? ' reps' : u === ' s' ? ' segundos' : u)) + (lw && !done ? ' · <b>' + esc(lw) + '</b>' : '') + '</small></span></span>'; });
+      P.live.forEach(function (x) { var tx = T(c, x), lw = loadFor(c, x), u = suffix(x); h += '<span class="pl-exr"><i>' + esc(String(x.tag || '').replace(/^\d+/, '')) + '</i>' + lvMini(x) + '<span><span class="pl-exn">' + esc(x.name) + '</span><small>' + esc(tx.reps + (u === '/lado' ? ' por lado' : u === '' ? ' reps' : u === ' s' ? ' segundos' : u)) + (lw && !done ? ' · <b>' + esc(lw) + '</b>' : '') + '</small></span></span>'; });
       skOf(P.b).forEach(function (x) { h += skLine(x); });
       h += '</span>';
     } else {
-      h += '<b class="pl-exn">' + esc(P.live[0].name) + '</b><small>' + (done ? 'Feito · ' : P.opt ? 'Opcional, se der tempo · ' : '') + esc(pl.what) + '</small>';
+      h += '<b class="pl-exn lvl">' + lvMini(P.live[0]) + '<span>' + esc(P.live[0].name) + '</span></b><small>' + (done ? 'Feito · ' : P.opt ? 'Opcional, se der tempo · ' : '') + esc(pl.what) + '</small>';
       if (!done && pl.loads.length) h += '<span class="pl-w">Use <b>' + esc(pl.loads[0]) + '</b>' + (pl.delta ? ' <small>' + esc(pl.delta) + '</small>' : '') + '</span>';
     }
 
     if (!multi && skOf(P.b).length) h += '<span class="pl-ex">' + skOf(P.b).map(skLine).join('') + '</span>';
     if (msg && !done) h += '<i class="sxm" data-noi18n>💬 ' + esc(msg) + '</i>';
-    h += '</span>' + lvDots(P.live) + (here ? '<span class="pl-now">agora</span>' : '<span class="pl-go">›</span>') + '</div>';
+    h += '</span>' + (here ? '<span class="pl-now">agora</span>' : '<span class="pl-go">›</span>') + '</div>';
   }
   var pi = 0;
   c.blocks.forEach(function (b) {
@@ -4650,9 +4657,9 @@ function focusHTML(c, ex) {
   function row(P, i) {
     var done = partDone(c, P), pl = partPlain(c, P), multi = P.live.length > 1;
     var x = '<div role="button" tabindex="0" class="acc-row' + (done ? ' ok' : '') + '" data-act="fxgo" data-ex="' + esc(P.live[0].id) + '"><span class="pl-n">' + (done ? '✓' : P.opt ? '+' : i + 1) + '</span><span class="pl-t">';
-    if (multi) { x += '<small class="pl-grp">' + (P.live.length === 2 ? 'Superset' : 'Circuito') + ' · ' + pl.rounds + ' voltas' + (done ? ' · feito ✓' : '') + '</small>'; P.live.forEach(function (e) { x += '<b>' + esc(String(e.tag || '').replace(/^\d+/, '')) + ' · ' + esc(e.name) + '</b>'; }); }
-    else x += '<b>' + esc(P.live[0].name) + '</b><small>' + (done ? 'Feito · ' : '') + esc(pl.what) + (pl.loads.length && !done ? ' · ' + esc(pl.loads[0]) : '') + '</small>';
-    return x + '</span>' + lvDots(P.live) + '<span class="pl-go">›</span></div>';
+    if (multi) { x += '<small class="pl-grp">' + (P.live.length === 2 ? 'Superset' : 'Circuito') + ' · ' + pl.rounds + ' voltas' + (done ? ' · feito ✓' : '') + '</small>'; P.live.forEach(function (e) { x += '<b class="lvl">' + lvMini(e) + '<span>' + esc(String(e.tag || '').replace(/^\d+/, '')) + ' · ' + esc(e.name) + '</span></b>'; }); }
+    else x += '<b class="lvl">' + lvMini(P.live[0]) + '<span>' + esc(P.live[0].name) + '</span></b><small>' + (done ? 'Feito · ' : '') + esc(pl.what) + (pl.loads.length && !done ? ' · ' + esc(pl.loads[0]) : '') + '</small>';
+    return x + '</span><span class="pl-go">›</span></div>';
   }
   c.blocks.forEach(function (bk) {
     var P = parts[pi];
@@ -5325,6 +5332,7 @@ function lvOf(ex) { var code = (ex.pick && ex.pick.id) || (!ex.swapped && ex.ban
 function lvName(ex, code) { var r = BANK_BY_ID[code]; return LANG === 'pt' && r && r[4] ? r[4] : ex.name; }
 /* A: miniatura no cabeçalho do exercício · C: miniatura redonda nas linhas da lista */
 function lvThumb(ex, cls) { var v = lvOf(ex); if (!v) return ''; return '<button class="' + (cls || 'vthumb') + '" data-act="lvid" data-v="' + esc(v.src) + '" data-n="' + esc(lvName(ex, v.code)) + '" aria-label="Ver vídeo do exercício"><video src="' + esc(v.src) + '#t=0.1" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>' + (cls ? '' : '<span>▶</span>') + '</button>'; }
+function lvMini(e) { var v = lvOf(e); return v ? '<span class="lvr" aria-hidden="true"><video src="' + esc(v.src) + '#t=0.1" muted loop playsinline autoplay preload="metadata"></video></span>' : ''; }
 function lvDots(list) { var h = ''; list.forEach(function (e) { var v = lvOf(e); if (v) h += '<span class="lvr" aria-hidden="true"><video src="' + esc(v.src) + '#t=0.1" muted loop playsinline autoplay preload="metadata"></video></span>'; }); return h ? '<span class="lvrs">' + h + '</span>' : ''; }
 function vidHref(u) { return u; } /* v6.0: o player embed aberto direto dá "Error 153" (o YouTube exige o site de origem); volta ao link normal */
 function wuVid(w) { var r = w.bank && BANK_BY_ID[w.bank]; var u = (w.video && (VIDEO_FIX[w.video] || w.video)) || (r && r[8]) || vidByName(w.name); return u ? '<a class="vid wuv" href="' + esc(vidHref(u)) + '" target="_blank" rel="noopener">▶ ' + (LANG === 'en' ? 'Video' : 'Vídeo') + '</a>' : ''; }
