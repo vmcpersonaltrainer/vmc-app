@@ -667,6 +667,21 @@ body.pe-dragging { user-select: none; -webkit-user-select: none; }
 .ex-rest { grid-column: 1 / -1; } .ex-rest > .swaprow:first-child { margin-top: 0; }
 .lvl { display: flex !important; align-items: center; gap: 8px; } .lvl .lvr { width: 28px; height: 28px; border-width: 0; flex: none; } .pl-exr .lvr { width: 28px; height: 28px; border-width: 0; flex: none; margin-right: 6px; } .pl-exr { align-items: center; }
 .pe-dirty.pe-ok { background: #E4F1E8; border-color: #B9DCC5; } .pe-ph { display: flex; justify-content: space-between; align-items: center; gap: 8px; } .pe-wks { display: flex; align-items: center; gap: 6px; flex: none; } .pe-wks b { font-size: 12px; min-width: 40px; text-align: center; } .mz.now { border-color: var(--ink, #22262A); } .mz em { font-style: normal; font-weight: 600; } .mz small { display: block; margin-top: 4px; color: var(--muted); }
+.lib-entry { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 14px; margin-bottom: 12px; text-align: left; font: inherit; border: 1px solid var(--line); cursor: pointer; } .lib-entry > span:nth-child(2) { flex: 1; display: flex; flex-direction: column; } .lib-entry b { font-weight: 600; font-size: 15px; } .lib-entry small { color: var(--muted); font-size: 12.5px; } .lib-ico { width: 40px; height: 40px; border-radius: 12px; background: #F2F2F0; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+.lib-q { width: 100%; font: inherit; padding: 11px 14px; border: 1px solid var(--line); border-radius: 12px; margin: 4px 0 10px; background: var(--card, #fff); }
+.lib-chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 6px; } .lib-chips .chip { flex: none; font: inherit; font-size: 13px; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--card, #fff); color: var(--ink); cursor: pointer; white-space: nowrap; } .lib-chips .chip[aria-pressed="true"] { background: var(--ink, #22262A); color: #fff; border-color: var(--ink, #22262A); }
+.lib-count { font-size: 12.5px; color: var(--muted); margin: 4px 2px 6px; } .lib-list { padding: 0; overflow: hidden; }
+.lib-row { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-top: 1px solid var(--line); cursor: pointer; } .lib-list > .lib-row:first-child { border-top: 0; }
+.lib-th { width: 52px; height: 52px; border-radius: 12px; overflow: hidden; flex: none; background: #22262A; } .lib-th video { width: 100%; height: 100%; object-fit: cover; display: block; } .lib-th.none { background: #F2F2F0; color: var(--muted); display: flex; align-items: center; justify-content: center; font-size: 14px; }
+.lib-t { flex: 1; min-width: 0; display: flex; flex-direction: column; } .lib-t b { font-weight: 600; font-size: 14.5px; line-height: 1.3; } .lib-t small { color: var(--muted); font-size: 12.5px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.lib-tag { flex: none; font-size: 10.5px; font-weight: 700; padding: 3px 7px; border-radius: 6px; background: #22262A; color: #fff; }
+.lib-det { padding: 4px 16px 18px; } .lib-det .lb { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin: 12px 0 4px; } .lib-det p { margin: 0; line-height: 1.5; } .lib-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; } .lib-meta div { background: #F6F6F4; border-radius: 10px; padding: 8px 10px; } .lib-meta small { display: block; font-size: 11px; color: var(--muted); } .lib-meta b { font-size: 13px; font-weight: 600; }
+.lvl .lvr, .pl-exr .lvr { width: 40px !important; height: 40px !important; border-radius: 10px !important; } .lvl .lvr + span, .pl-exr .lvr + span { min-width: 0; }
+.vm-bg { position: fixed; inset: 0; background: rgba(15,16,18,.86); border: 0; padding: 0; z-index: 60; cursor: pointer; }
+.vm { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 61; width: min(86vw, calc(74vh * 9 / 16)); display: flex; flex-direction: column; gap: 12px; }
+.vm video { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 20px; background: #000; }
+.vm-cap { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: #fff; } .vm-cap b { font-weight: 600; font-size: 16px; line-height: 1.3; } .vm-x { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(255,255,255,.16); color: #fff; font-size: 16px; cursor: pointer; }
+.lib-vid { display: flex; justify-content: center; padding: 4px 16px 0; } .lib-vid video { height: min(48vh, 420px); aspect-ratio: 9 / 16; object-fit: cover; border-radius: 16px; background: #22262A; display: block; }
 .acc-title { font-size: 19px; font-weight: 700; line-height: 1.2; margin: 6px 0 0; } .acc-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 12px 0 8px; } .acc-top > span { font-size: 13px; color: var(--muted); font-weight: 600; }
 .acc-prg { height: 6px; background: #E6E6E3; border-radius: 4px; overflow: hidden; margin-bottom: 12px; } .acc-prg i { display: block; height: 100%; background: var(--ink, #22262A); }
 .card.acc { padding: 0; overflow: hidden; } .acc-row { display: flex; align-items: center; gap: 12px; padding: 13px 14px; border-top: 1px solid var(--line); cursor: pointer; } .card.acc > :first-child { border-top: 0; }
@@ -864,9 +879,9 @@ html[data-theme="dark"] .bm .m0 { fill: #43474C; }
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="VMC App">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<script>window.VMC_BUILD="1797607498";</script>
+<script>window.VMC_BUILD="1797632857";</script>
 <script src="vendor/supabase.js"></script>
-<script src="supa.js?v=1797607498"></script>
+<script src="supa.js?v=1797632857"></script>
 </head>
 <body>
 <header class="top">
@@ -1819,7 +1834,7 @@ function stuWeekHTML(sid) {
     }).join('') + '</div>';
   });
   if (!any) return '';
-  return '<p class="swk-sub">Toque num dia para ver ou começar</p>' + h + '<button class="v7ghost2 v7full" data-act="spick">Ver outras semanas ›</button>';
+  return '<p class="swk-sub">Toque num dia para ver ou começar</p>' + h + '<button class="v7ghost2 v7full" data-act="spick">Ver outras semanas ›</button><button class="card lib-entry" style="margin-top:12px" data-act="libopen"><span class="lib-ico" aria-hidden="true">🎬</span><span><b>Biblioteca de movimentos</b><small>Vídeos e dicas de execução</small></span><span aria-hidden="true">›</span></button>';
 }
 function stuPickRow(st) {
   var hyb = isHybrid(stu(ui.sid) || st), t = trackOf(ui.sid);
@@ -3149,6 +3164,68 @@ function peDetSheet(xid) {
   h += '<div class="btn-row" style="margin-top:12px"><button class="btn sec" style="flex:1" data-act="pedsplit">Separar em bloco próprio</button><button class="btn" style="flex:1" data-act="pedsave">Salvar</button></div></div></div>';
   var sh = $('#sheet'); sh.innerHTML = h; sh.hidden = false; document.body.style.overflow = 'hidden';
 }
+/* ---------- Biblioteca de movimentos: todo o banco, com vídeo VMC e dica rápida ---------- */
+var LIB_F = [['all', 'Todos'], ['vmc', 'Com vídeo VMC'], ['Lower push', 'Joelho'], ['Lower pull', 'Quadril'], ['Upper push', 'Empurrar'], ['Upper pull', 'Puxar'], ['core', 'Core'], ['pot', 'Potência'], ['Acessórios', 'Acessórios'], ['mob', 'Mobilidade / aquecimento']];
+function libUse() {
+  return memoGet('libuse', function () { var u = {}; stuList().forEach(function (x) { var seen = {}; [x.d.program, x.d.solo && x.d.solo.program].forEach(function (P) { (P && P.mesos || []).forEach(function (m) { (m.days || []).forEach(function (D) { (D.blocks || []).forEach(function (b) { b.ex.forEach(function (e) { if (e.bank && !seen[e.bank]) { seen[e.bank] = 1; u[e.bank] = (u[e.bank] || 0) + 1; } }); }); }); }); }); }); return u; });
+}
+function memoGet(k, fn) { if (!memo[k]) memo[k] = fn(); return memo[k]; }
+function libRows() {
+  var f = ui.libf || 'all', q = norm(ui.libq || '').trim(), u = isStu() ? {} : libUse();
+  var rows = BANK.filter(function (r) {
+    if (/Keiser/.test(r[5])) return false;
+    if (q && norm(r[0] + ' ' + r[3] + ' ' + r[4] + ' ' + r[5] + ' ' + (r[11] || '')).indexOf(q) < 0) return false;
+    if (f === 'vmc') return !!LOCAL_VID[r[0]];
+    if (f === 'core') return /^Core|^Carry/.test(r[1]) && !/potência/.test(r[1]);
+    if (f === 'pot') return /potência|Pliometria|Sprint/i.test(r[1]);
+    if (f === 'mob') return /Mobilidade|Preparação|Ativação/i.test(r[1]);
+    if (f !== 'all') return r[1] === f;
+    return true;
+  });
+  rows.sort(function (a, b) { var va = LOCAL_VID[a[0]] ? 1 : 0, vb = LOCAL_VID[b[0]] ? 1 : 0; if (va !== vb) return vb - va; var ua = u[a[0]] || 0, ub = u[b[0]] || 0; if (ua !== ub) return ub - ua; return (LANG === 'pt' ? a[4] : a[3]).localeCompare(LANG === 'pt' ? b[4] : b[3]); });
+  return rows;
+}
+function libName(r) { return LANG === 'pt' && r[4] ? r[4] : r[3]; }
+function libListHTML() {
+  var rows = libRows(), lim = ui.libn || 60, h = '<p class="lib-count">' + rows.length + ' exercício' + (rows.length === 1 ? '' : 's') + '</p><div class="card lib-list">';
+  if (!rows.length) h += '<div class="empty">Nada encontrado. Tente outra busca.</div>';
+  rows.slice(0, lim).forEach(function (r) {
+    var v = LOCAL_VID[r[0]], cue = CUE[r[0]] || '';
+    h += '<div class="lib-row" role="button" tabindex="0" data-act="libdet" data-c="' + esc(r[0]) + '">' + (v ? '<span class="lib-th"><video src="' + esc(v) + '#t=0.1" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video></span>' : '<span class="lib-th none" aria-hidden="true">' + (r[8] ? '▶' : '·') + '</span>') + '<span class="lib-t"><b data-noi18n>' + esc(libName(r)) + '</b><small>' + (cue ? esc(cue) : esc(r[5] || 'Peso do corpo')) + '</small></span>' + (v ? '<span class="lib-tag">VMC</span>' : '') + '</div>';
+  });
+  h += '</div>';
+  if (rows.length > lim) h += '<button class="v7ghost2 v7full" data-act="libmore">Mostrar mais (' + (rows.length - lim) + ')</button>';
+  return h;
+}
+function libHTML() {
+  var f = ui.libf || 'all';
+  var h = '<button class="linkbtn" data-act="libclose">‹ Voltar</button><div class="v7top"><div><small>VMC</small><h1>Biblioteca de movimentos</h1></div></div>';
+  h += '<input type="search" id="libq" class="lib-q" placeholder="Buscar exercício, equipamento ou músculo" aria-label="Buscar exercício" value="' + esc(ui.libq || '') + '">';
+  h += '<div class="lib-chips">' + LIB_F.map(function (x) { return '<button class="chip" data-act="libf" data-v="' + x[0] + '" aria-pressed="' + (f === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>';
+  return h + '<div id="liblist">' + libListHTML() + '</div>';
+}
+function bindLib() {
+  var q = $('#libq'); if (!q) return;
+  q.addEventListener('input', function () { ui.libq = q.value; ui.libn = 60; var l = $('#liblist'); if (l) { l.innerHTML = libListHTML(); if (typeof trTree === 'function') trTree(l); } });
+}
+function libDetHTML(code) {
+  var r = BANK_BY_ID[code]; if (!r) return '';
+  var v = LOCAL_VID[code], cue = CUE[code] || '', u = isStu() ? 0 : (libUse()[code] || 0);
+  var h = '<button class="sheet-bg" data-act="lvclose" aria-label="Fechar"></button><div class="sheet-panel lv-panel" role="dialog" aria-modal="true" aria-label="Detalhes do exercício"><div class="sheet-h"><div><b data-noi18n>' + esc(libName(r)) + '</b><small data-noi18n>' + esc(LANG === 'pt' ? r[3] : r[4]) + '</small></div><button class="sheet-x" data-act="lvclose" aria-label="Fechar">✕</button></div>';
+  if (v) h += '<div class="lib-vid"><video src="' + esc(v) + '" autoplay loop muted playsinline></video></div>';
+  h += '<div class="lib-det">';
+  h += '<span class="lb">Dica de execução</span><p>' + (cue ? esc(cue) : '<span class="muted">Dica em breve.</span>') + '</p>';
+  h += '<div class="lib-meta"><div><small>Padrão</small><b>' + esc(LANG === 'pt' ? (PAT_PT[r[1]] || r[1]) : r[1]) + '</b></div><div><small>Equipamento</small><b>' + esc(r[5] || 'Peso do corpo') + '</b></div>' + (r[11] ? '<div><small>Músculos</small><b>' + esc(r[11]) + '</b></div>' : '') + '<div><small>Código</small><b data-noi18n>' + esc(code) + '</b></div>' + (!isStu() ? '<div><small>Nos programas</small><b>' + u + ' aluno' + (u === 1 ? '' : 's') + '</b></div>' : '') + '</div>';
+  if (!v && r[8]) h += '<a class="btn sec" style="display:block;text-align:center;margin-top:12px" href="' + esc(r[8]) + '" target="_blank" rel="noopener">▶ Ver vídeo no YouTube</a>';
+  return h + '</div></div>';
+}
+var LIB_ACTIONS = {
+  libopen: function () { ui.lib = true; ui.libn = 60; render(true); window.scrollTo(0, 0); },
+  libclose: function () { ui.lib = false; render(true); window.scrollTo(0, 0); },
+  libf: function (t) { ui.libf = t.dataset.v; ui.libn = 60; render(true); },
+  libmore: function () { ui.libn = (ui.libn || 60) + 80; var y = window.scrollY; render(true); window.scrollTo(0, y); },
+  libdet: function (t) { var sh = $('#sheet'); sh.innerHTML = libDetHTML(t.dataset.c); sh.hidden = false; document.body.style.overflow = 'hidden'; if (typeof trTree === 'function') trTree(sh); }
+};
 var PE_ACTIONS = {
   spedit: function (t) { ui.ped = 'stu:' + t.dataset.sid + ':' + (t.dataset.trk || 'main'); ui.pdraft = null; render(true); window.scrollTo(0, 0); },
   pedback: function () { if (ui.pdraft && ui.pdraft.dirty && !confirm('Sair sem salvar as mudanças?')) return; var sp = stuProgSrc(ui.ped); ui.ped = null; ui.pdraft = null; if (sp) ui.ov = sp.sid; render(true); window.scrollTo(0, 0); },
@@ -3296,6 +3373,7 @@ function render(force) {
   if (!confirmed && !timedOut && !localOnly) { app.innerHTML = '<div class="loading">Carregando…</div>'; return; }
   schedSync();
   var pvb = $('#pvbar'); if (pvb) pvb.innerHTML = previewBarHTML();
+  if (ui.lib) { app.innerHTML = libHTML(); bindLib(); return; }
   if (ui.tab === 'inicio') app.innerHTML = isStu() ? stuHomeHTML() : ui.wkv ? weekPageHTML() : ui.agv ? agendaPage7() : coachHome7();
   else if (ui.tab === 'online') app.innerHTML = isStu() ? stuHomeHTML() : ui.wkv ? weekPageHTML() : onlineHTML();
   else if (ui.tab === 'treinar') app.innerHTML = pageTitle('treinar') + treinarHTML();
@@ -3384,7 +3462,7 @@ document.addEventListener('change', function (e) {
 });
 document.addEventListener('click', function (e) {
   var t = e.target.closest('button, [role="button"][data-act]'); if (!t) return;
-  if (t.dataset.tab) { ui.olScroll = t.dataset.olg || null; ui.ov = null; ui.olsid = null; ui.spick = false; ui.sday = false; ui.fx = null; ui.agv = false; ui.wkv = false; ui.oldHome = false; ui.sv = null; ui.cal = false; if (t.dataset.tab !== 'alunos') { ui.edit = null; draft = null; } if (t.dataset.tab !== 'programas') ui.pid = null; go(t.dataset.tab); return; }
+  if (t.dataset.tab) { ui.lib = false; ui.olScroll = t.dataset.olg || null; ui.ov = null; ui.olsid = null; ui.spick = false; ui.sday = false; ui.fx = null; ui.agv = false; ui.wkv = false; ui.oldHome = false; ui.sv = null; ui.cal = false; if (t.dataset.tab !== 'alunos') { ui.edit = null; draft = null; } if (t.dataset.tab !== 'programas') ui.pid = null; go(t.dataset.tab); return; }
   if (t.dataset.week) { navOf(ui.sid).week = Number(t.dataset.week); navOf(ui.sid).day = null; tgOpen = null; saveUi(); render(true); return; }
   if (t.dataset.day) { navOf(ui.sid).day = t.dataset.day; tgOpen = null; if (isStu()) { ui.spick = false; ui.sday = true; } saveUi(); render(true); return; }
   if (t.dataset.sk) { navOf(ui.sid).sk = t.dataset.sk; navOf(ui.sid).choose = false; tgOpen = null; delArm = null; saveUi(); render(true); return; }
@@ -5732,7 +5810,8 @@ var EQSUB_C = {};
 function programasHTML2() {
   if (ui.pid && progDoc(ui.pid)) return progDetail(ui.pid);
   var mode = ui.pmode || 'tpl', mine = progList();
-  var h = '<div class="seg hseg"><button data-act="pmode" data-v="tpl" aria-pressed="' + (mode === 'tpl') + '">Modelos por perfil <small>' + tplCount() + '</small></button><button data-act="pmode" data-v="own" aria-pressed="' + (mode === 'own') + '">Personalizados <small>' + mine.length + '</small></button></div>';
+  var h = '<button class="card lib-entry" data-act="libopen"><span class="lib-ico" aria-hidden="true">🎬</span><span><b>Biblioteca de movimentos</b><small>' + BANK.length + ' exercícios · ' + Object.keys(LOCAL_VID).length + ' com vídeo VMC</small></span><span aria-hidden="true">›</span></button>';
+  h += '<div class="seg hseg"><button data-act="pmode" data-v="tpl" aria-pressed="' + (mode === 'tpl') + '">Modelos por perfil <small>' + tplCount() + '</small></button><button data-act="pmode" data-v="own" aria-pressed="' + (mode === 'own') + '">Personalizados <small>' + mine.length + '</small></button></div>';
   if (mode === 'own') {
     h += '<div class="sec"><div class="items">';
     if (!mine.length) h += '<div class="card"><div class="empty">Nenhum programa personalizado ainda.</div></div>';
@@ -5752,10 +5831,10 @@ function programasHTML2() {
   h += '<button class="btn wide" style="margin-top:12px" data-act="openprog" data-pid="' + id + '">Ver programa e atribuir</button><p class="muted" style="margin-top:8px">' + esc(T.name) + ' · ' + nWeeks(T) + ' semanas · ' + esc(T.mesos.map(function (m) { return m.name + ' (' + m.weeks + ' sem.)'; }).join(' → ')) + '</p></div>';
   return h;
 }
-Object.assign(actions, PE_ACTIONS);
+Object.assign(actions, PE_ACTIONS, LIB_ACTIONS);
 Object.assign(actions, {
   lvid: function (t) {
-    var sh = $('#sheet'); sh.innerHTML = '<button class="sheet-bg" data-act="lvclose" aria-label="Fechar"></button><div class="sheet-panel lv-panel" role="dialog" aria-modal="true" aria-label="Vídeo do exercício"><div class="sheet-h"><div><b data-noi18n>' + esc(t.dataset.n || '') + '</b></div><button class="sheet-x" data-act="lvclose" aria-label="Fechar">✕</button></div><video class="lv-big" src="' + esc(t.dataset.v) + '" autoplay loop muted playsinline controls></video></div>';
+    var sh = $('#sheet'); sh.innerHTML = '<button class="vm-bg" data-act="lvclose" aria-label="Fechar"></button><div class="vm" role="dialog" aria-modal="true" aria-label="Vídeo do exercício"><video src="' + esc(t.dataset.v) + '" autoplay loop muted playsinline></video><div class="vm-cap"><b data-noi18n>' + esc(t.dataset.n || '') + '</b><button class="vm-x" data-act="lvclose" aria-label="Fechar">✕</button></div></div>';
     sh.hidden = false; document.body.style.overflow = 'hidden';
   },
   lvclose: function () { var v = $('#sheet video'); if (v) v.pause(); closeSheet(); }
@@ -6998,6 +7077,8 @@ I18N_RULES.push([/^(Faça (.+?) e depois (\S+)\. )?(Descanse (.+?)\. )?Repita (\
 I18N_RULES.push([/^Feito · (\d+) séries? de (.+?)( · (.+))?$/, function (m) { return 'Done · ' + m[1] + ' set' + (m[1] === '1' ? '' : 's') + ' of ' + m[2] + (m[3] ? ' · ' + m[4] : ''); }]);
 I18N_RULES.push([/^Híbridos: (\d+)% treinaram$/, function (m) { return 'Hybrid: ' + m[1] + '% trained'; }]);
 Object.assign(I18N, {'Encerrar plano VMC Solo': 'End VMC Solo plan', 'Toque de novo para encerrar': 'Tap again to end', 'Plano VMC Solo': 'VMC Solo plan', 'Híbridos': 'Hybrid', 'Plano VMC Solo · treinos que fazem sozinhos': 'VMC Solo plan · sessions done on their own', 'Nenhum aluno online.': 'No online clients.'});
+Object.assign(I18N, {'Biblioteca de movimentos': 'Movement library', 'Vídeos e dicas de execução': 'Videos and technique tips', 'Buscar exercício, equipamento ou músculo': 'Search exercise, equipment or muscle', 'Com vídeo VMC': 'VMC video', 'Mobilidade / aquecimento': 'Mobility / warm-up', 'Dica de execução': 'Technique tip', 'Dica em breve.': 'Tip coming soon.', 'Padrão': 'Pattern', 'Equipamento': 'Equipment', 'Músculos': 'Muscles', 'Código': 'Code', 'Nos programas': 'In programs', '▶ Ver vídeo no YouTube': '▶ Watch on YouTube', '‹ Voltar': '‹ Back'});
+I18N_RULES.push([/^(\d+) exercícios? · (\d+) com vídeo VMC$/, function (m) { return m[1] + ' exercises · ' + m[2] + ' with VMC video'; }], [/^Mostrar mais \((\d+)\)$/, function (m) { return 'Show more (' + m[1] + ')'; }], [/^(\d+) exercícios?$/, function (m) { return m[1] + ' exercise' + (m[1] === '1' ? '' : 's'); }]);
 Object.assign(I18N, {'✓ Todas': '✓ All', 'Exercício': 'Exercise', 'Opcional': 'Optional', 'Pulado': 'Skipped'});
 I18N_RULES.push([/^(\d+)\/(\d+) séries$/, function (m) { return m[1] + '/' + m[2] + ' sets'; }]);
 Object.assign(I18N, {'🏃 VMC SOLO': '🏃 VMC SOLO', 'VMC SOLO': 'VMC SOLO', 'VMC Coached': 'VMC Coached', '🧑‍🏫 VMC Coached': '🧑‍🏫 VMC Coached', '🏃 VMC Solo': '🏃 VMC Solo', 'Trocar plano VMC Solo': 'Change VMC Solo plan', 'Treinar VMC Solo': 'Train VMC Solo', 'Semana VMC Solo completa ✓': 'VMC Solo week complete ✓', 'Os treinos VMC Solo desta semana estão feitos.': 'This week\'s VMC Solo sessions are done.', 'Plano VMC Solo': 'VMC Solo plan', 'Plano VMC Solo (o aluno faz sozinho)': 'VMC Solo plan (done on their own)', '🏃 Como VMC Solo': '🏃 As VMC Solo', 'Plano VMC Solo encerrado. O histórico continua salvo.': 'VMC Solo plan ended. History is kept.'});
