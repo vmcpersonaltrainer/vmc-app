@@ -854,9 +854,9 @@ html[data-theme="dark"] .bm .m0 { fill: #43474C; }
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="VMC App">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<script>window.VMC_BUILD="1797586826";</script>
+<script>window.VMC_BUILD="1797594134";</script>
 <script src="vendor/supabase.js"></script>
-<script src="supa.js?v=1797586826"></script>
+<script src="supa.js?v=1797594134"></script>
 </head>
 <body>
 <header class="top">
@@ -4727,11 +4727,11 @@ function aiSlot(key, kind, sid, extra) {
 function autoAI(items) {
   if (!SAMPLE || isStu()) return;
   if (Object.keys(AIQ).length) return;
-  var it = items.filter(function (f) { return f.kind === 'log' && f.L.done && !docs['notes/' + f.id] && !AIFAIL[f.id]; })[0];
+  var it = items.filter(function (f) { return f.kind === 'log' && f.L.done && !noteOK(f.id, f.sid) && !AIFAIL[f.id]; })[0];
   if (it) { analyzeSession(it.sid, it.id); return; }
   var lastMon = addDays(mondayOf(todayISO()), -7);
   linkedList().some(function (x) {
-    var k = weekKey(x.id, lastMon); if (docs['notes/' + k] || AIFAIL[k]) return false;
+    var k = weekKey(x.id, lastMon); if (noteOK(k, x.id) || AIFAIL[k]) return false;
     var any = sessionsOf(x.id).some(function (c) { return progress(c).started && c.L.date >= lastMon && c.L.date <= addDays(lastMon, 6); });
     if (any) { analyzeWeek(x.id, lastMon); return true; } return false;
   });
@@ -4746,23 +4746,37 @@ function toneRules() {
   var ex = toneSamples();
   return 'Tom das mensagens do Victor para o aluno: próximo e direto, como um treinador brasileiro que conhece bem o aluno; trata pelo primeiro nome; frases curtas; reconhece algo concreto que o aluno fez; no máximo um emoji; sem exagero, sem clichê motivacional, sem jargão técnico (nada de "RPE", "volume", "mesociclo"); termina com um próximo passo simples.' + (ex.length ? ' Exemplos de recados que o Victor já escreveu: ' + ex.map(function (x) { return '"' + x + '"'; }).join(' / ') + '.' : '');
 }
+/* idioma da análise = idioma do aluno; tudo (análise e mensagem) no mesmo idioma */
+function aiLang(sid) { var st = stu(sid) || {}; return st.lang === 'en' ? 'en' : 'pt'; }
+function txtLang(t) {
+  t = ' ' + String(t || '').toLowerCase() + ' ';
+  var pt = (t.match(/[ãõçáéêíóú]| não | com | de | do | da | que | treino| séries| foi | ele | ela | está /g) || []).length;
+  var en = (t.match(/ the | and | with | was | were | sets?\b| session| completed| target | effort | below | above | said /g) || []).length;
+  return pt > en + 1 ? 'pt' : en > pt + 1 ? 'en' : '';
+}
+function noteOK(key, sid) {
+  var n = docs['notes/' + key]; if (!n || !n.out) return false;
+  var want = aiLang(sid); if (n.lang) return n.lang === want;
+  var o = n.out, t = [o.como_foi, o.resumo, o.aluno_disse].concat(o.atencao || []).filter(Boolean).join(' '), got = txtLang(t);
+  return !got || got === want;
+}
 function aiRules(sid) {
-  var st = stu(sid) || {}, cl = LANG === 'en' ? 'English' : 'português do Brasil', sl = (st.lang || 'pt') === 'en' ? 'English' : 'português do Brasil';
-  return 'Você é o assistente de análise de um personal trainer (Victor, metodologia EXOS, sobrecarga progressiva guiada por RPE). Escreva os campos de análise em ' + cl + '; os campos "resposta" e "mensagem" são mensagens para o aluno e devem estar em ' + sl + '. ' + toneRules() + ' Seja MUITO breve. Use só os dados enviados; não invente números. Não repita o que está em outro campo. Se não houver nada importante, deixe a lista vazia. As chaves do JSON ficam como no formato. Responda SOMENTE com JSON válido, sem texto fora dele.';
+  var st = stu(sid) || {}, sl = aiLang(sid) === 'en' ? 'English' : 'português do Brasil';
+  return 'Você é o assistente de análise de um personal trainer (Victor, metodologia EXOS, sobrecarga progressiva guiada por RPE). IDIOMA: escreva TODOS os campos do JSON (como_foi, resumo, atencao, aluno_disse, resposta, mensagem) em ' + sl + ', sem misturar idiomas, mesmo que os dados abaixo tenham nomes de exercícios em outro idioma.' + (sl === 'English' ? ' LANGUAGE: write EVERY field in English.' : '') + ' ' + toneRules() + ' Seja MUITO breve. Use só os dados enviados; não invente números. Não repita o que está em outro campo. Se não houver nada importante, deixe a lista vazia. As chaves do JSON ficam como no formato. Responda SOMENTE com JSON válido, sem texto fora dele.';
 }
 function analyzeSession(sid, id) {
   var L = docs['logs/' + id]; if (!L) return; var key = id.slice(sid.length + 1), c = ctxOf(sid, key); if (!c) return;
   var prev = sessionsOf(sid).filter(function (o) { return o.id !== c.id && progress(o).started && (o.L.date || '') <= (L.date || '9'); }).slice(-2);
   var prompt = aiRules(sid) + '\n\nPerfil:\n' + profileText(sid) + '\n\nTreino registrado agora' + (L.autoDone ? ' (o aluno esqueceu de concluir; o app concluiu sozinho)' : '') + ':\n' + sessText(c) + (prev.length ? '\n\nTreinos anteriores (contexto):\n' + prev.map(sessText).join('\n\n') : '') +
-    '\n\nFormato: {"como_foi":"1 frase curta: completou ou não, esforço no alvo ou não","atencao":["no máximo 2 pontos que pedem ação do Victor: dor, RPE muito acima/abaixo, reps faltando, exercício pulado; vazio se nada"],"aluno_disse":"se o aluno deixou comentário ou nota que pede resposta, resuma em 1 frase; senão string vazia","resposta":"se aluno_disse não estiver vazio, 1 mensagem curta pronta para o Victor responder; senão string vazia"}';
-  runAI(id, prompt, { kind: 'sess', sid: sid, log: id, forT: L.updatedAt || '' });
+    '\n\nFormato: {"como_foi":"1 frase curta: completou ou não, esforço no alvo ou não","atencao":["no máximo 2 pontos que pedem ação do Victor SOBRE O TREINO REGISTRADO AGORA (não fale dos treinos anteriores): dor, RPE muito acima/abaixo, reps faltando, exercício pulado; vazio se nada"],"aluno_disse":"se o aluno deixou comentário ou nota que pede resposta, resuma em 1 frase; senão string vazia","resposta":"se aluno_disse não estiver vazio, 1 mensagem curta pronta para o Victor responder; senão string vazia"}';
+  runAI(id, prompt, { kind: 'sess', sid: sid, log: id, forT: L.updatedAt || '', lang: aiLang(sid) });
 }
 function analyzeWeek(sid, mon) {
   var st = stu(sid) || {}, hyb = isHybrid(st), end = addDays(mon, 6), ss = sessionsOf(sid).filter(function (c) { return progress(c).started && c.L.date >= mon && c.L.date <= end && (!hyb || c.solo); });
   var plan = hyb ? olPlanned(sid, st) : weekPlanned(sid), prompt = aiRules(sid) + '\n\nPerfil:\n' + profileText(sid) + '\nAtendimento: ' + (hyb ? 'híbrido: treina com o Victor e faz um plano extra sozinho. Analise SÓ os treinos do plano sozinho abaixo; os treinos com o Victor não entram' : isOnline(st) ? 'online (treina sozinho, o Victor acompanha pelo app)' : 'presencial (treina com o Victor)') +
     '\n\nSemana de ' + fmtDate(mon) + ' a ' + fmtDate(end) + ': ' + ss.length + ' treino(s) registrado(s)' + (plan ? ' de ' + plan + ' planejados' : '') + '.\n\n' + (ss.length ? ss.map(sessText).join('\n\n') : '(nenhum treino registrado)') +
     '\n\nFormato: {"resumo":"1 a 2 frases: aderência e como o aluno está evoluindo","atencao":["no máximo 2 pontos que pedem ação do Victor; vazio se nada"],"mensagem":"mensagem pronta para o Victor mandar ao aluno sobre a semana, 2 a 4 frases curtas, no tom descrito; se não treinou, uma mensagem leve para retomar"}';
-  runAI(weekKey(sid, mon), prompt, { kind: 'week', sid: sid, week: mon });
+  runAI(weekKey(sid, mon), prompt, { kind: 'week', sid: sid, week: mon, lang: aiLang(sid) });
 }
 function weekPlanned(sid) { var st = stu(sid) || {}; if (st.mode === 'program' && st.program) { var mz = mesoAt(st.program, progWeek(sid, st)); return ((mz.m || {}).days || []).filter(function (D) { return !D.bonus; }).length; } return 0; }
 function waLink(st, txt) { var ph = String(st && st.phone || '').replace(/[^0-9]/g, ''); return 'https://wa.me/' + ph + '?text=' + encodeURIComponent(txt); }
@@ -4824,7 +4838,7 @@ function weekPageHTML() {
 function autoWeekAI(wk) {
   if (!SAMPLE || isStu() || Object.keys(AIQ).length || !ui.wkv) return;
   stuList().slice().sort(function (a, b) { return (isOnline(b.d) ? 1 : 0) - (isOnline(a.d) ? 1 : 0); }).some(function (x) {
-    var k = weekKey(x.id, wk); if (docs['notes/' + k] || AIFAIL[k]) return false;
+    var k = weekKey(x.id, wk); if (noteOK(k, x.id) || AIFAIL[k]) return false;
     var any = sessionsOf(x.id).some(function (c) { return progress(c).started && c.L.date >= wk && c.L.date <= addDays(wk, 6); });
     if (!any && !isOnline(x.d)) return false;
     analyzeWeek(x.id, wk); return true;
@@ -6082,8 +6096,9 @@ function olStuHTML(sid) {
 function olAutoAI(sid) {
   if (!SAMPLE || isStu() || ui.olsid !== sid || Object.keys(AIQ).length) return;
   var seen = docs['meta/seen'] || {}, wk7 = addDays(todayISO(), -7);
-  var c = olSess(sid, stu(sid) || {}).filter(function (c) { return progress(c).done && (c.L.date || '') >= wk7 && !seen[c.id] && !docs['notes/' + c.id] && !AIFAIL[c.id]; }).pop();
-  if (c) analyzeSession(sid, c.id);
+  var c = olSess(sid, stu(sid) || {}).filter(function (c) { return progress(c).done && (c.L.date || '') >= wk7 && !seen[c.id] && !noteOK(c.id, sid) && !AIFAIL[c.id]; }).pop();
+  if (c) { analyzeSession(sid, c.id); return; }
+  var wkk = weekKey(sid, addDays(mondayOf(todayISO()), -7)); if (docs['notes/' + wkk] && !noteOK(wkk, sid) && !AIFAIL[wkk]) analyzeWeek(sid, addDays(mondayOf(todayISO()), -7));
 }
 Object.assign(actions, {
   olf: function (t) { var k = t.dataset.g === 'hyb' ? 'olfh' : 'olf'; ui[k] = ui[k] === t.dataset.v ? '' : t.dataset.v; render(true); },
