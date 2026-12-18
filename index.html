@@ -633,7 +633,7 @@ main.wrap { padding-bottom: calc(90px + env(safe-area-inset-bottom)); }
 .v7wkd button.on { background: var(--fill); color: var(--on-fill); } .v7wkd button.on small { color: var(--on-fill-2); } .v7wkd button.td:not(.on) b { text-decoration: underline; }
 .v7more { display: block; margin: 4px 0 16px; } .v7link { cursor: pointer; } .v7btn { cursor: pointer; }
 .pl { padding: 0 14px; }
-.pl-skd { border-top: 1px solid var(--line); padding: 10px 0 12px; } .pl-skd small { display: block; font-size: 11px; font-weight: 600; letter-spacing: 1px; color: var(--muted); margin-bottom: 4px; } .pl-skd span { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); text-decoration: line-through; padding: 3px 0; } .pl-skd .linkbtn { text-decoration: none; white-space: nowrap; }
+.pl-sk .pl-exn, .pl-sk small { text-decoration: line-through; color: var(--muted) !important; } .pl-sk { align-items: center; } .pl-sk .linkbtn { white-space: nowrap; font-size: 13px; } .pl-skrow { opacity: .9; } .fxsk { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 16px; border-top: 1px solid var(--line); color: var(--muted); } .fxsk span { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; } .fxsk i { font-style: normal; font-weight: 700; font-size: 12px; border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; } .fxsk small { font-size: 12px; } .fxsk .linkbtn { white-space: nowrap; } .pl-skd { border-top: 1px solid var(--line); padding: 10px 0 12px; } .pl-skd small { display: block; font-size: 11px; font-weight: 600; letter-spacing: 1px; color: var(--muted); margin-bottom: 4px; } .pl-skd span { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); text-decoration: line-through; padding: 3px 0; } .pl-skd .linkbtn { text-decoration: none; white-space: nowrap; }
 .spick-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 14px 0 -2px; min-height: 36px; } .spick-row > span { font-weight: 600; font-size: 13.5px; color: var(--muted); } .spick-h { display: flex; justify-content: space-between; align-items: center; margin: 14px 0 6px; } .spick-h b { font-size: 16px; }
 .pl-row { cursor: pointer; -webkit-tap-highlight-color: transparent; height: auto; } .pl-row b, .pl-row small, .pl-row span { white-space: normal; overflow-wrap: anywhere; } .pl-grp { display: block; font-size: 11.5px !important; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--muted) !important; margin: 0 0 2px !important; } .pl-row.ok .pl-exn { color: var(--muted); }
 .pl-row { display:flex; gap:12px; align-items:flex-start; width:100%; text-align:left; background:none; border:0; border-top:1px solid var(--line); padding:14px 0; color:inherit; font:inherit; }
@@ -824,9 +824,9 @@ html[data-theme="dark"] .bm .m0 { fill: #43474C; }
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="VMC App">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<script>window.VMC_BUILD="1797560286";</script>
+<script>window.VMC_BUILD="1797561607";</script>
 <script src="vendor/supabase.js"></script>
-<script src="supa.js?v=1797560286"></script>
+<script src="supa.js?v=1797561607"></script>
 </head>
 <body>
 <header class="top">
@@ -4327,7 +4327,9 @@ function stuSessionHTML(c) {
     h += '<div role="button" tabindex="0" class="pl-row' + (wuDone ? ' ok' : '') + '" data-act="wuopen"><span class="pl-n">' + (wuDone ? '✓' : '🔥') + '</span><span class="pl-t"><b>Aquecimento</b><small>' + (wuDone ? 'Feito · ' : '') + c.warm.length + ' exercícios · uns 5 min</small></span><span class="pl-go">' + (wo ? '▴' : '▾') + '</span></div>';
     if (wo) { h += '<div class="pl-wu">'; c.warm.forEach(function (w) { var wu = (L.wu && L.wu[w.id]) || {}; h += '<label class="wu' + (w.skip ? ' wskip' : '') + '" data-wid="' + esc(w.id) + '"><input type="checkbox" data-f="wd"' + (wu.d ? ' checked' : '') + '><span class="t"><b>' + esc(w.name) + '</b><div>' + esc(w.detail || '') + '</div>' + wuActs(w) + '</span>' + wuVid(w) + '</label>'; }); h += '</div>'; }
   }
-  parts.forEach(function (P, i) {
+  function skOf(b) { return b ? b.ex.filter(function (x) { return exEntry(L, x.id).skip; }) : []; }
+  function skLine(x) { return '<span class="pl-exr pl-sk"><i>' + esc(String(x.tag || '').replace(/^\d+/, '')) + '</i><span><span class="pl-exn">' + esc(x.name) + '</span><small>Pulado</small></span><button class="linkbtn" data-act="unskipx" data-ex="' + esc(x.id) + '">↺ Desfazer</button></span>'; }
+  function partRow(P, i) {
     var done = partDone(c, P), pl = partPlain(c, P), here = i === cur, msg = P.live.map(function (x) { return exMsg(c, x); }).filter(Boolean)[0];
     var multi = P.live.length > 1;
     h += '<div role="button" tabindex="0" class="pl-row' + (done ? ' ok' : '') + (here ? ' here' : '') + '" data-act="fx" data-ex="' + esc(P.live[0].id) + '"><span class="pl-n">' + (done ? '✓' : P.opt ? '+' : i + 1) + '</span><span class="pl-t">';
@@ -4335,17 +4337,24 @@ function stuSessionHTML(c) {
       h += '<small class="pl-grp">' + (P.live.length === 2 ? 'Superset' : 'Circuito') + ' · ' + pl.rounds + ' voltas' + (done ? ' · feito ✓' : '') + '</small>';
       h += '<span class="pl-ex">';
       P.live.forEach(function (x) { var tx = T(c, x), lw = loadFor(c, x), u = suffix(x); h += '<span class="pl-exr"><i>' + esc(String(x.tag || '').replace(/^\d+/, '')) + '</i><span><span class="pl-exn">' + esc(x.name) + '</span><small>' + esc(tx.reps + (u === '/lado' ? ' por lado' : u === '' ? ' reps' : u === ' s' ? ' segundos' : u)) + (lw && !done ? ' · <b>' + esc(lw) + '</b>' : '') + '</small></span></span>'; });
+      skOf(P.b).forEach(function (x) { h += skLine(x); });
       h += '</span>';
     } else {
       h += '<b class="pl-exn">' + esc(P.live[0].name) + '</b><small>' + (done ? 'Feito · ' : P.opt ? 'Opcional, se der tempo · ' : '') + esc(pl.what) + '</small>';
       if (!done && pl.loads.length) h += '<span class="pl-w">Use <b>' + esc(pl.loads[0]) + '</b>' + (pl.delta ? ' <small>' + esc(pl.delta) + '</small>' : '') + '</span>';
     }
 
+    if (!multi && skOf(P.b).length) h += '<span class="pl-ex">' + skOf(P.b).map(skLine).join('') + '</span>';
     if (msg && !done) h += '<i class="sxm" data-noi18n>💬 ' + esc(msg) + '</i>';
     h += '</span>' + (here ? '<span class="pl-now">agora</span>' : '<span class="pl-go">›</span>') + '</div>';
+  }
+  var pi = 0;
+  c.blocks.forEach(function (b) {
+    if (parts[pi] && parts[pi].b === b) { partRow(parts[pi], pi); pi++; return; }
+    var sk = skOf(b); if (!sk.length) return;
+    h += '<div class="pl-row pl-skrow"><span class="pl-n">–</span><span class="pl-t"><span class="pl-ex" style="margin-top:0">' + sk.map(skLine).join('') + '</span></span></div>';
   });
-  var skd = []; c.blocks.forEach(function (bk) { bk.ex.forEach(function (x) { if (exEntry(L, x.id).skip) skd.push(x); }); });
-  if (skd.length) h += '<div class="pl-skd"><small>PULADOS</small>' + skd.map(function (x) { return '<span>' + esc(x.name) + '<button class="linkbtn" data-act="unskipx" data-ex="' + esc(x.id) + '">↺ Desfazer</button></span>'; }).join('') + '</div>';
+  while (pi < parts.length) { partRow(parts[pi], pi); pi++; }
   h += '</div></div>';
   if (cur < 0 && !L.done && p.started) h += '<div class="pl-alldone"><b>Tudo feito ✓</b><span>Toque em <b>Concluir treino</b> para o Victor receber o seu treino.</span><button class="finish" data-act="done">Concluir treino</button></div>';
   if (cur >= 0) h += '<button class="finish pl-start" data-act="fx" data-ex="' + esc(parts[cur].live[0].id) + '">' + (nDone || p.started ? 'Continuar · parte ' + (cur + 1) : 'Começar treino') + '</button>';
@@ -4354,6 +4363,7 @@ function stuSessionHTML(c) {
   if (L.done) h += '<button class="btn sec wide wa" style="margin-top:10px" data-act="wa">📄 Resumo / PDF</button>';
   return h;
 }
+function fxSkHTML(c, b) { if (!b) return ''; return b.ex.filter(function (x) { return exEntry(c.L, x.id).skip; }).map(function (x) { return '<div class="fxsk"><span><i>' + esc(x.tag || '') + '</i><s>' + esc(x.name) + '</s><small>Pulado</small></span><button class="linkbtn" data-act="unskipx" data-ex="' + esc(x.id) + '">↺ Desfazer</button></div>'; }).join(''); }
 function focusHTML(c, ex) {
   var o = liveOrder(c), idx = 0; o.forEach(function (x, i) { if (x.ex.id === ex.id) idx = i; });
   var cur = o[idx] || { ex: ex, b: null }, b = cur.b, prev = o[idx - 1], next = o[idx + 1];
@@ -4371,12 +4381,12 @@ function focusHTML(c, ex) {
     for (var r = 1; r <= rounds; r++) h += '<i class="' + (r <= minGot ? 'ok' : r === round && !allDone ? 'on' : '') + '"></i>';
     var rtx = restTxt(b.note), ltr = live.map(function (x) { return x.tag ? String(x.tag).replace(/^\d+/, '') : ''; });
     h += '</span></div><div class="fxhint"><b>' + (ltr.every(Boolean) ? 'Faça ' + ltr.slice(0, -1).join(', ') + ' e depois ' + ltr[ltr.length - 1] + '. ' : 'Faça um exercício depois do outro. ') + (rtx ? 'Descanse ' + rtx + '. ' : '') + 'Repita ' + rounds + ' vez' + (rounds > 1 ? 'es' : '') + '.</b> Registre cada série no exercício que acabou de fazer.</div>';
-    live.forEach(function (x) { h += '<div class="fxcur' + (x.id === ex.id ? ' here' : '') + '">' + exBlock(c, x, x.tag, false, x.id === lastId, false) + '</div>'; });
+    h += fxSkHTML(c, b); live.forEach(function (x) { h += '<div class="fxcur' + (x.id === ex.id ? ' here' : '') + '">' + exBlock(c, x, x.tag, false, x.id === lastId, false) + '</div>'; });
     h += '</div></div>';
     var bi = -1, bj = -1; o.forEach(function (x, i) { if (x.b === b) { if (bi < 0) bi = i; bj = i; } });
     prev = bi > 0 ? o[bi - 1] : null; if (prev && prev.b) { for (var k = bi - 1; k >= 0 && o[k].b === prev.b; k--) prev = o[k]; }
     next = o[bj + 1] || null;
-  } else h += '<div class="sec"><div class="card">' + (b ? '<div class="bs-h">' + esc(b.title) + '<span>' + esc(b.note || '') + '</span></div>' : '') + exBlock(c, ex, b ? ex.tag : 'OP', !b, ex.id === lastId, false) + '</div></div>';
+  } else h += '<div class="sec"><div class="card">' + (b ? '<div class="bs-h">' + esc(b.title) + '<span>' + esc(b.note || '') + '</span></div>' : '') + fxSkHTML(c, b) + exBlock(c, ex, b ? ex.tag : 'OP', !b, ex.id === lastId, false) + '</div></div>';
   var nlab = function (x) { return x.b && x.b.ex.filter(function (y) { return !exEntry(c.L, y.id).skip; }).length > 1 ? x.b.title : x.ex.name; };
   h += '<div class="fxnav">' + (prev ? '<button class="btn sec" data-act="fxgo" data-ex="' + esc(prev.ex.id) + '"><span>‹ Anterior</span>' + (multi ? '<small>' + esc(nlab(prev)) + '</small>' : '') + '</button>' : '<span></span>');
   h += next ? '<button class="btn" data-act="fxgo" data-ex="' + esc(next.ex.id) + '"><span>' + (multi ? 'Próximo bloco ›' : 'Próximo ›') + '</span><small>' + esc(nlab(next)) + '</small></button>' : '<button class="btn" data-act="done">Concluir treino</button>';
@@ -6599,6 +6609,7 @@ I18N_RULES.push([/^cerca de (\d+) min$/, function (m) { return 'about ' + m[1] +
 Object.assign(I18N, {'Trocar treino ›': 'Change workout ›', 'Escolher treino': 'Choose workout', 'Pronto': 'Done'});
 Object.assign(I18N, {'PULADOS': 'SKIPPED', '↺ Desfazer': '↺ Undo', 'séries fixas': 'fixed sets', 'máxima intenção': 'maximal intent', 'recuperação completa': 'full recovery', 'vs. última vez': 'vs. last time'});
 I18N_RULES.push([/^\+([\d.,]+) kg vs\. última vez$/, function (m) { return '+' + m[1] + ' kg vs. last time'; }]);
+Object.assign(I18N, {'Pulado': 'Skipped'});
 Object.assign(I18N, {'🏃 VMC SOLO': '🏃 VMC SOLO', 'VMC SOLO': 'VMC SOLO', 'VMC Coached': 'VMC Coached', '🧑‍🏫 VMC Coached': '🧑‍🏫 VMC Coached', '🏃 VMC Solo': '🏃 VMC Solo', 'Trocar plano VMC Solo': 'Change VMC Solo plan', 'Treinar VMC Solo': 'Train VMC Solo', 'Semana VMC Solo completa ✓': 'VMC Solo week complete ✓', 'Os treinos VMC Solo desta semana estão feitos.': 'This week\'s VMC Solo sessions are done.', 'Plano VMC Solo': 'VMC Solo plan', 'Plano VMC Solo (o aluno faz sozinho)': 'VMC Solo plan (done on their own)', '🏃 Como VMC Solo': '🏃 As VMC Solo', 'Plano VMC Solo encerrado. O histórico continua salvo.': 'VMC Solo plan ended. History is kept.'});
 start();
 })();
