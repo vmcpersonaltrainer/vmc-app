@@ -666,6 +666,7 @@ body.pe-dragging { user-select: none; -webkit-user-select: none; }
 .ex-head b { display: block; font-size: 16px; font-weight: 600; line-height: 1.25; } .goal.inl { display: flex; gap: 8px; align-items: baseline; text-align: left; padding: 0; margin-top: 4px; font-size: 14px; font-weight: 600; color: var(--ink-2); } .goal.inl small { display: inline; }
 .ex-rest { grid-column: 1 / -1; } .ex-rest > .swaprow:first-child { margin-top: 0; }
 .lvl { display: flex !important; align-items: center; gap: 8px; } .lvl .lvr { width: 28px; height: 28px; border-width: 0; flex: none; } .pl-exr .lvr { width: 28px; height: 28px; border-width: 0; flex: none; margin-right: 6px; } .pl-exr { align-items: center; }
+.pe-dirty.pe-ok { background: #E4F1E8; border-color: #B9DCC5; } .pe-ph { display: flex; justify-content: space-between; align-items: center; gap: 8px; } .pe-wks { display: flex; align-items: center; gap: 6px; flex: none; } .pe-wks b { font-size: 12px; min-width: 40px; text-align: center; } .mz.now { border-color: var(--ink, #22262A); } .mz em { font-style: normal; font-weight: 600; } .mz small { display: block; margin-top: 4px; color: var(--muted); }
 .acc-title { font-size: 19px; font-weight: 700; line-height: 1.2; margin: 6px 0 0; } .acc-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 12px 0 8px; } .acc-top > span { font-size: 13px; color: var(--muted); font-weight: 600; }
 .acc-prg { height: 6px; background: #E6E6E3; border-radius: 4px; overflow: hidden; margin-bottom: 12px; } .acc-prg i { display: block; height: 100%; background: var(--ink, #22262A); }
 .card.acc { padding: 0; overflow: hidden; } .acc-row { display: flex; align-items: center; gap: 12px; padding: 13px 14px; border-top: 1px solid var(--line); cursor: pointer; } .card.acc > :first-child { border-top: 0; }
@@ -863,9 +864,9 @@ html[data-theme="dark"] .bm .m0 { fill: #43474C; }
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="VMC App">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<script>window.VMC_BUILD="1797597891";</script>
+<script>window.VMC_BUILD="1797605206";</script>
 <script src="vendor/supabase.js"></script>
-<script src="supa.js?v=1797597891"></script>
+<script src="supa.js?v=1797605206"></script>
 </head>
 <body>
 <header class="top">
@@ -2926,10 +2927,12 @@ function ovHTML(sid) {
   if (notes.length) h += '<div class="sec"><h2>Comentários recentes</h2><div class="card">' + notes.map(function (c) { return '<div class="item"><span class="t"><small>' + fmtDate(c.L.date) + ' · ' + esc(c.short || '') + '</small><b class="ovq">“' + esc(c.L.note) + '”</b></span></div>'; }).join('') + '</div></div>';
   var wn = docs['notes/' + weekKey(sid, addDays(mon, -7))];
   if (wn && wn.out) h += '<div class="sec"><h2>Resumo da semana passada</h2><div class="card ovai">' + aiOutHTML(wn.out, st) + '</div></div>';
+  if (st.program || (st.solo && st.solo.program)) h += '<div class="sec"><h2>Programa</h2><div class="card">' + (st.program && st.mode === 'program' ? '<button class="item" data-act="spedit" data-sid="' + esc(sid) + '" data-trk="main"><i aria-hidden="true">🗂️</i><span class="t"><b>Editar programa em curso</b><small data-noi18n>' + esc(st.program.name) + '</small></span><span aria-hidden="true">›</span></button>' : '') + (st.solo && st.solo.program ? '<button class="item" data-act="spedit" data-sid="' + esc(sid) + '" data-trk="solo"><i aria-hidden="true">🏃</i><span class="t"><b>Editar plano VMC Solo</b><small data-noi18n>' + esc(st.solo.program.name) + '</small></span><span aria-hidden="true">›</span></button>' : '') + '</div></div>';
   h += '<div class="sec"><h2>Cadastro</h2><div class="card"><button class="item" data-act="editstu" data-sid="' + esc(sid) + '"><i aria-hidden="true">✏️</i><span class="t"><b>Editar cadastro e programa</b><small>Dados, atendimento, equipamentos, programa, acesso do aluno</small></span><span aria-hidden="true">›</span></button></div></div>';
   return h;
 }
 function alunosHTML() {
+  if (ui.ped && stuProgSrc(ui.ped)) return progDetail(ui.ped);
   if (ui.edit) return editorHTML();
   if (ui.ov) return ovHTML(ui.ov);
   var L0 = stuList(), f = ui.alf || 'all', nOn = L0.filter(function (x) { return isOnline(x.d); }).length;
@@ -3012,7 +3015,8 @@ function programasHTML() {
   h += '</div><p class="foot">Nesta versão os programas são montados pelo Claude no chat e aparecem aqui. O editor de programas dentro do app vem na próxima versão.</p></div>';
   return h;
 }
-function pdOf(pid) { if (!ui.pdraft || ui.pdraft.pid !== pid) ui.pdraft = { pid: pid, P: clone(progDoc(pid)), dirty: false }; return ui.pdraft; }
+function stuProgSrc(pid) { var m = /^stu:(.+):(main|solo)$/.exec(pid || ''); if (!m) return null; var st = stu(m[1]); if (!st) return null; return { sid: m[1], trk: m[2], P: m[2] === 'solo' ? (st.solo && st.solo.program) : st.program }; }
+function pdOf(pid) { if (!ui.pdraft || ui.pdraft.pid !== pid) { var sp = stuProgSrc(pid); ui.pdraft = { pid: pid, P: clone(sp ? sp.P : progDoc(pid)), dirty: false }; } return ui.pdraft; }
 /* progressão de séries×reps de um exercício ao longo de todas as semanas, comprimida: "S1–4 3×12 · S5–8 4×8" */
 function peProg(P, xid) {
   var seq = [], wk = 0;
@@ -3021,12 +3025,17 @@ function peProg(P, xid) {
   return out.length === 1 ? out[0].v : out.map(function (r) { return 'S' + r.a + (r.b > r.a ? '–' + r.b : '') + ' ' + r.v; }).join(' · ');
 }
 function progDetail(pid) {
+  var sp = stuProgSrc(pid); if (sp) return stuProgEditHTML(pid, sp);
   var dr = pdOf(pid), P = dr.P, h = '<div class="sec"><button class="btn sec" data-act="closeprog">‹ Programas</button></div><div class="panel">' + (P.tpl ? '<small class="tptag">Modelo</small>' : '') + '<h2>' + esc(P.name) + '</h2>' + (P.desc ? '<p class="muted" style="margin-top:4px">' + esc(P.desc) + '</p>' : '') + (P.tpl && !dr.dirty ? '<button class="btn sec" style="margin-top:10px" data-act="pdup">Duplicar como personalizado</button>' : '');
   var pl = stuList();
   if (dr.dirty) h += '<div class="pe-dirty"><b>Programa alterado</b><span>' + (P.tpl ? 'Ao atribuir, vira um programa personalizado com o nome do aluno. O modelo original não muda.' : 'As mudanças são salvas neste programa ao atribuir.') + '</span><div><button class="chipbtn" data-act="pereset">↺ Desfazer alterações</button><button class="chipbtn" data-act="pesave">Salvar ' + (P.tpl ? 'como personalizado' : 'alterações') + '</button></div></div>';
   h += '<div class="fld"><label for="pastu">Atribuir a</label><select id="pastu"><option value="">Escolher aluno</option>' + pl.map(function (s) { return '<option value="' + s.id + '"' + (ui.pdstu === s.id ? ' selected' : '') + '>' + esc(s.d.name) + '</option>'; }).join('') + '</select></div><div class="fld"><label for="pastart">Começa em (semana 1)</label><input id="pastart" type="date" value="' + esc(ui.pdstart || nextMonday()) + '"></div><div class="btn-row"><button class="btn" style="flex:1" data-act="passign">Atribuir programa</button><button class="btn sec" style="flex:1" data-act="passolo">🏃 Como VMC Solo</button></div><div class="msgline" id="pamsg"></div>';
-  var w0 = 1;
-  h += '<div class="pe-phases">' + P.mesos.map(function (m) { var x = '<div class="mz"><b>' + esc(m.name) + '</b> · S' + w0 + (m.weeks > 1 ? '–S' + (w0 + m.weeks - 1) : '') + (m.note ? '<br>' + esc(m.note) : '') + '</div>'; w0 += m.weeks; return x; }).join('') + '</div>';
+  return h + peBodyHTML(P) + '</div>';
+}
+/* corpo do editor (fases com semanas ajustáveis, volume e exercícios) — usado no programa modelo/personalizado e no programa do aluno */
+function peBodyHTML(P, curWeek) {
+  var w0 = 1, h = '';
+  h += '<div class="pe-phases">' + P.mesos.map(function (m, mi) { var a = w0, b = w0 + m.weeks - 1, now = curWeek && curWeek >= a && curWeek <= b; var x = '<div class="mz' + (now ? ' now' : '') + '"><div class="pe-ph"><span><b>' + esc(m.name) + '</b> · S' + a + (m.weeks > 1 ? '–S' + b : '') + (now ? ' · <em>semana ' + curWeek + ' agora</em>' : '') + '</span><span class="pe-wks"><button class="pe-btn" data-act="pewk" data-m="' + mi + '" data-d="-1" aria-label="Uma semana a menos nesta fase">−</button><b>' + m.weeks + ' sem</b><button class="pe-btn" data-act="pewk" data-m="' + mi + '" data-d="1" aria-label="Uma semana a mais nesta fase">+</button></span></div>' + (m.note ? '<small>' + esc(m.note) + '</small>' : '') + '</div>'; w0 += m.weeks; return x; }).join('') + '</div>';
   /* mesmos exercícios em todas as fases? mostra os dias uma vez só, com a progressão de cada exercício */
   var sig = function (m) { return (m.days || []).map(function (D) { return D.key + ':' + (D.blocks || []).map(function (b) { return b.ex.map(function (e) { return e.id; }).join(','); }).join('|'); }).join(';'); };
   var same = P.mesos.every(function (m) { return sig(m) === sig(P.mesos[0]); });
@@ -3048,7 +3057,14 @@ function progDetail(pid) {
     });
     h += '</div>';
   });
-  return h + '</div>';
+  return h;
+}
+function stuProgEditHTML(pid, sp) {
+  var dr = pdOf(pid), P = dr.P, st = stu(sp.sid), solo = sp.trk === 'solo', cw = solo ? progWeek(sp.sid, soloView(st)) : (st.start ? progWeek(sp.sid, st) : 0);
+  var h = '<button class="linkbtn" data-act="pedback">‹ ' + esc(st.name) + '</button><div class="panel"><small class="tptag">' + (solo ? '🏃 Plano VMC Solo' : 'Programa do aluno') + '</small><h2 data-noi18n>' + esc(P.name) + '</h2><p class="muted" style="margin-top:4px">' + esc(st.name) + ' · ' + nWeeks(P) + ' semanas' + (cw ? ' · semana ' + Math.min(cw, nWeeks(P)) + ' agora' : '') + '. As mudanças valem para os próximos treinos; o que já foi registrado continua como está.</p>';
+  if (dr.saved && !dr.dirty) h += '<div class="pe-dirty pe-ok"><b>✓ Salvo</b><span>' + esc(firstName(st)) + ' já vê o programa atualizado.</span></div>';
+  if (dr.dirty) h += '<div class="pe-dirty"><b>Programa alterado</b><span>Salve para o aluno ver as mudanças.</span><div><button class="chipbtn" data-act="pereset">↺ Desfazer alterações</button><button class="btn" style="padding:8px 14px" data-act="pestusave">Salvar no programa de ' + esc(firstName(st)) + '</button></div></div>';
+  return h + peBodyHTML(P, cw) + '</div>';
 }
 function peEach(P, xid, fn) { P.mesos.forEach(function (m) { (m.days || []).forEach(function (D) { (D.blocks || []).forEach(function (b) { b.ex.forEach(function (e) { if (e.id === xid) fn(e, b, D); }); }); }); }); }
 /* volume semanal (séries) por grupo, semana 1 → semana de pico */
@@ -3134,6 +3150,20 @@ function peDetSheet(xid) {
   var sh = $('#sheet'); sh.innerHTML = h; sh.hidden = false; document.body.style.overflow = 'hidden';
 }
 var PE_ACTIONS = {
+  spedit: function (t) { ui.ped = 'stu:' + t.dataset.sid + ':' + (t.dataset.trk || 'main'); ui.pdraft = null; render(true); window.scrollTo(0, 0); },
+  pedback: function () { if (ui.pdraft && ui.pdraft.dirty && !confirm('Sair sem salvar as mudanças?')) return; var sp = stuProgSrc(ui.ped); ui.ped = null; ui.pdraft = null; if (sp) ui.ov = sp.sid; render(true); window.scrollTo(0, 0); },
+  pestusave: function () {
+    var dr = ui.pdraft, sp = stuProgSrc(dr && dr.pid); if (!dr || !sp) return;
+    var st = clone(stu(sp.sid)); delete st.updatedAt; var P = clone(dr.P); P.editedAt = new Date().toISOString();
+    if (sp.trk === 'solo') { st.solo = st.solo || {}; st.solo.program = P; } else st.program = P;
+    setDoc('students/' + sp.sid, st); ui.pdraft = { pid: dr.pid, P: clone(P), dirty: false, saved: true }; render(true);
+  },
+  pewk: function (t) {
+    peKeep(); var dr = ui.pdraft; if (!dr) return; var mi = +t.dataset.m, m = dr.P.mesos[mi]; if (!m) return; var d = +t.dataset.d, nw = Math.max(1, Math.min(12, m.weeks + d)); if (nw === m.weeks) return;
+    var sp = stuProgSrc(dr.pid); if (sp) { var st0 = stu(sp.sid), cw = sp.trk === 'solo' ? progWeek(sp.sid, soloView(st0)) : progWeek(sp.sid, st0), a0 = 1; for (var k = 0; k < mi; k++) a0 += dr.P.mesos[k].weeks; if (cw && a0 <= cw && !confirm('Essa fase já começou. Mudar o número de semanas dela muda a numeração das semanas seguintes (os treinos já registrados ficam onde estão). Continuar?')) return; }
+    (m.days || []).forEach(function (D) { (D.blocks || []).forEach(function (b) { b.ex.forEach(function (e) { if (!Array.isArray(e.t) || !Array.isArray(e.t[0])) return; if (nw > e.t.length) { while (e.t.length < nw) e.t.push(e.t[e.t.length - 1].slice()); } else e.t = e.t.slice(0, nw); }); }); });
+    m.weeks = nw; dr.dirty = true; var y = window.scrollY; render(true); window.scrollTo(0, y);
+  },
   pedet: function (t) { peKeep(); peDetSheet(t.dataset.x); },
   pedclose: function () { ui.pedet = null; closeSheet(); },
   pedchip: function (t) { if (!ui.pedet) return; ui.pedet[t.dataset.k] = t.dataset.v; $$('.pe-chips [data-k="' + t.dataset.k + '"]').forEach(function (b) { b.setAttribute('aria-pressed', b === t); });
