@@ -280,3 +280,22 @@
     else authUI('in');
   });
 })();
+
+/* instalação: registra o service worker e mostra um botão "Instalar" no Android/Chrome */
+(function () {
+  try { if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {}); } catch (e) {}
+  var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone;
+  if (standalone) return;
+  window.addEventListener('beforeinstallprompt', function (ev) {
+    ev.preventDefault();
+    try { if (localStorage.getItem('vmc-install-x') === '1') return; } catch (e) {}
+    var en = (document.documentElement.lang || '').indexOf('en') === 0 || (navigator.language || '').indexOf('pt') !== 0;
+    var b = document.createElement('div');
+    b.setAttribute('style', 'position:fixed;left:12px;right:12px;bottom:84px;z-index:9999;background:#22262A;color:#fff;border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:10px;font-family:inherit;box-shadow:0 6px 20px rgba(0,0,0,.25)');
+    b.innerHTML = '<img src="icon-192.png" alt="" style="width:36px;height:36px;border-radius:9px"><span style="flex:1;font-size:14px;line-height:1.3"><b>' + (en ? 'Install VMC App' : 'Instalar o VMC App') + '</b><br><span style="color:#C9CACB;font-size:12.5px">' + (en ? 'Opens like an app, with its own icon' : 'Abre como aplicativo, com ícone próprio') + '</span></span><button style="background:#fff;color:#22262A;border:0;border-radius:10px;padding:8px 12px;font-weight:600;font:inherit">' + (en ? 'Install' : 'Instalar') + '</button><button aria-label="x" style="background:none;border:0;color:#C9CACB;font-size:20px;padding:0 4px">×</button>';
+    var bt = b.querySelectorAll('button');
+    bt[0].onclick = function () { ev.prompt(); ev.userChoice && ev.userChoice.finally(function () { b.remove(); }); };
+    bt[1].onclick = function () { try { localStorage.setItem('vmc-install-x', '1'); } catch (e) {} b.remove(); };
+    document.body.appendChild(b);
+  });
+})();
