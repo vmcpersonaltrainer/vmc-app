@@ -636,6 +636,10 @@ main.wrap { padding-bottom: calc(90px + env(safe-area-inset-bottom)); }
 .swk-sub { color: var(--muted); font-size: 13px; margin: 2px 0 10px; } .swk-lab { display: flex; justify-content: space-between; align-items: baseline; font-weight: 700; font-size: 14px; margin: 14px 2px 6px; } .swk-lab span { font-weight: 500; font-size: 12.5px; color: var(--muted); }
 .card.swk { padding: 0; overflow: hidden; margin-bottom: 10px; } .swk-row { display: flex; align-items: center; gap: 12px; padding: 13px 14px; border-top: 1px solid var(--line); cursor: pointer; } .card.swk > :first-child { border-top: 0; } .swk-row .pl-t { flex: 1; display: flex; flex-direction: column; } .swk-row b { font-weight: 600; font-size: 15px; } .swk-row small { color: var(--muted); font-size: 12.5px; }
 .swk-row.ok .pl-n { background: #E4F1E8; color: #2E7D4F; } .swk-row.nx { background: #F6F6F4; } .swk-row.nx .pl-n { background: var(--ink, #22262A); color: #fff; font-size: 11px; } .swk-row .mb { border: 0; background: var(--ink, #22262A); color: #fff; border-radius: 11px; padding: 8px 12px; font: inherit; font-weight: 600; font-size: 13px; }
+.okall { border: 1px solid var(--line); background: var(--card, #fff); color: var(--ink); border-radius: 999px; font: inherit; font-size: 10.5px; font-weight: 700; text-transform: none; letter-spacing: 0; padding: 3px 0; white-space: nowrap; cursor: pointer; }
+.acc-h[role="button"], .bs-h[role="button"] { cursor: pointer; } .acc-fold, .bs-fold { margin-left: auto; font-size: 16px; line-height: 1; color: var(--muted); padding-left: 10px; } .bs-fold { color: inherit; margin-left: 0; }
+.acc-open > .acc-h { display: flex; align-items: center; gap: 8px; } .acc-open:not(.fxstack) > .acc-h { padding: 12px 16px 0; }
+.bf-row { display: flex; align-items: baseline; gap: 10px; padding: 11px 14px; border-top: 1px solid var(--line); cursor: pointer; } .bf-row i { font-style: normal; font-weight: 700; font-size: 12px; color: var(--muted); min-width: 22px; } .bf-row b { flex: 1; font-weight: 600; font-size: 14px; } .bf-row small { color: var(--muted); font-size: 12px; } .bf-row.ok small { color: #2E7D4F; } .bf-row.sk b { text-decoration: line-through; color: var(--muted); }
 .acc-title { font-size: 19px; font-weight: 700; line-height: 1.2; margin: 6px 0 0; } .acc-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 12px 0 8px; } .acc-top > span { font-size: 13px; color: var(--muted); font-weight: 600; }
 .acc-prg { height: 6px; background: #E6E6E3; border-radius: 4px; overflow: hidden; margin-bottom: 12px; } .acc-prg i { display: block; height: 100%; background: var(--ink, #22262A); }
 .card.acc { padding: 0; overflow: hidden; } .acc-row { display: flex; align-items: center; gap: 12px; padding: 13px 14px; border-top: 1px solid var(--line); cursor: pointer; } .card.acc > :first-child { border-top: 0; }
@@ -833,9 +837,9 @@ html[data-theme="dark"] .bm .m0 { fill: #43474C; }
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="VMC App">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<script>window.VMC_BUILD="1797570211";</script>
+<script>window.VMC_BUILD="1797570844";</script>
 <script src="vendor/supabase.js"></script>
-<script src="supa.js?v=1797570211"></script>
+<script src="supa.js?v=1797570844"></script>
 </head>
 <body>
 <header class="top">
@@ -2110,8 +2114,10 @@ function sessionHTML(c) {
     var live = b.ex.filter(function (x) { return !exEntry(c.L, x.id).skip; }), lastId = live.length ? live[live.length - 1].id : null;
     var canNow = firstOpen && b !== firstOpen && !blockDone(c, b);
     var exOpen = b.ex.filter(function (e) { return !exDone(c, e); });
-    h += '<div class="sec"><div class="card" data-bk="' + esc(b.key) + '"><div class="bs-h">' + esc(b.title) + '<span>' + esc(b.note || '') + '</span>' + (canNow ? '<button class="now" data-act="bnow" data-bk="' + esc(b.key) + '">↑ Fazer agora</button>' : '') + '</div>';
-    b.ex.forEach(function (ex) { h += exBlock(c, ex, ex.tag, false, ex.id === lastId, b === firstOpen && exOpen.length > 1 && exOpen[0] !== ex && !exDone(c, ex)); });
+    var bf = ui.bfold && ui.bfold[c.id + '|' + b.key];
+    h += '<div class="sec"><div class="card' + (bf ? ' bfolded' : '') + '" data-bk="' + esc(b.key) + '"><div class="bs-h" role="button" tabindex="0" data-act="bfold" data-bk="' + esc(b.key) + '" aria-label="' + (bf ? 'Abrir' : 'Recolher') + ' bloco">' + esc(b.title) + '<span>' + esc(b.note || '') + '</span>' + (canNow ? '<button class="now" data-act="bnow" data-bk="' + esc(b.key) + '">↑ Fazer agora</button>' : '') + '<span class="bs-fold" aria-hidden="true">' + (bf ? '⌄' : '⌃') + '</span></div>';
+    if (bf) h += b.ex.map(function (ex) { var sk = exEntry(c.L, ex.id).skip, got = exSets(c, ex).length, ts = T(c, ex).sets; return '<div role="button" tabindex="0" class="bf-row' + (sk ? ' sk' : exDone(c, ex) ? ' ok' : '') + '" data-act="bfold" data-bk="' + esc(b.key) + '"><i>' + esc(ex.tag || '') + '</i><b>' + esc(ex.name) + '</b><small>' + (sk ? 'Pulado' : got + '/' + ts + ' séries') + '</small></div>'; }).join('');
+    else b.ex.forEach(function (ex) { h += exBlock(c, ex, ex.tag, false, ex.id === lastId, b === firstOpen && exOpen.length > 1 && exOpen[0] !== ex && !exDone(c, ex)); });
     h += '</div></div>';
   });
   if (c.opt) h += '<div class="sec"><h2>Opcional<span>só se der tempo</span></h2><div class="card">' + exBlock(c, c.opt, 'OP', true, true) + '</div></div>';
@@ -2180,7 +2186,7 @@ function exBlock(c, ex, tag, optional, isLast, canNow) {
   if (tgOpen === ex.id) h += '<div class="tgedit"><label>Séries<input data-f="tgs" type="text" inputmode="numeric" maxlength="2" value="' + esc(t.sets) + '"></label><label>Reps<input data-f="tgr" type="text" inputmode="numeric" maxlength="5" value="' + esc(t.reps) + '"></label><button data-act="tgreset">Padrão ' + esc(t.base.s + '×' + t.base.r) + '</button><button class="go" data-act="tgdone">OK</button>' + (/^s|^m$|^(min|rounds|voltas|ciclos|mt|hits)$/.test(ex.unit) ? '' : '<div class="tgpre">' + PRESETS.map(function (p) { var on = t.sets === p[0] && String(t.reps) === String(p[1]); return '<button data-act="tgpre" data-s="' + p[0] + '" data-r="' + p[1] + '"' + (on ? ' class="on"' : '') + '>' + p[0] + '×' + p[1] + '</button>'; }).join('') + '</div><button class="all" data-act="tgall">Usar ' + esc(t.sets + '×' + t.reps) + ' em todos os exercícios de reps deste treino</button>') + '</div>';
   h += lastHint(c, ex) + sugHTML(c, ex);
   var ER = !ex.load && ex.errs;
-  h += '<div class="sets' + (ex.load || ER ? '' : ' nl') + '"><div class="sets-h"><span>Sér.</span>' + (ex.load ? '<span>' + (ex.load === 'assist' ? 'contrap.' : 'kg') + '</span>' : '') + unitHead(ex) + (ER ? '<span>erros</span>' : '') + '<span></span></div>';
+  h += '<div class="sets' + (ex.load || ER ? '' : ' nl') + '"><div class="sets-h"><span>Sér.</span>' + (ex.load ? '<span>' + (ex.load === 'assist' ? 'contrap.' : 'kg') + '</span>' : '') + unitHead(ex) + (ER ? '<span>erros</span>' : '') + (n > 1 ? '<button class="okall" data-act="fillall" aria-label="Completar todas as séries">✓ Todas</button>' : '<span></span>') + '</div>';
   for (var i = 1; i <= n; i++) {
     var s = setOf(c, ex.id, i), lw = last && last.sets.filter(function (x) { return x.n === i; })[0];
     var ph = lw ? fmtNum(lw.w) : (last && last.sets.length ? fmtNum(last.sets[last.sets.length - 1].w) : '');
@@ -3200,6 +3206,18 @@ document.addEventListener('click', function (e) {
     if (rIn && !rIn.value) { rIn.value = String(repsLowN(tg.reps) || ''); if (rIn.value) patchLog(c, pathObj(['ex', exId, 's', n, 'r'], rIn.value)); else rIn.focus(); }
     if (wIn && !wIn.value) { var ph = num(wIn.placeholder); if (ph !== null) { wIn.value = wIn.placeholder; patchLog(c, pathObj(['ex', exId, 's', n, 'w'], wIn.value)); } else wIn.focus(); }
     repaintRow(setEl); repaintProgress(); return;
+  }
+  if (act === 'fillall') {
+    var exA = findEx(c, exId), box = t.closest('.ex'), rowsA = [].slice.call(box.querySelectorAll('.set')), tgA = T(c, exA);
+    if (!rowsA.length) return;
+    var r1 = rowsA[0], w1 = $('[data-f="w"]', r1), rr1 = $('[data-f="r"]', r1);
+    var wv = w1 ? (w1.value || (num(w1.placeholder) !== null ? w1.placeholder : '')) : '', rv = rr1 ? (rr1.value || String(repsLowN(tgA.reps) || '')) : '';
+    if (rr1 && !rv) { rr1.focus(); return; }
+    var pt = {};
+    rowsA.forEach(function (row) { var n2 = row.dataset.n, wi = $('[data-f="w"]', row), ri = $('[data-f="r"]', row); pt[n2] = {};
+      if (ri && !ri.value && rv) { ri.value = rv; pt[n2].r = rv; } if (wi && !wi.value && wv) { wi.value = wv; pt[n2].w = wv; } });
+    Object.keys(pt).forEach(function (k) { if (pt[k].r !== undefined) patchLog(c, pathObj(['ex', exId, 's', k, 'r'], pt[k].r)); if (pt[k].w !== undefined) patchLog(c, pathObj(['ex', exId, 's', k, 'w'], pt[k].w)); });
+    render(true); if (w1 && !wv) { var fw = $('.ex[data-exid="' + exId + '"] .set [data-f="w"]'); if (fw) fw.focus(); } return;
   }
   if (act === 'delset') { delLastSet(c, findEx(c, exId)); render(true); return; }
   if (act === 'addset') { var ex2 = findEx(c, exId), cnt = rowCount(c, ex2), x = parseInt(exEntry(c.L, exId).x, 10) || 0; patchLog(c, pathObj(['ex', exId, 'x'], Math.max(x, cnt - T(c, ex2).sets) + 1)); render(true); return; }
@@ -4410,19 +4428,21 @@ function focusHTML(c, ex) {
   var wu = c.warm || [];
   if (wu.length) { var wuDone = wu.every(function (w) { return w.skip || (L.wu && L.wu[w.id] && L.wu[w.id].d); }); h += '<div role="button" tabindex="0" class="acc-row' + (wuDone ? ' ok' : '') + '" data-act="fxwu"><span class="pl-n">' + (wuDone ? '✓' : '🔥') + '</span><span class="pl-t"><b>Aquecimento</b><small>' + wu.length + ' exercícios' + (wuDone ? ' · feito' : '') + '</small></span><span class="pl-go">›</span></div>'; }
   function skRows(bk) { return bk.ex.filter(function (x) { return exEntry(L, x.id).skip; }).map(function (x) { return '<div class="fxsk"><span><i>' + esc(x.tag || '') + '</i><s>' + esc(x.name) + '</s><small>Pulado</small></span><button class="linkbtn" data-act="unskipx" data-ex="' + esc(x.id) + '">↺ Desfazer</button></div>'; }).join(''); }
-  var pi = 0, nextP = null, seenCur = false;
+  var pi = 0, nextP = null, seenCur = false, fkey = c.id + '|' + (b ? b.title : ex.id), folded = ui.fxFold === fkey;
+  var myIdx = 0; parts.forEach(function (P, i) { if (P.b === b || (!b && P.live[0].id === ex.id)) myIdx = i; });
   function openBlock() {
-    var x = '', multi = b && live.length > 1;
+    if (folded) { var Pf = parts[myIdx]; return Pf ? row(Pf, myIdx) : ''; }
+    var x = '', multi = b && live.length > 1, up = '<span class="acc-fold" aria-hidden="true">⌃</span>';
     if (multi) {
       var rounds = 0, minGot = 99; live.forEach(function (e) { rounds = Math.max(rounds, T(c, e).sets); minGot = Math.min(minGot, exSets(c, e).length); });
       var allDone = live.every(function (e) { return exDone(c, e); }), round = Math.min(minGot + 1, rounds);
       var rtx = restTxt(b.note), ltr = live.map(function (e) { return e.tag ? String(e.tag).replace(/^\d+/, '') : ''; });
-      x += '<div class="acc-open fxstack"><div class="acc-h"><small class="pl-grp">' + (live.length === 2 ? 'Superset' : 'Circuito') + ' · ' + (allDone ? 'feito ✓' : 'volta ' + round + ' de ' + rounds) + '</small><span class="fxdots">';
+      x += '<div class="acc-open fxstack"><div class="acc-h" role="button" tabindex="0" data-act="fxfold" aria-label="Recolher bloco"><small class="pl-grp">' + (myIdx + 1) + ' · ' + (live.length === 2 ? 'Superset' : 'Circuito') + ' · ' + (allDone ? 'feito ✓' : 'volta ' + round + ' de ' + rounds) + '</small><span class="fxdots">';
       for (var r = 1; r <= rounds; r++) x += '<i class="' + (r <= minGot ? 'ok' : r === round && !allDone ? 'on' : '') + '"></i>';
-      x += '</span></div><p class="acc-hint">' + (ltr.every(Boolean) ? 'Faça ' + ltr.slice(0, -1).join(', ') + ' e depois ' + ltr[ltr.length - 1] + '. ' : '') + (rtx ? 'Descanse ' + rtx + '. ' : '') + 'Repita ' + rounds + ' vez' + (rounds > 1 ? 'es' : '') + '.</p>';
+      x += '</span>' + up + '</div><p class="acc-hint">' + (ltr.every(Boolean) ? 'Faça ' + ltr.slice(0, -1).join(', ') + ' e depois ' + ltr[ltr.length - 1] + '. ' : '') + (rtx ? 'Descanse ' + rtx + '. ' : '') + 'Repita ' + rounds + ' vez' + (rounds > 1 ? 'es' : '') + '.</p>';
       x += skRows(b); live.forEach(function (e) { x += '<div class="fxcur' + (e.id === ex.id ? ' here' : '') + '">' + exBlock(c, e, e.tag, false, e.id === lastId, false) + '</div>'; });
       x += '</div>';
-    } else x += '<div class="acc-open">' + (b ? skRows(b) : '') + exBlock(c, ex, b ? ex.tag : 'OP', !b, ex.id === lastId, false) + '</div>';
+    } else x += '<div class="acc-open"><div class="acc-h" role="button" tabindex="0" data-act="fxfold" aria-label="Recolher bloco"><small class="pl-grp">' + (myIdx + 1) + ' · ' + (b ? 'Exercício' : 'Opcional') + '</small>' + up + '</div>' + (b ? skRows(b) : '') + exBlock(c, ex, b ? ex.tag : 'OP', !b, ex.id === lastId, false) + '</div>';
     return x;
   }
   function row(P, i) {
@@ -4449,7 +4469,7 @@ function focusHTML(c, ex) {
   h += '<button class="finish' + (nextP ? ' sec' : '') + '" data-act="done">Concluir treino</button>';
   /* abre o próximo sozinho quando o bloco atual termina */
   var key = c.id + '|' + (b ? b.title : ex.id);
-  if (curDone && nextP && ui.fxAuto !== key) { ui.fxAuto = key; var nid = nextP.live[0].id, cid = c.id; setTimeout(function () { if (ui.fx && ui.fx.c === cid && ui.fx.ex === ex.id) { ui.fx = { c: cid, ex: nid }; render(true); fxScroll(); } }, 900); }
+  if (curDone && nextP && ui.fxAuto !== key && !folded) { ui.fxAuto = key; var nid = nextP.live[0].id, cid = c.id; setTimeout(function () { if (ui.fx && ui.fx.c === cid && ui.fx.ex === ex.id) { ui.fx = { c: cid, ex: nid }; render(true); fxScroll(); } }, 900); }
   else if (!curDone && ui.fxAuto === key) ui.fxAuto = null;
   return h;
 }
@@ -4934,7 +4954,9 @@ function evoWithProgress() {
 /* ---------- ações ---------- */
 Object.assign(actions, {
   fx: function (t) { var c = curCtx(); if (!c) return; ui.fx = { c: c.id, ex: t.dataset.ex }; render(true); window.scrollTo(0, 0); fxScroll(); },
-  fxgo: function (t) { var c = curCtx(); if (!c) return; ui.fin = null; ui.fx = { c: c.id, ex: t.dataset.ex }; var bx = null; c.blocks.forEach(function (bk) { bk.ex.forEach(function (e) { if (e.id === t.dataset.ex) bx = bk; }); }); ui.fxAuto = c.id + '|' + (bx ? bx.title : t.dataset.ex); render(true); fxScroll(); },
+  fxfold: function () { var c = curCtx(); if (!c || !ui.fx) return; var bx = null; c.blocks.forEach(function (bk) { bk.ex.forEach(function (e) { if (e.id === ui.fx.ex) bx = bk; }); }); ui.fxFold = c.id + '|' + (bx ? bx.title : ui.fx.ex); render(true); },
+  bfold: function (t) { var c = curCtx(); if (!c) return; ui.bfold = ui.bfold || {}; var k = c.id + '|' + t.dataset.bk; ui.bfold[k] = !ui.bfold[k]; render(true); },
+  fxgo: function (t) { var c = curCtx(); if (!c) return; ui.fin = null; ui.fxFold = null; ui.fx = { c: c.id, ex: t.dataset.ex }; var bx = null; c.blocks.forEach(function (bk) { bk.ex.forEach(function (e) { if (e.id === t.dataset.ex) bx = bk; }); }); ui.fxAuto = c.id + '|' + (bx ? bx.title : t.dataset.ex); render(true); fxScroll(); },
   wuopen: function () { var c = curCtx(); if (!c) return; ui.wuOpen = ui.wuOpen === c.id ? '_' + c.id : c.id; render(true); },
   fxwu: function () { var c = curCtx(); ui.fx = null; if (c) ui.wuOpen = c.id; render(true); window.scrollTo(0, 0); },
   fxclose: function () { ui.fx = null; render(true); window.scrollTo(0, 0); },
@@ -6679,6 +6701,8 @@ Object.assign(I18N, {'‹ Visão geral': '‹ Overview'});
 I18N_RULES.push([/^(\d+) de (\d+) partes$/, function (m) { return m[1] + ' of ' + m[2] + ' parts'; }], [/^volta (\d+) de (\d+)$/, function (m) { return 'round ' + m[1] + ' of ' + m[2]; }], [/^Próximo: (.+) ›$/, function (m) { return 'Next: ' + tr(m[1]) + ' ›'; }]);
 Object.assign(I18N, {'Toque num dia para ver ou começar': 'Tap a day to view or start', 'Ver outras semanas ›': 'Other weeks ›', '‹ Minha semana': '‹ My week', 'Montada na hora pelo Victor': 'Built on the spot by Victor', 'Começar': 'Start'});
 I18N_RULES.push([/^Feito (.+?)( · (\d+) min)?$/, function (m) { return 'Done ' + m[1] + (m[3] ? ' · ' + m[3] + ' min' : ''); }], [/^Próximo · (\d+) exercícios?( · cerca de (\d+) min)?$/, function (m) { return 'Next · ' + m[1] + ' exercises' + (m[3] ? ' · about ' + m[3] + ' min' : ''); }], [/^(\d+) exercícios?( · cerca de (\d+) min)?$/, function (m) { return m[1] + ' exercises' + (m[3] ? ' · about ' + m[3] + ' min' : ''); }], [/^Em andamento · (\d+) de (\d+) séries$/, function (m) { return 'In progress · ' + m[1] + ' of ' + m[2] + ' sets'; }]);
+Object.assign(I18N, {'✓ Todas': '✓ All', 'Exercício': 'Exercise', 'Opcional': 'Optional', 'Pulado': 'Skipped'});
+I18N_RULES.push([/^(\d+)\/(\d+) séries$/, function (m) { return m[1] + '/' + m[2] + ' sets'; }]);
 Object.assign(I18N, {'🏃 VMC SOLO': '🏃 VMC SOLO', 'VMC SOLO': 'VMC SOLO', 'VMC Coached': 'VMC Coached', '🧑‍🏫 VMC Coached': '🧑‍🏫 VMC Coached', '🏃 VMC Solo': '🏃 VMC Solo', 'Trocar plano VMC Solo': 'Change VMC Solo plan', 'Treinar VMC Solo': 'Train VMC Solo', 'Semana VMC Solo completa ✓': 'VMC Solo week complete ✓', 'Os treinos VMC Solo desta semana estão feitos.': 'This week\'s VMC Solo sessions are done.', 'Plano VMC Solo': 'VMC Solo plan', 'Plano VMC Solo (o aluno faz sozinho)': 'VMC Solo plan (done on their own)', '🏃 Como VMC Solo': '🏃 As VMC Solo', 'Plano VMC Solo encerrado. O histórico continua salvo.': 'VMC Solo plan ended. History is kept.'});
 start();
 })();
