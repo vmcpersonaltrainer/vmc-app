@@ -879,9 +879,9 @@ html[data-theme="dark"] .bm .m0 { fill: #43474C; }
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="VMC App">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<script>window.VMC_BUILD="1797658643";</script>
+<script>window.VMC_BUILD="1797659131";</script>
 <script src="vendor/supabase.js"></script>
-<script src="supa.js?v=1797658643"></script>
+<script src="supa.js?v=1797659131"></script>
 </head>
 <body>
 <header class="top">
@@ -5439,7 +5439,7 @@ var VID_N = null;
 var VID_PLAIN = {};
 function ytId(u) { var m = /(?:[?&]v=|youtu\.be\/|\/shorts\/|\/embed\/)([\w-]{11})/.exec(String(u || '')); return m ? m[1] : ''; }
 /* vídeos próprios do VMC (arquivos curtos em loop, servidos junto do app): código do banco → arquivo */
-var LOCAL_VID = { 'LPS-017': 'vid/LPS-017.mp4', 'ACC-023': 'vid/ACC-023.mp4', 'ACC-048': 'vid/ACC-048.mp4', 'CAE-018': 'vid/CAE-018.mp4', 'CAR-004': 'vid/CAR-004.mp4', 'CAR-005': 'vid/CAR-005.mp4', 'LPL-012': 'vid/LPL-012.mp4', 'LPL-033': 'vid/LPL-033.mp4', 'LPS-022': 'vid/LPS-022.mp4', 'UPL-015': 'vid/UPL-015.mp4', 'UPL-034': 'vid/UPL-034.mp4', 'UPL-044': 'vid/UPL-044.mp4', 'UPS-010': 'vid/UPS-010.mp4', 'UPS-014': 'vid/UPS-014.mp4', 'UPS-059': 'vid/UPS-059.mp4', 'UPS-060': 'vid/UPS-060.mp4' };
+var LOCAL_VID = { 'LPS-095': 'vid/LPS-017.mp4', 'ACC-023': 'vid/ACC-023.mp4', 'ACC-048': 'vid/ACC-048.mp4', 'CAE-018': 'vid/CAE-018.mp4', 'CAR-004': 'vid/CAR-004.mp4', 'CAR-005': 'vid/CAR-005.mp4', 'LPL-012': 'vid/LPL-012.mp4', 'LPL-033': 'vid/LPL-033.mp4', 'LPS-022': 'vid/LPS-022.mp4', 'UPL-015': 'vid/UPL-015.mp4', 'UPL-034': 'vid/UPL-034.mp4', 'UPL-044': 'vid/UPL-044.mp4', 'UPS-010': 'vid/UPS-010.mp4', 'UPS-014': 'vid/UPS-014.mp4', 'UPS-059': 'vid/UPS-059.mp4', 'UPS-060': 'vid/UPS-060.mp4' };
 function lvOf(ex) { var code = (ex.pick && ex.pick.id) || (!ex.swapped && ex.bank); return code && LOCAL_VID[code] ? { src: LOCAL_VID[code], code: code } : null; }
 function lvName(ex, code) { var r = BANK_BY_ID[code]; return LANG === 'pt' && r && r[4] ? r[4] : ex.name; }
 /* A: miniatura no cabeçalho do exercício · C: miniatura redonda nas linhas da lista */
@@ -5509,7 +5509,7 @@ var CUE = {
   'LPS-081': 'Senta na caixa com controle e sobe sem impulso. Peito alto, joelhos na linha dos pés.', 'LPS-036': 'Desce até 90° sem tirar a lombar do encosto. Empurra com o pé inteiro.', 'LPS-088': 'Halteres ao lado do corpo, desce com o tronco firme e sobe empurrando o chão.', 'LPS-017': 'Kettlebell junto ao peito, cotovelos por dentro dos joelhos, desce entre as pernas.',
   'LPS-001': 'Respira e trava o tronco antes de descer. Joelhos seguem os pés, sobe com intenção.', 'LPS-082': 'Calcanhar elevado, tronco vertical, amplitude máxima com controle.', 'LPS-063': 'Pés no meio da plataforma, desce fundo sem perder a lombar.', 'LPS-075': 'Senta na caixa sem relaxar, sobe explosivo.', 'LPS-012': 'Cotovelos altos, tronco vertical, desce fundo e sobe forte.',
   'LPS-053': 'Passo longo, desce o joelho de trás em direção ao chão, tronco levemente à frente.', 'LPS-069': 'Pé inteiro na caixa, sobe pelo calcanhar sem impulsionar com a perna de baixo.', 'LPS-044': 'Passo para trás, joelho da frente estável, volta empurrando com o pé da frente.', 'LPS-080': 'Pé da frente elevado para mais amplitude, desce controlado.',
-  'LPS-070': 'Sobe pelo calcanhar, quadril estável, desce em 2–3 s.', 'LPS-052': 'Pé de trás no banco, desce vertical, joelho da frente alinhado.', 'LPS-078': 'Passo para trás, joelho de trás quase no chão, volta empurrando com o pé da frente.', 'LPS-040': 'Passadas contínuas, tronco alto, controle no apoio.',
+  'LPS-070': 'Sobe pelo calcanhar, quadril estável, desce em 2–3 s.', 'LPS-052': 'Pé de trás no banco, desce vertical, joelho da frente alinhado.', 'LPS-078': 'Passo para trás, joelho de trás quase no chão, volta empurrando com o pé da frente.', 'LPS-102': 'Alterna as pernas a cada rep: passo para trás, joelho de trás quase no chão, volta empurrando com o pé da frente.', 'LPS-040': 'Passadas contínuas, tronco alto, controle no apoio.',
   'LPS-003': 'Pé de trás no banco, desce até a coxa paralela, sobe pelo calcanhar da frente.', 'LPS-079': 'Pé da frente elevado, passo para trás profundo, volta forte.', 'LPS-055': 'Halter do lado da perna da frente, tronco anti-inclinação.', 'LPS-042': 'Halter do mesmo lado da perna da frente, quadril nivelado.', 'LPS-086': 'Senta na caixa numa perna só, sem cair; sobe controlado.',
   'LPL-034': 'Em cima do step, halter entre as pernas, quadril para trás, coluna neutra.', 'LPL-039': 'Quadril para trás, joelhos levemente flexionados, sente o posterior.', 'LPL-022': 'Quadril para trás deixando a corda passar entre as pernas, estende o quadril com glúteo.', 'LPL-032': 'Halteres rentes à coxa, desce até o meio da canela com coluna neutra.',
   'LPL-006': 'Centro da trap bar, empurra o chão, quadril e ombros sobem juntos.', 'LPL-004': 'Barra rente à canela, tronco travado, empurra o chão e estende o quadril.', 'LPL-031': 'Barra desce rente às coxas até sentir o posterior, coluna neutra.', 'LPL-010': 'Barra nas costas, quadril para trás, joelhos suaves, coluna neutra.',
